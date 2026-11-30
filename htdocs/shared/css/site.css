@@ -245,8 +245,10 @@ span.imgbox img {
 }
 
 
-/* 2026: browser play */
-#menu li.play, #menu li.play a { background-color: #2a6df4; }
-.playnow { display: block; margin: 0 0 20px 0; padding: 14px 18px; border: 2px solid #ffffff;
-	background-color: #2a6df4; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 1.3em; }
-.playnow small { display: block; font-weight: normal; font-size: 0.75em; margin-top: 4px; }
+/* 2026: browser play button (styled like the menu buttons) */
+.play		{ margin: 0px 0px 24px 0px; }
+.play a.button	{ display: inline-block; padding: 8px 16px; border: 1px solid #ffffff; background-color: #f83820;
+		  color: #ffffff; font-weight: bold; font-size: 1.1em; text-decoration: none; }
+.play a.button:hover	{ background-color: #ff5a3c; }
+.play a.button:focus	{ outline: 2px solid #ffffff; outline-offset: 2px; }
+.play small	{ display: block; margin-top: 6px; color: #c0c0c0; font-size: 0.85em; }
