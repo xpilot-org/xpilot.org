@@ -6,7 +6,7 @@ This is a Cloudflare Pages-ready static site. The publish directory is `htdocs/`
 
 ## What is not done yet
 
-- No public GitHub repository has been created.
+- Public repository: https://github.com/xpilot-org/xpilot-web
 - `www.xpilot.org` DNS still points at SourceForge (`vhost.sourceforge.net`, proxied through Cloudflare). Do not switch it until cutover.
 - A preview deploy to `*.pages.dev` was not possible with the current Cloudflare connector: it can manage the `xpilot.org` zone, but lacks Pages scopes (`page.read` / `page.write`). Reconnect the Cloudflare connector and grant Pages Write, then create a direct-upload (or later GitHub-connected) project named `xpilot-www` and deploy `htdocs/` to a `*.pages.dev` preview only.
 
