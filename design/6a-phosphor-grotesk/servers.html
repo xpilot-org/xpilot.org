@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=block" rel="stylesheet"><style>
+
+:root{--bg:#060a08;--panel:#0b120e;--panel2:#101a14;--line:#18271e;--acc:#6ff0a0;--acc2:#b7ffd2;--txt:#e3efe7;--mut:#8aa595;--dim:#4d6a58;--scr:#030806;--onacc:#04140a;
+--head:'Space Grotesk',sans-serif;--ui:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;--disp:'Space Grotesk',sans-serif;--logo:'Space Grotesk',sans-serif;--rail:212px;--side:290px;--rp:9px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:14px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:var(--rail) 1fr;height:100%}
+.rail{border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(180deg,var(--panel),var(--bg))}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px var(--logo,var(--head));padding:0 10px 22px;color:var(--txt)}
+.logo svg path{stroke:var(--acc)}
+.rail a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;color:var(--mut);font-weight:500}
+.rail a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+.rail a.on{background:var(--panel2);color:var(--txt);box-shadow:inset 2px 0 0 var(--acc)}.rail a.on svg{stroke:var(--acc)}
+.rail .sp{flex:1}
+.rail .live{font:11.5px var(--mono);color:var(--dim);padding:10px 12px;line-height:1.7}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);margin-right:7px;vertical-align:1px}
+.main{display:flex;flex-direction:column;min-width:0;height:100%}
+.top{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 24px;border-bottom:1px solid var(--line)}
+.top h1{font:600 17px var(--head)}.top .crumb{color:var(--mut);font-size:13px}.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;font:600 14px var(--ui);border:1px solid var(--line);background:var(--panel2);color:var(--txt);white-space:nowrap}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--onacc);box-shadow:0 0 0 1px var(--acc),0 6px 26px color-mix(in srgb,var(--acc) 35%,transparent)}
+.btn.sm{padding:6px 14px;border-radius:8px;font-size:13px}
+.btn.ghost{background:transparent}
+.body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) var(--side);gap:24px;padding:22px 24px 0}
+/* CRT screen */
+.crt{position:relative;border-radius:22px;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--acc) 7%,var(--scr)),var(--scr) 75%);border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));box-shadow:0 0 0 5px var(--panel),0 0 0 6px var(--line),0 0 60px color-mix(in srgb,var(--acc) 10%,transparent),inset 0 0 90px rgba(0,0,0,.75);overflow:hidden;height:100%}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 4px);border-radius:22px}
+.crt .glass{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 0%,rgba(255,255,255,.05),transparent 45%)}
+.scr{position:absolute;inset:0;padding:26px 34px;overflow:hidden;font-family:var(--mono)}
+.stage{display:flex;flex-direction:column;gap:12px;min-height:0;height:100%}
+.stage .crtwrap{flex:1;min-height:0}
+.credits{flex:none;height:38px;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font:11.5px var(--mono);color:var(--dim)}
+.credits b{font-weight:500;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase;font-size:10.5px;margin-right:4px}
+.credits a{color:var(--mut)}.credits i{font-style:normal;color:var(--line)}
+/* list */
+.pilot{display:flex;align-items:baseline;gap:14px;margin:0 auto 22px;max-width:720px}
+.pilot label{font:500 12px var(--mono);color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+.pilot .nm{font:500 18px var(--mono);color:var(--acc2);border-bottom:1px solid color-mix(in srgb,var(--acc) 22%,transparent);padding:0 4px 3px;min-width:230px}
+.pilot .nm::after{content:"";display:inline-block;width:9px;height:18px;background:var(--acc);margin-left:3px;vertical-align:-3px;opacity:.85}
+.grp{max-width:720px;margin:0 auto 16px}
+.gt{display:flex;align-items:baseline;gap:12px;background:var(--acc);color:var(--onacc);padding:5px 12px;border-radius:5px 5px 0 0}
+.gt h3{font:700 13px var(--disp);text-transform:uppercase;letter-spacing:1.5px;line-height:1.25}
+.gt span{font-size:11.5px;opacity:.75}
+.rows{border:1px solid color-mix(in srgb,var(--acc) 18%,transparent);border-top:0;border-radius:0 0 5px 5px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 54px 64px 92px;gap:12px;align-items:center;padding:var(--rp) 12px;border-top:1px solid color-mix(in srgb,var(--acc) 8%,transparent);position:relative}
+.r:first-child{border-top:0}
+.r .m{color:color-mix(in srgb,var(--txt) 72%,var(--acc) 10%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .hs{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .n{text-align:right;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.r.hover{background:color-mix(in srgb,var(--acc) 7%,transparent)}.r.hover .m{color:var(--txt)}
+.split{display:flex;justify-self:end}
+.split a{border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);color:var(--acc);font:500 12.5px var(--mono);padding:4px 12px}
+.split a:first-child{border-radius:5px 0 0 5px}.split a:last-child{border-radius:0 5px 5px 0;border-left:0;padding:4px 7px}
+.split.solo a:first-child{border-radius:5px}
+.r.hover .split a{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.r.hover .split a:last-child{border-left:1px solid color-mix(in srgb,var(--onacc) 30%,transparent)}
+.menu{position:absolute;right:12px;top:calc(100% - 4px);z-index:5;min-width:250px;background:var(--panel);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:8px;padding:5px;box-shadow:0 12px 40px rgba(0,0,0,.6);font-size:12.5px}
+.menu div{display:flex;justify-content:space-between;gap:16px;padding:7px 10px;border-radius:5px;color:var(--txt)}
+.menu div span{color:var(--dim);font-size:11.5px}
+.menu div.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.menu .h{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);padding:5px 10px 3px}
+.empty{padding:var(--rp) 12px;font-size:12.5px;color:var(--dim)}
+.io{display:flex;align-items:center;gap:12px;padding:var(--rp) 12px;font-size:12.5px;color:var(--mut)}
+.io .split{margin-left:auto}
+/* side */
+.side{display:flex;flex-direction:column;gap:14px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h4{font:600 11px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.card h2{font:600 22px var(--head);margin-bottom:2px}
+.radar{height:150px;margin:-16px -18px 14px;border-radius:14px 14px 0 0;background:url(../common/radar.png) center/120px no-repeat,radial-gradient(circle,color-mix(in srgb,var(--acc) 8%,var(--scr)),var(--scr));image-rendering:pixelated;border-bottom:1px solid var(--line);filter:saturate(.9)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13px}.kv span:nth-child(odd){color:var(--mut)}
+.kv .mo{font:12px var(--mono)}
+.note{font-size:12.5px;color:var(--mut);line-height:1.55}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:9px 12px;align-items:center;font-size:13px;color:var(--mut)}
+kbd{font:500 11.5px var(--mono);min-width:54px;text-align:center;padding:3px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;color:var(--txt)}
+/* game */
+.gscr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px}
+.gscr img{max-width:100%;max-height:100%;border-radius:6px;display:block}
+/* home */
+.home{flex:1;min-height:0;padding:22px 24px 0;display:grid;grid-template-rows:auto auto 1fr auto;gap:18px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:34px;align-items:center}
+.eyebrow{font:500 12px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--acc)}
+.hero h2{font:700 60px/1.0 var(--disp);letter-spacing:-2px;margin:14px 0 14px;color:var(--txt)}
+.hero h2 em{font-style:normal;color:var(--acc);text-shadow:0 0 24px color-mix(in srgb,var(--acc) 45%,transparent)}
+.hero p{font-size:16px;color:var(--mut);max-width:500px}
+.ctas{display:flex;gap:12px;align-items:center;margin-top:24px}.ctas small{font:11.5px var(--mono);color:var(--dim);margin-left:6px}
+.hero .crt{height:380px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.stat b{display:block;font:700 26px var(--disp);color:var(--txt)}.stat span{font-size:12.5px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;min-height:0}
+.ni{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.ni:first-of-type{border:0}
+.ni .d{font:11.5px var(--mono);color:var(--dim)}.ni b{font-weight:600}.ni p{color:var(--mut)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:12px;margin:0 6px 8px 0}
+/* mobile */
+@media (max-width:600px){
+ .app{display:block}.rail{display:none}.side{display:none}
+ .top{height:52px;padding:0 14px}.top .mlogo{display:flex!important}
+ .body{display:block;padding:12px 10px 0;height:calc(100% - 52px)}
+ .stage{height:100%}
+ .crt{border-radius:16px}.crt::after{border-radius:16px}
+ .scr{padding:16px 14px}
+ .pilot{margin-bottom:16px}.pilot .nm{min-width:0;flex:1}
+ .r{grid-template-columns:minmax(0,1fr) 48px 74px;gap:8px;padding:9px 10px}.r .pl{display:none}
+ .gt span{display:none}
+ .credits{height:auto;padding:8px 2px 14px;font-size:10.5px}
+ .menu{min-width:220px}
+}
+</style></head><body><div class="app"><aside class="rail"><div class="logo"><svg width="22" height="25" viewBox="-13 -18 26 32"><path d="M0,-16 L11,12 L0,6 L-11,12 Z" fill="none" stroke-width="2" stroke-linejoin="round"/></svg>XPilot</div><a class=""><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>Play</a><a class="on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>Servers</a><a class=""><svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-5a3 3 0 00-3 3"/></svg>Learn</a><a class=""><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/></svg>Maps</a><a class=""><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Develop</a><a class=""><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 2 6 5"/></svg>Community</a><a class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>About</a><div class="sp"></div><div class="live"><span class="dot"></span>meta.xpilot.org<br>play.xpilot.org</div></aside><main class="main"><div class="top"><span class="mlogo logo" style="display:none;padding:0;font-size:18px"><svg width="18" height="21" viewBox="-13 -18 26 32"><path d="M0,-16 L11,12 L0,6 L-11,12 Z" fill="none" stroke-width="2" stroke-linejoin="round"/></svg>XPilot</span><h1>Servers</h1><span class="sp"></span><a class="btn sm ghost">www.xpilot.org</a></div><div class="body"><div class="stage"><div class="crtwrap"><div class="crt"><div class="scr"><div class="pilot"><label>Pilot name</label><span class="nm">CosmicWolf</span></div><div class="grp"><div class="gt"><h3>Classic</h3><span>4.5.x · classic 4.5.5 client</span></div><div class="rows"><div class="r hover"><div style="min-width:0"><div class="m">Tournament</div><div class="hs">157.230.15.236:15345 · 4.5.5</div></div><span class="n pl">0/9</span><span class="n">2 ms</span><span class="split"><a>Join</a><a>▾</a></span></div><div class="r"><div style="min-width:0"><div class="m">Hemet Petroglyph from Maze Sto</div><div class="hs">xpilot.terminus-games.org:15345 · 4.5.4</div></div><span class="n pl">0/25</span><span class="n">17 ms</span><span class="split"><a>Join</a><a>▾</a></span></div><div class="r"><div style="min-width:0"><div class="m">Planet X</div><div class="hs">xpilot.netarbeiter.com:15345 · 4.5.5</div></div><span class="n pl">0/16</span><span class="n">72 ms</span><span class="split"><a>Join</a><a>▾</a></span></div><div class="r"><div style="min-width:0"><div class="m">XPilot-Tournament Map (Bloods</div><div class="hs">xpilot.sschwss.cloud:15345 · 4.5.5</div></div><span class="n pl">0/8</span><span class="n">100 ms</span><span class="split"><a>Join</a><a>▾</a></span></div></div></div><div class="grp"><div class="gt"><h3>XPilot NG / TNG</h3><span>4.7.x ng · 5.x tng · NG client</span></div><div class="rows"><div class="r"><div style="min-width:0"><div class="m">The Killing Field</div><div class="hs">maximegalon.chickenkiller.com:15345 · 5.1.0tng</div></div><span class="n pl">0/22</span><span class="n">117 ms</span><span class="split"><a>Join</a><a>▾</a></span><div class="menu"><div class="h">Join with</div><div class="on">XPilot NG<span>default</span></div><div class="">Classic 4.5.5<span>walls approximate</span></div></div></div><div class="r"><div style="min-width:0"><div class="m">New Dark Hell-Next Generation</div><div class="hs">pguhl2.nine.ch:15345 · 4.7.3ng</div></div><span class="n pl">0/16</span><span class="n">113 ms</span><span class="split"><a>Join</a><a>▾</a></span></div><div class="r"><div style="min-width:0"><div class="m">Grand Prix II</div><div class="hs">maximegalon.chickenkiller.com:15346 · 5.1.0tng</div></div><span class="n pl">0/14</span><span class="n">116 ms</span><span class="split"><a>Join</a><a>▾</a></span></div><div class="r"><div style="min-width:0"><div class="m">Blood&#x27;s vs Smartbots</div><div class="hs">maximegalon.chickenkiller.com:15347 · 5.1.0tng</div></div><span class="n pl">0/10</span><span class="n">117 ms</span><span class="split"><a>Join</a><a>▾</a></span></div></div></div><div class="grp"><div class="gt"><h3>BloodsPilot</h3><span>BloodsPilot client</span></div><div class="rows"><div class="empty">No BloodsPilot servers answering right now.</div></div></div><div class="grp"><div class="gt"><h3>xpilot.io</h3><span>separate game · its own servers</span></div><div class="rows"><div class="io">An XPilot-style browser game by Matt Parker. <span class="split solo"><a>Open ↗</a></span></div></div></div></div><div class="glass"></div></div></div><div class="credits"><b>Credits</b><a>XPilot</a><i>·</i><a>XPilot NG</a><i>·</i><a>BloodsPilot</a><i>·</i><a>meta probing</a><i>·</i><a>unkernel</a><i>·</i><a>wisp-js</a><i>·</i><a>Debian</a></div></div><aside class="side"><div class="card"><div class="radar"></div><h4>Classic · 4.5.5</h4><h2>Tournament</h2><div class="kv" style="margin-top:10px"><span>Author</span><span>Ken Ronny Schouten</span><span>Size</span><span>80×80 · 9 bases</span><span>Host</span><span class="mo">157.230.15.236:15345</span><span>Ping</span><span>2 ms from play.xpilot.org</span></div></div>
+<div class="card note">Each group joins with its own client; ▾ lists the other clients that can join. Ping is measured from play.xpilot.org. Needs a desktop browser and a keyboard.</div></aside></div></main></div></body></html>

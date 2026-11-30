@@ -12,3 +12,16 @@ Nothing here is deployed; these are reference mockups only.
 Each folder has `home.html`, `servers.html`, `game.html`, `style.css` and rendered `png/` (1440x900).
 `build_*.py` regenerate the HTML (shared data in `common/common.py`: servers.json snapshot of 30 Nov 2026).
 `render.sh <dir>` renders PNGs with headless Chrome via `shot.mjs`. `current/` has screenshots of the live sites.
+
+## Round 2: Phosphor × Hangar variations
+
+Hangar's layout with Phosphor's palette and CRT screen, in three type/palette/density variations:
+
+- `6a-phosphor-grotesk/` green · Space Grotesk + JetBrains Mono · medium density
+- `6b-amber-departure/` amber · Departure Mono + Inter + Commit Mono · compact
+- `6c-cyan-vt/` cyan-green · VT323 + Major Mono Display + IBM Plex Sans/Mono · roomy
+
+Each has `home.html`, `servers.html`, `game.html` and `png/` (1440x900 plus `servers-mobile.png` at 390x844).
+Regenerate with `python3 build_combo.py`; render with `./render2.sh <dir>`.
+`fonts/` self-hosts Departure Mono and Commit Mono (OFL, licences included); the other fonts are Google Fonts (OFL).
+`page/` holds the composite images used on the review Page.
