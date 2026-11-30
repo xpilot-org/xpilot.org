@@ -246,7 +246,7 @@ span.imgbox img {
 
 
 /* 2026: browser play button: a raised, clickable button in the menu's red */
-.play		{ margin: 4px 0px 26px 0px; }
+.play		{ margin: 4px 0px 26px 0px; text-align: center; }
 .play a.button	{ display: inline-block; padding: 10px 22px; background-color: #f83820; color: #ffffff;
 		  font-weight: bold; font-size: 1.25em; text-decoration: none; cursor: pointer;
 		  border: 2px solid; border-color: #ffb0a0 #8a1a08 #8a1a08 #ffb0a0; border-radius: 4px;
