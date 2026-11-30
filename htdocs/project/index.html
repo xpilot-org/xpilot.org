@@ -1,0 +1,90 @@
+<HTML>
+<HEAD>
+
+<!-- The HTML spec. recommends the TITLE be no longer than 64 characters. -->
+    <TITLE>The XPilot game project page at sourceforge</TITLE>
+
+<!-- X11-based is a little bit misleading -->
+    <META NAME="description" CONTENT="The XPilot game project page at sourceforge">
+
+</HEAD>
+
+<!-- added BGCOLOR="black" to suit image-free surfers like me -->
+<!-- removed RGB="#000000", weblint says it's unkown -->
+<BODY BACKGROUND="starfield.gif" BGCOLOR="black" TEXT="#ffffff" 
+      VLINK="#bbaa99" LINK="#ffaa00" ALINK="#ff0000">
+
+<!-- clear must be followed by a parameter -->
+<BR CLEAR=all>
+
+<!-- H1 around images is of no use? -->
+<CENTER><IMG ALT="The XPilot Page" SRC="banner.gif"></CENTER><!-- WIDTH=80% -->
+
+This is the XPilot game development project page at sourceforge.
+<br>It is aimed at XPilot programmers.
+<br>Game players better go to the
+<A HREF="http://xpilotgame.sourceforge.net/">XPilot homepage.</A>
+
+<P>
+To participate in the development, submit bug reports, patches or feature requests go
+<A HREF="http://sourceforge.net/projects/xpilotgame/">here.</A>
+
+<P>
+You can browse the source code online
+<A HREF="http://cvs.sourceforge.net/cgi-bin/viewcvs.cgi/xpilotgame/">here</A>.
+
+<P>
+The most convenient way to remain up to date with the XPilot source code
+is to use anonymous <A HREF="http://www.cvshome.org/">CVS</A>.
+It gives you access to the current state of the source
+and allows you to query changes over time.
+The XPilot CVS repository can be checked out
+with the following two commands.
+For user <I>anonymous</I> you do not need to enter a password.
+Simply press the Enter key when prompted for a password.
+
+<P><TT>cvs -d:pserver:anonymous@cvs.xpilotgame.sourceforge.net:/cvsroot/xpilotgame login
+<BR>&nbsp;<BR>
+cvs -z5 -d:pserver:anonymous@cvs.xpilotgame.sourceforge.net:/cvsroot/xpilotgame co xpilot
+</TT>
+
+<P>
+The first command has to be done only once.  The login information
+will be stored in the .cvspass file in your home directory for
+later automatic retrieval.
+After the checkout the -d parameter does not need to be given anymore
+if you are in the xpilot directory tree.  There you can do
+<TT>cvs update -dP</TT>
+to update the source tree
+or
+<TT>cvs diff -c -D now</TT>
+to compare your source with the repository.
+
+<P>
+If you are connected over a slow modem link you can speedup your CVS commands
+by explicitly setting the compression level with the -z parameter.  For example
+<TT>cvs -z9 update -dP</TT> will apply the highest compression level.
+
+<P>
+At each CVS checkin a message is sent to the XPilot CVS report mailing list.
+These messages are only useful for active XPilot developers.  They contain
+a short summary of the change plus a context diff of the code.
+To subscribe to this mailing list go
+<A HREF="http://lists.sourceforge.net/lists/listinfo/xpilotgame-cvsreport">here.</A>
+
+<P>
+These services are hosted by 
+<A href="http://sourceforge.net">
+<IMG src="http://sourceforge.net/sflogo.php?group_id=14558&type=1" width="88"
+height="31" border="0" alt="SourceForge Logo"></A> 
+
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-13121787-1");
+pageTracker._trackPageview();
+} catch(err) {}</script></body>
+</HTML>

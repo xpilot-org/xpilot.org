@@ -1,0 +1,6 @@
+# Cloudflare Pages project for the classic XPilot website.
+# Publish directory is the existing htdocs/ tree. Do not attach a custom
+# domain or change xpilot.org DNS until cutover is explicitly approved.
+name = "xpilot-www"
+compatibility_date = "2026-11-29"
+pages_build_output_dir = "htdocs"
