@@ -122,6 +122,29 @@ kbd{font:500 11.5px var(--mono);min-width:54px;text-align:center;padding:3px 8px
 .ni{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.ni:first-of-type{border:0}
 .ni .d{font:11.5px var(--mono);color:var(--dim)}.ni b{font-weight:600}.ni p{color:var(--mut)}
 .tag{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:12px;margin:0 6px 8px 0}
+/* home v2 */
+.hbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:minmax(0,1fr);overflow:hidden;gap:22px;padding:22px 24px 0}
+.hcrt{flex:1;min-height:0}
+.hframe{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;object-position:50%% 45%%;filter:saturate(1.05) contrast(1.05)}
+.hshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85) 0%%,rgba(0,0,0,.5) 38%%,transparent 62%%),linear-gradient(0deg,rgba(0,0,0,.85),transparent 45%%)}
+.hcopy{position:absolute;left:44px;bottom:48px;z-index:2;max-width:520px}
+.wm{font:%(dispw)s %(wmfs)spx/0.9 var(--disp);letter-spacing:%(wmls)s;color:var(--acc);text-shadow:0 0 30px color-mix(in srgb,var(--acc) 50%%,transparent)}
+.hcopy p{font-size:18px;color:var(--txt);margin:14px 0 24px}
+.hcta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.hcta small{font:12px var(--mono);color:var(--mut)}
+.btn.big{padding:14px 30px;font-size:16px;border-radius:12px}
+.hcap{position:absolute;right:22px;top:18px;z-index:2;font:500 11px var(--mono);letter-spacing:1.5px;color:var(--acc);background:rgba(0,0,0,.55);padding:5px 10px;border-radius:6px;border:1px solid color-mix(in srgb,var(--acc) 30%%,transparent)}
+.hcap::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%%;background:var(--acc);box-shadow:0 0 8px var(--acc);margin-right:8px}
+.hside{display:flex;flex-direction:column;gap:14px;min-height:0;overflow:hidden}
+.hlist{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-family:var(--mono)}
+.hlh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.hlh h4{font:600 11px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}.hlh a{font:12px var(--ui);color:var(--acc)}
+.mg{margin-bottom:10px}.mg .gt{padding:3px 10px}.mg .gt h3{font-size:%(mgfs)spx}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 10px;border-top:1px solid color-mix(in srgb,var(--acc) 8%%,transparent)}.mr:first-child{border-top:0}
+.mm{font-size:12.5px;color:color-mix(in srgb,var(--txt) 72%%,var(--acc) 10%%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp{font-size:11.5px;color:var(--dim);white-space:nowrap}
+.mr .split a{padding:2px 9px;font-size:12px}.mr .split a:last-child{padding:2px 6px}
+.thumbs{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px;padding-bottom:50px}
+.thumbs figure{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);min-height:0;background:#000}
+.thumbs img{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;object-position:100%% 50%%;display:block}
+.thumbs figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font:500 10px var(--mono);letter-spacing:1px;color:var(--txt);background:linear-gradient(0deg,rgba(0,0,0,.85),transparent)}
 /* mobile */
 @media (max-width:600px){
  .app{display:block}.rail{display:none}.side{display:none}
@@ -135,6 +158,14 @@ kbd{font:500 11.5px var(--mono);min-width:54px;text-align:center;padding:3px 8px
  .gt span{display:none}
  .credits{height:auto;padding:8px 2px 14px;font-size:10.5px}
  .menu{min-width:220px}
+ .hbody{display:block;padding:12px 10px 0;overflow:hidden;height:calc(100%% - 52px)}
+ .pg-home .stage{height:auto}
+ .hcrt{height:440px;flex:none}.hcopy{left:20px;right:20px;bottom:22px}.hcopy p{font-size:15px;margin:8px 0 16px}
+ .wm{font-size:calc(%(wmfs)spx * .62)}
+ .hframe{object-position:58%% 40%%}.hcap{right:12px;top:12px;font-size:9.5px}
+ .hside{margin-top:12px}.thumbs{display:none}
+ .pg-home .credits{display:none}
+ .dtop{display:none}
 }
 """
 def ship(sz=22,w=2): return f'<svg width="{sz}" height="{sz*1.15:.0f}" viewBox="-13 -18 26 32"><path d="{SHIP}" fill="none" stroke-width="{w}" stroke-linejoin="round"/></svg>'
@@ -155,6 +186,7 @@ def iogrp(): return '<div class="grp"><div class="gt"><h3>xpilot.io</h3><span>se
 def mlogo(): return f'<span class="mlogo logo" style="display:none;padding:0;font-size:18px">{ship(18)}XPilot</span>'
 def build(key, v):
     v=dict(v); v["herofs"]={"6a-phosphor-grotesk":60,"6b-amber-departure":50,"6c-cyan-vt":84}[key]; v["herolh"]={"6a-phosphor-grotesk":"1.0","6b-amber-departure":"1.08","6c-cyan-vt":".86"}[key]
+    v["wmfs"]={"6a-phosphor-grotesk":120,"6b-amber-departure":104,"6c-cyan-vt":170}[key]; v["wmls"]={"6a-phosphor-grotesk":"-5px","6b-amber-departure":"-2px","6c-cyan-vt":"6px"}[key]; v["mgfs"]={"6a-phosphor-grotesk":11,"6b-amber-departure":12,"6c-cyan-vt":17}[key]
     css = CSS % v
     if key=="6c-cyan-vt": css += ".logo{font-size:19px;letter-spacing:1px}.gt h3{font-weight:400}.stat b{font-size:34px;line-height:1}"
     if key=="6b-amber-departure": css += ".gt h3{font-weight:400}.top h1{font-family:var(--head);font-weight:400}.card h2{font-family:var(--head);font-weight:400}"
@@ -167,12 +199,14 @@ def build(key, v):
     lst = f'<div class="pilot"><label>Pilot name</label><span class="nm">CosmicWolf</span></div>{grp(SERV[0],hover=("classic",0))}{grp(SERV[1],open_=("ng",0))}{grp(SERV[2])}{iogrp()}'
     servers = f'{head}<body><div class="app">{rail("Servers")}<main class="main"><div class="top">{mlogo()}<h1>Servers</h1><span class="sp"></span><a class="btn sm ghost">www.xpilot.org</a></div><div class="body"><div class="stage"><div class="crtwrap"><div class="crt"><div class="scr">{lst}</div><div class="glass"></div></div></div>{credits()}</div>{side_sel}</div></main></div></body></html>'
     game = f'{head}<body><div class="app">{rail("Servers")}<main class="main"><div class="top"><a class="crumb">Servers</a><span class="crumb">›</span><h1>Tournament</h1><span class="crumb" style="font-family:var(--mono);font-size:12px">157.230.15.236:15345 · classic 4.5.5</span><span class="sp"></span><span class="crumb"><span class="dot"></span>2 ms</span><a class="btn sm p">Leave</a></div><div class="body"><div class="stage"><div class="crtwrap"><div class="crt"><div class="gscr"><img src="../common/game.png"></div><div class="glass"></div></div></div>{credits()}</div>{side_game}</div></main></div></body></html>'
-    hero_t={"6a-phosphor-grotesk":"Thrust. Shield.<br><em>Outfly everyone.</em>","6b-amber-departure":"The 1991 dogfight,<br><em>now in your browser.</em>","6c-cyan-vt":"THRUST. SHIELD.<br><em>OUTFLY EVERYONE.</em>"}[key]
-    home = f'''{head}<body><div class="app">{rail("Play")}<main class="main"><div class="top"><h1>Home</h1><span class="sp"></span><a class="btn sm ghost">Download 4.5.5</a><a class="btn sm p">▶ Play</a></div><div class="home">
-<div class="hero"><div><div class="eyebrow">Multiplayer space action · since 1991</div><h2>{hero_t}</h2><p>The classic X11 space game with real physics, against pilots around the world. Classic 4.5.5, NG and BloodsPilot clients, built from source and running in your browser.</p><div class="ctas"><a class="btn p">▶ Play now</a><a class="btn">Download 4.5.5</a><small>desktop + keyboard · ~14 MB</small></div></div>
-<div class="crt"><div class="gscr"><img src="../common/game.png"></div><div class="glass"></div></div></div>
-<div class="stats"><div class="stat"><b>1991</b><span>first flight</span></div><div class="stat"><b>3</b><span>clients in the browser</span></div><div class="stat"><b>200+</b><span>community maps</span></div><div class="stat"><b>1992→</b><span>full git history on GitHub</span></div></div>
-<div class="cols"><div class="card"><h4>News</h4>{"".join(f'<div class="ni"><span class="d">{d}</span><div><b>{t}</b><p>{b}</p></div></div>' for d,t,b in NEWS[:2])}</div><div class="card"><h4>Development lines</h4>{"".join(f'<span class="tag">{a}</span>' for a,b,c in LINES)}<p class="note" style="margin-top:4px">Source: github.com/xpilot-org/xpilot</p></div></div>
-{credits()}</div></main></div></body></html>'''
+    TOP={"classic":[0,1,2],"ng":[1,2,0]}
+    def mini(g):
+        rows="".join(f'<div class="mr"><span class="mm">{h(g["servers"][i][0])}</span><span class="mp">{g["servers"][i][5]} ms</span><span class="split{" solo" if len(g["clients"])<2 else ""}"><a>Join</a>{"" if len(g["clients"])<2 else "<a>▾</a>"}</span></div>' for i in TOP[g["id"]])
+        return f'<div class="mg"><div class="gt"><h3>{g["name"]}</h3></div><div class="rows">{rows}</div></div>'
+    slist=f'<div class="hlist"><div class="hlh"><h4>Live servers</h4><a>All servers →</a></div>{mini(SERV[0])}{mini(SERV[1])}<div class="mg"><div class="gt"><h3>xpilot.io</h3></div><div class="rows"><div class="mr"><span class="mm">Separate browser game</span><span class="split solo"><a>Open ↗</a></span></div></div></div></div>'
+    line={"6a-phosphor-grotesk":"The 1991 multiplayer space game, in your browser.","6b-amber-departure":"The 1991 multiplayer space game, in your browser.","6c-cyan-vt":"The 1991 multiplayer space game, in your browser."}[key]
+    hero=f'<div class="hcrt crt"><img class="hframe" src="../common/f-ng-killing-hero.png"><div class="hshade"></div><div class="hcopy"><div class="wm">XPILOT</div><p>{line}</p><div class="hcta"><a class="btn p big">▶ Play now</a><small>Desktop browser + keyboard · ~14 MB first load</small></div></div><div class="hcap">LIVE · THE KILLING FIELD · XPILOT NG CLIENT</div><div class="glass"></div></div>'
+    thumbs='<div class="thumbs"><figure><img src="../common/game.png"><figcaption>TOURNAMENT · CLASSIC</figcaption></figure><figure><img src="../common/f-ng-gp2.png"><figcaption>GRAND PRIX II · NG</figcaption></figure></div>'
+    home = f'''{head}<body class="pg-home"><div class="app">{rail("Play")}<main class="main"><div class="top">{mlogo()}<h1 class="dtop">Home</h1><span class="sp"></span><a class="btn sm ghost">Download</a><a class="btn sm ghost">GitHub</a></div><div class="hbody"><div class="stage">{hero}{credits()}</div><aside class="hside">{slist}{thumbs}</aside></div></main></div></body></html>'''
     for n,b in [("home",home),("servers",servers),("game",game)]: open(f"{D}/{key}/{n}.html","w").write(b)
 for k,v in V.items(): build(k,v)

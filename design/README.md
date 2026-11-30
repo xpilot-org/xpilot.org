@@ -25,3 +25,9 @@ Each has `home.html`, `servers.html`, `game.html` and `png/` (1440x900 plus `ser
 Regenerate with `python3 build_combo.py`; render with `./render2.sh <dir>`.
 `fonts/` self-hosts Departure Mono and Commit Mono (OFL, licences included); the other fonts are Google Fonts (OFL).
 `page/` holds the composite images used on the review Page.
+
+### Round 2b: game-first home pages
+
+`home.html` in each 6x variation now leads with a large real NG frame (The Killing Field, captured from play.xpilot.org),
+minimal copy (wordmark, one line, Play + one-line requirements), a compact live server list and two more frames.
+`png/home-mobile.png` is the phone render. Raw captures are in `frames/`, crops in `common/f-*.png`.
