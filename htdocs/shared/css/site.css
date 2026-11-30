@@ -244,3 +244,9 @@ span.imgbox img {
 	background-position:	bottom left;
 }
 
+
+/* 2026: browser play */
+#menu li.play, #menu li.play a { background-color: #2a6df4; }
+.playnow { display: block; margin: 0 0 20px 0; padding: 14px 18px; border: 2px solid #ffffff;
+	background-color: #2a6df4; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 1.3em; }
+.playnow small { display: block; font-weight: normal; font-size: 0.75em; margin-top: 4px; }
