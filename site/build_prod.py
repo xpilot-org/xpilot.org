@@ -22,7 +22,7 @@ PAGES = [
     ("about", "/about/", "About — XPilot",
      "The origin of XPilot, its authors, milestones since 1991, and the site news archive."),
     ("modern", "/modern/", "How is this possible? — XPilot in 2026",
-     "How XPilot runs in the browser in 2026: XPilot Web, direct WebTransport, the HTTPS meta server, and the original Linux clients in WebAssembly."),
+     "How XPilot runs in the browser in 2026: XPilot Web, direct WebTransport, the HTTPS meta server, XPilot Infinity, and the vision and roadmap."),
 ]
 
 ANCHOR_PAGE = {
@@ -37,7 +37,7 @@ ANCHOR_PAGE = {
     "pg-about": "about", "xp-story": "about", "xp-description": "about", "xp-authors": "about",
     "xp-milestones": "about", "xp-identity": "about", "xp-contact": "about", "xp-updates": "about",
     "pg-modern": "modern", "xp-web": "modern", "xp-transport": "modern", "xp-https-meta": "modern",
-    "xp-unkernel": "modern", "xp-repos": "modern",
+    "xp-unkernel": "modern", "xp-infinity": "modern", "xp-vision": "modern", "xp-repos": "modern",
 }
 
 # (path_under_htdocs, destination, preserve_hash)
@@ -536,6 +536,17 @@ def sync_htdocs() -> None:
     assert "https://meta2.xpilot.org/v1/servers.json" in modern
     assert "/development/#xp-protocols" in modern
     assert "https://github.com/kekyo/xpilot-infinity" in modern
+    assert 'id="xp-infinity"' in modern
+    assert "xpilot-infinity-v1" in modern
+    assert "0x4F15" in modern
+    assert 'id="xp-vision"' in modern
+    assert "Vision and roadmap" in modern
+    assert "single binary" in modern
+    assert "embeddable xpilot-edge" in modern
+    assert "meta2 heartbeats" in modern
+    assert "ship-shape editor" in modern
+    assert "daily DNS re-lookup" in modern
+    assert "end of 2027" in modern
     assert "href=\"https://play.xpilot.org/\"" in modern
     assert "Old Architecture (1992–2025)" in modern
     assert "New Architecture (2026)" in modern
