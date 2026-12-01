@@ -26,26 +26,29 @@ jobs:
           persist-credentials: false
 
       - name: Run Semgrep
-        run: >
-          docker run --rm
-          -v "$PWD:/src"
-          -w /src
-          semgrep/semgrep:1.187.0
-          semgrep scan --config auto --sarif --output /src/semgrep.sarif
-          --exclude '*.png' --exclude '*.jpg' --exclude '*.jpeg' --exclude '*.gif'
-          --exclude '*.ico' --exclude '*.svg' --exclude '*.xcf' --exclude '*.gz'
-          --exclude '*.woff' --exclude '*.woff2' --exclude '*.ttf' --exclude '*.eot'
-          --exclude '**/node_modules/**' --exclude '**/__pycache__/**'
-          --exclude 'site/dist/**' --exclude 'site/out/**'
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$PWD:/src" \
+            -w /src \
+            semgrep/semgrep:1.187.0 \
+            semgrep scan --config auto --sarif --output /src/semgrep.sarif \
+            --exclude '*.png' --exclude '*.jpg' --exclude '*.jpeg' --exclude '*.gif' \
+            --exclude '*.ico' --exclude '*.svg' --exclude '*.xcf' --exclude '*.gz' \
+            --exclude '*.woff' --exclude '*.woff2' --exclude '*.ttf' --exclude '*.eot' \
+            --exclude '**/node_modules/**' --exclude '**/__pycache__/**' \
+            --exclude 'site/dist/**' --exclude 'site/out/**'
 
       - name: Compact SARIF
         run: |
+          # Docker may write the SARIF as root; make it readable/writable first.
+          sudo chmod a+rw semgrep.sarif
           python3 << 'PY'
           import gzip, json
           from pathlib import Path
 
-          path = Path("semgrep.sarif")
-          data = json.loads(path.read_text())
+          src = Path("semgrep.sarif")
+          dest = Path("semgrep-compact.sarif")
+          data = json.loads(src.read_text())
 
           def strip_snippets(obj):
               if isinstance(obj, dict):
@@ -64,12 +67,11 @@ jobs:
               artifacts = run.get("artifacts") or []
               for artifact in artifacts:
                   artifact.pop("contents", None)
-              # Keep artifact URIs (no file bodies) if present; drop if empty.
               if not artifacts:
                   run.pop("artifacts", None)
 
           raw = json.dumps(data, separators=(",", ":")).encode()
-          path.write_bytes(raw)
+          dest.write_bytes(raw)
           gz = len(gzip.compress(raw, compresslevel=9))
           findings = sum(len(run.get("results") or []) for run in data.get("runs", []))
           print(f"Compacted Semgrep SARIF: {len(raw)} bytes, {gz} gzipped, {findings} findings")
@@ -84,5 +86,5 @@ jobs:
         if: success()
         uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
         with:
-          sarif_file: semgrep.sarif
+          sarif_file: semgrep-compact.sarif
           category: semgrep
