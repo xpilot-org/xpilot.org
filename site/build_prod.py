@@ -539,19 +539,21 @@ def sync_htdocs() -> None:
     assert "<title>Bringing XPilot to the web era</title>" in modern
     assert '<h1 class="pg">Bringing XPilot to the web era</h1>' in modern_art
     assert '<h1 class="pg">How is this possible?</h1>' not in modern_art
-    assert "The problems" in modern_art
-    assert "Hard to try and play" in modern_art and "Painful to host" in modern_art and "Aging discovery" in modern_art and "Fragmented ecosystem" in modern_art
+    assert "XPilot was built in 1991, before the web even existed. The game clients and servers:" in modern_art
+    assert "make rich use of protocols and ports" in modern_art and "primarily built for Unix workstations" in modern_art and "predate modern transport encryption" in modern_art
+    assert "addresses this without breaking Classic, NG, TNG, or Infinity" in modern_art
+    assert "The problems" not in modern_art
     assert "Where it falls short today" not in modern_art
     assert "How 2026 builds on it" not in modern_art
-    assert modern_art.find("The problems") < modern_art.find('class="pillars"')
+    assert modern_art.find("predate modern transport encryption") < modern_art.find('class="pillars"')
     assert "What was wrong" not in modern_art
     assert "How 2026 fixes it" not in modern_art
-    assert "cached or stale DNS" in modern_art
+    assert "predate modern transport encryption" in modern_art
     assert "daily DNS re-lookup" in modern_art
     assert "list-style: disc outside" in modern
     assert 'class="plain points"' in modern_art
-    assert "easy to play and easy to host" in modern
-    assert "before the World Wide Web even existed" in modern_art
+    assert "easy to play and easy to host" not in modern
+    assert "before the web even existed" in modern_art
     assert "XPilot Web 0.5" not in modern_art
     assert "Align protocols with modern standards" in modern_art
     assert "Leverage modern browsers for fast, easy play" in modern_art

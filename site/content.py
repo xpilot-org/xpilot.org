@@ -278,13 +278,13 @@ PATCH_TNG = X('https://github.com/xpilot-org/xpilot-web/blob/main/patches/tng-ht
 PATCH_INF = X('https://github.com/xpilot-org/xpilot-web/blob/main/patches/infinity-https-meta-and-multiorigin.patch', 'Infinity')
 
 PROBLEMS = (
-    '<h3 class="arch-h" id="xp-problems">The problems</h3>' +
+    '<span id="xp-problems" hidden></span>' +
     POINTS([
-        '<b>Hard to try and play.</b> Native installs and X11/OS setup, and no instant play in a browser tab.',
-        '<b>Painful to host.</b> Ephemeral UDP port ranges that need port forwarding behind modern NATs and firewalls.',
-        '<b>Aging discovery.</b> An unencrypted TCP 4401 / UDP 5500 meta protocol on a single VM, with no TLS, no transport discovery, and cached or stale DNS.',
-        '<b>Fragmented ecosystem.</b> Classic, NG, TNG, and Infinity all need modern upgrades without breaking their game wire protocols.',
-    ])
+        'make rich use of protocols and ports, which means cumbersome network and router configuration, and restricted hosting options',
+        'were primarily built for Unix workstations and servers, which are not the common computing environments today',
+        'predate modern transport encryption, leaving discovery and connections unencrypted',
+    ]) +
+    P('Bringing it to the web era addresses this without breaking Classic, NG, TNG, or Infinity.')
 )
 PILLARS = (
     PROBLEMS +
@@ -527,7 +527,7 @@ EDGE_BENEFITS = '<ul class="plain points sub2">' + ''.join('<li>%s</li>' % i for
   ]) + '</ul>'
 
 # ---------------- Modern (2026) ----------------
-modern = page('modern', 'Bringing XPilot to the web era', 'XPilot was built in 1991, before the World Wide Web even existed. Bringing it to the web era means making it easy to play and easy to host today, without breaking Classic, NG, TNG, or Infinity.',
+modern = page('modern', 'Bringing XPilot to the web era', 'XPilot was built in 1991, before the web even existed. The game clients and servers:',
   H2('modern-protocols', 'Web protocols', 'Hosting and connecting') +
   '<span id="xpilot-web-protocols" hidden></span>' +
   P('Discovery and transport move to HTTPS, WebTransport, and WebSocket, which work through NATs, firewalls, and browsers. The specs, the sidecar, and the server patches live in ' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + '.') +
