@@ -21,6 +21,8 @@ PAGES = [
      "The XPilot community: live servers, tournaments from 1994 to 2002, Kogi's guide, and players' pages."),
     ("about", "/about/", "About — XPilot",
      "The origin of XPilot, its authors, milestones since 1991, and the site news archive."),
+    ("modern", "/modern/", "How is this possible? — XPilot in 2026",
+     "How XPilot runs in the browser in 2026: XPilot Web, direct WebTransport, the HTTPS meta server, and the original Linux clients in WebAssembly."),
 ]
 
 ANCHOR_PAGE = {
@@ -34,6 +36,8 @@ ANCHOR_PAGE = {
     "xp-community": "community", "xp-advice": "community", "xp-pages": "community",
     "pg-about": "about", "xp-story": "about", "xp-description": "about", "xp-authors": "about",
     "xp-milestones": "about", "xp-identity": "about", "xp-contact": "about", "xp-updates": "about",
+    "pg-modern": "modern", "xp-web": "modern", "xp-transport": "modern", "xp-https-meta": "modern",
+    "xp-unkernel": "modern", "xp-repos": "modern",
 }
 
 # (path_under_htdocs, destination, preserve_hash)
@@ -484,6 +488,8 @@ def sync_htdocs() -> None:
     assert "is live: a native browser client" in home
     assert 'class="announce"' in home
     assert "/about/#xp-updates" in home
+    assert "/modern/" in home
+    assert "How is this possible?" in home
     assert "/development/#xp-protocols" in home
     assert "font-weight:600" in home
     assert "#f1f5f9" in home
@@ -505,7 +511,27 @@ def sync_htdocs() -> None:
     assert "https://github.com/pithings/unkernel" in about
     assert "https://meta2.xpilot.org/v1/servers.json" in about
     assert "December 2026" in about and "xpilot-edge" in about
-    for pg_ in (home, gp, about):
+    assert "How is this possible?" in about
+    modern = (HTDOCS / "modern" / "index.html").read_text()
+    assert 'class="view inner ed on"' in modern
+    assert 'class="view home on"' not in modern
+    assert "How is this possible?" in modern
+    assert "XPilot in 2026:" in modern
+    assert "XPilot Web 0.5" in modern
+    assert "Direct WebTransport and UDP-Relay" in modern
+    assert "auto-rotating 13-day pinned ECDSA" in modern
+    assert "https://github.com/xpilot-org/xpilot-web" in modern
+    assert "https://github.com/xpilot-org/xpilot-edge" in modern
+    assert "https://github.com/xpilot-org/xpilot-meta" in modern
+    assert "https://github.com/xpilot-org/xpilot-play" in modern
+    assert "https://github.com/xpilot-org/xpilot-servers" in modern
+    assert "https://github.com/xpilot-org/xpilot-infra" in modern
+    assert "https://github.com/xpilot-org/xpilot" in modern
+    assert "https://github.com/pithings/unkernel" in modern
+    assert "https://meta2.xpilot.org/v1/servers.json" in modern
+    assert "/development/#xp-protocols" in modern
+    assert "href=\"https://play.xpilot.org/\"" in modern
+    for pg_ in (home, gp, about, modern):
         assert 'class="chip' not in pg_ and "Mostly for historical interest" not in pg_ and 'class="rh"' not in pg_
         assert '<div class="intro">' not in pg_
         assert "summary::-webkit-details-marker{display:none}" in pg_

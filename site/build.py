@@ -31,7 +31,7 @@ assert split.count(' data-stage ')==1
 split=split.replace(' data-stage ',' data-stage data-go="lobby" role="button" ')
 split=split.replace('<a class="cta big" href="https://play.xpilot.org/" target="_blank" rel="noopener"><i></i>Play</a>','<a class="cta big play2" href="#" data-go="lobby"><i></i><span class="p2"><b>Play in browser</b><small class="p2-new">XPilot Web <em class="p2-badge">NEW!</em></small><small>Classic, NG, BloodsPilot, xpilot.io</small></span></a>')
 assert 'play2' in split
-_ann='<aside class="announce"><p><span class="when">1 December 2026</span><b>XPilot Web 0.5</b> is live: a native browser client, direct WebTransport, and a new HTTPS meta server. <a class="xl" href="https://play.xpilot.org/">Play now</a> · <a class="xl" href="#" data-go="inner" data-anchor="xp-updates">What\'s new</a> · <a class="xl" href="#" data-go="inner" data-anchor="xp-protocols">Protocol specs</a></p></aside>'
+_ann='<aside class="announce"><p><span class="when">1 December 2026</span><b>XPilot Web 0.5</b> is live: a native browser client, direct WebTransport, and a new HTTPS meta server. <a class="xl" href="#" data-go="inner" data-anchor="pg-modern">How is this possible?</a> · <a class="xl" href="#" data-go="inner" data-anchor="xp-updates">What\'s new</a></p></aside>'
 assert '<div class="acts">' in split
 split=split.replace('<div class="acts">', _ann+'<div class="acts">', 1)
 assert 'announce' in split and "What's new" in split

@@ -39,7 +39,7 @@ Account id: `3fea5563acad414fa36c40d5c440368f`.
 
 ## URLs
 
-New pages: `/`, `/gameplay/`, `/development/`, `/community/`, `/about/`, `/play/`.
+New pages: `/`, `/gameplay/`, `/development/`, `/community/`, `/about/`, `/modern/`, `/play/`.
 
 `/play/` loads the live server list from `https://play.xpilot.org/servers.json` (CORS is open) and Join launches `https://play.xpilot.org/?server=host:port&client=…`. xpilot.io is linked out to https://xpilot.io/. If the list is unavailable, the page still links to play.xpilot.org.
 

@@ -3,22 +3,24 @@ type State = "home" | "inner";
 
 const PLAY = "https://play.xpilot.org/";
 const PAGE_PATH: Record<string, string> = {
-  gameplay: "/gameplay/", development: "/development/", community: "/community/", about: "/about/"
+  gameplay: "/gameplay/", development: "/development/", community: "/community/", about: "/about/", modern: "/modern/"
 };
 const PATH_PAGE: Record<string, string> = {
-  "/gameplay": "gameplay", "/development": "development", "/community": "community", "/about": "about"
+  "/gameplay": "gameplay", "/development": "development", "/community": "community", "/about": "about", "/modern": "modern"
 };
 const ANCHOR_PAGE: Record<string, string> = {
   "pg-gameplay": "gameplay", "xp-rules": "gameplay", "xp-families": "gameplay", "xp-clients": "gameplay",
   "xp-guides": "gameplay", "xp-ongoing": "gameplay", "xp-maps": "gameplay", "xp-ranking": "gameplay",
   "xp-recordings": "gameplay", "xp-bm": "gameplay", "classic": "gameplay", "ng": "gameplay",
   "bloodspilot": "gameplay", "xpilot-io": "gameplay", "families": "gameplay",
-  "pg-development": "development", "xp-source": "development", "xp-forks": "development",
+  "pg-development": "development", "xp-source": "development", "xp-protocols": "development", "xp-forks": "development",
   "xp-faq": "development", "xp-future": "development", "xp-history": "development",
   "pg-community": "community", "xp-live": "community", "xp-users": "community", "xp-devs": "community",
   "xp-community": "community", "xp-advice": "community", "xp-pages": "community",
   "pg-about": "about", "xp-story": "about", "xp-description": "about", "xp-authors": "about",
-  "xp-milestones": "about", "xp-identity": "about", "xp-contact": "about", "xp-updates": "about"
+  "xp-milestones": "about", "xp-identity": "about", "xp-contact": "about", "xp-updates": "about",
+  "pg-modern": "modern", "xp-web": "modern", "xp-transport": "modern", "xp-https-meta": "modern",
+  "xp-unkernel": "modern", "xp-repos": "modern"
 };
 
 function mount(root: HTMLElement): () => void {
