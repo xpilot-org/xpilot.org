@@ -22,7 +22,7 @@ PAGES = [
     ("about", "/about/", "About — XPilot",
      "The origin of XPilot, its authors, milestones since 1991, and the site news archive."),
     ("modern", "/modern/", "Modern XPilot",
-     "How XPilot runs in the browser in 2026: XPilot Web, direct WebTransport, the HTTPS meta server, unkernel Linux clients, and two tracks for the meta and game protocols."),
+     "Making it easier to experience XPilot in today's modern world: modern protocols for hosting and connecting, and fast browser play at play.xpilot.org, without breaking Classic, NG, TNG, or Infinity."),
 ]
 
 ANCHOR_PAGE = {
@@ -37,7 +37,8 @@ ANCHOR_PAGE = {
     "pg-about": "about", "xp-story": "about", "xp-description": "about", "xp-authors": "about",
     "xp-milestones": "about", "xp-identity": "about", "xp-contact": "about", "xp-updates": "about",
     "pg-modern": "modern", "xp-web": "modern", "xp-transport": "modern", "xp-https-meta": "modern",
-    "xp-unkernel": "modern", "xp-vision": "modern", "xp-maintainers": "modern", "xp-repos": "modern", "xp-infinity": "development",
+    "xp-unkernel": "modern", "xp-vision": "modern", "xp-maintainers": "modern", "xp-repos": "modern",
+    "modern-protocols": "modern", "xpilot-web-protocols": "modern", "browser-play": "modern", "xp-infinity": "development",
 }
 
 # (path_under_htdocs, destination, preserve_hash)
@@ -494,10 +495,12 @@ def sync_htdocs() -> None:
     assert "How is this possible?" in home
     assert 'data-anchor="pg-modern">How is this possible?</a>' in home
     assert 'data-anchor="pg-modern">Modern</a>' in home
-    assert 'data-anchor="xp-transport">WebTransport</a>' in home
-    assert 'data-anchor="xp-https-meta">Meta2</a>' in home
-    assert "/modern/#xp-transport" in home
-    assert "/modern/#xp-https-meta" in home
+    assert 'data-anchor="modern-protocols">xpilot-web-protocols</a>' in home
+    assert 'data-anchor="browser-play">web apps</a>' in home
+    assert 'data-anchor="xp-maintainers">maintainers</a>' in home
+    assert "/modern/#modern-protocols" in home
+    assert "/modern/#browser-play" in home
+    assert "/modern/#xp-maintainers" in home
     assert "/development/#xp-protocols" in home
     assert "font-weight:600" in home
     assert "#f1f5f9" in home
@@ -543,9 +546,16 @@ def sync_htdocs() -> None:
     assert "daily DNS re-lookup" in modern_art
     assert "list-style: disc outside" in modern
     assert 'class="plain points"' in modern_art
-    assert "two tracks that move XPilot onto the modern web" in modern
-    assert "XPilot Web 0.5" in modern
-    assert "Direct WebTransport and UDP-Relay" in modern
+    assert "easier to experience XPilot in today" in modern
+    assert "before the World Wide Web even existed" in modern_art
+    assert "XPilot Web 0.5" not in modern_art
+    assert "Align protocols with modern standards" in modern_art
+    assert "Leverage modern browsers for fast, easy play" in modern_art
+    assert "xpilot-web-protocols" in modern_art
+    assert "Web apps" in modern_art
+    assert "pilot accounts" in modern_art
+    assert "ship editor" in modern_art
+    assert "map editor" in modern_art
     assert "auto-rotating 13-day pinned ECDSA" in modern
     assert "https://github.com/xpilot-org/xpilot-web" in modern
     assert "https://github.com/xpilot-org/xpilot-edge" in modern
@@ -558,16 +568,14 @@ def sync_htdocs() -> None:
     assert "https://github.com/pithings/unkernel" in modern
     assert "https://meta2.xpilot.org/v1/servers.json" in modern
     assert "/development/#xp-protocols" in modern
-    assert 'id="xp-vision"' in modern_art
-    assert "Vision and roadmap" in modern_art
-    assert "Why now." in modern_art
-    assert "35-year-old codebase" in modern_art
-    assert "AI-assisted engineering" in modern_art
-    assert modern_art.find('id="xp-vision"') < modern_art.find("Old Architecture (1992")
-    assert modern_art.find("Old Architecture (1992") < modern_art.find('id="xp-web"')
-    assert modern_art.find("data-anchor=\"xp-vision\"") < modern_art.find("data-anchor=\"xp-web\"") or modern_art.find("data-anchor=\'xp-vision\'") < modern_art.find("data-anchor=\'xp-web\'") or modern_art.find('data-anchor="xp-vision"') < modern_art.find('data-anchor="xp-web"')
-    assert "Meta protocol" in modern_art
-    assert "Game protocol" in modern_art
+    assert 'id="modern-protocols"' in modern_art
+    assert 'id="browser-play"' in modern_art
+    assert "Vision and roadmap" not in modern_art
+    assert "Why now." not in modern_art
+    assert modern_art.find('id="modern-protocols"') < modern_art.find("Old Architecture (1992")
+    assert modern_art.find("Old Architecture (1992") < modern_art.find('id="browser-play"')
+    assert modern_art.find('id="browser-play"') < modern_art.find('id="xp-maintainers"')
+    assert modern_art.find('data-anchor="modern-protocols"') < modern_art.find('data-anchor="browser-play"')
     assert "POST /v1/heartbeat" in modern_art
     assert "GET /v1/servers.json" in modern_art
     assert "daily DNS re-lookup" in modern_art
@@ -585,10 +593,20 @@ def sync_htdocs() -> None:
     assert "head-of-line blocking" in modern_art
     assert "serverCertificateHashes" in modern_art
     assert "True UDP-like datagrams" in modern_art
+    assert modern_art.find('id="xp-https-meta"') < modern_art.find('id="xp-transport"')
     assert modern_art.find('id="xp-transport"') < modern_art.find("Why WebTransport over WebSocket?")
-    assert modern_art.find("Why WebTransport over WebSocket?") < modern_art.find('id="xp-https-meta"')
-    assert "ship-shape editor" in modern_art
+    assert modern_art.find("Why WebTransport over WebSocket?") < modern_art.find('id="browser-play"')
+    assert "ship-shape editor" not in modern_art
+    assert "home for pilot accounts" in modern_art
     assert "/development/#xp-forks" in modern_art
+    assert "https://github.com/xpilot-org/xpilot-meta/tree/main/patches" in modern_art
+    assert "classic-4.5.5-https-meta.patch" in modern_art
+    assert "ng-https-meta.patch" in modern_art
+    assert "tng-https-meta.patch" in modern_art
+    assert "infinity-https-meta-and-multiorigin.patch" in modern_art
+    assert 'viewBox="0 0 720 ' in modern_art
+    assert 'viewBox="0 0 1000 ' not in modern_art
+    assert "class=\"pillars\"" in modern_art or 'class="pillars"' in modern_art
     assert "xpilot-infinity-v1" in modern_art
     assert 'id="xp-maintainers"' in modern_art
     assert "For maintainers: how to upgrade" in modern_art
