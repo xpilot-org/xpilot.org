@@ -477,6 +477,8 @@ def sync_htdocs() -> None:
     assert "view inner ed" in home
     assert 'class="view home on"' in home
     gp = (HTDOCS / "gameplay" / "index.html").read_text()
+    assert "https://github.com/kekyo/xpilot-infinity" in gp
+    assert "XPilot Infinity" in gp
     assert 'class="view inner ed on"' in gp
     assert 'class="view home on"' not in gp
     assert "html:has(.inner.on)" in gp
@@ -502,6 +504,8 @@ def sync_htdocs() -> None:
     assert "https://en.wikipedia.org/wiki/Gravitar" in about and "https://en.wikipedia.org/wiki/Gravity_Force" in about and "Asteroids_(video_game)" in about
     assert "Bert Gijsbers" in about
     assert "https://github.com/birgander2/Xpilot-TNG" in about and "Sri Synadasti (birgander2)" in about
+    assert "https://github.com/kekyo/xpilot-infinity" in about
+    assert "XPilot Infinity 5.4.0" in about
     assert "XPilot Web 0.5, direct WebTransport, and a new HTTPS meta server" in about
     assert "1 December 2026" in about
     assert "https://github.com/xpilot-org/xpilot-web" in about
@@ -509,6 +513,7 @@ def sync_htdocs() -> None:
     assert "https://github.com/xpilot-org/xpilot-meta" in about
     assert "https://github.com/xpilot-org/xpilot-servers" in about
     assert "https://github.com/pithings/unkernel" in about
+    assert "https://github.com/kekyo/xpilot-infinity" in about
     assert "https://meta2.xpilot.org/v1/servers.json" in about
     assert "December 2026" in about and "xpilot-edge" in about
     assert "How is this possible?" in about
@@ -530,6 +535,7 @@ def sync_htdocs() -> None:
     assert "https://github.com/pithings/unkernel" in modern
     assert "https://meta2.xpilot.org/v1/servers.json" in modern
     assert "/development/#xp-protocols" in modern
+    assert "https://github.com/kekyo/xpilot-infinity" in modern
     assert "href=\"https://play.xpilot.org/\"" in modern
     assert "Old Architecture (1992–2025)" in modern
     assert "New Architecture (2026)" in modern
@@ -539,6 +545,8 @@ def sync_htdocs() -> None:
     assert "until the end of 2027" in modern
     assert "3–6 month" not in modern
     dev = (HTDOCS / "development" / "index.html").read_text()
+    assert "https://github.com/kekyo/xpilot-infinity" in dev
+    assert "Kouji Matsui (kekyo)" in dev
     assert "retire raw UDP meta by the end of 2027" in dev
     assert "3–6 month" not in dev
     assert "until the end of 2027" in about
