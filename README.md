@@ -2,7 +2,7 @@
 
 Static sources for [www.xpilot.org](https://www.xpilot.org), the classic XPilot website.
 
-The site is served by Cloudflare Pages project `xpilot-org`, published from `htdocs/`. Apex `xpilot.org` 301s to `www.xpilot.org` via a Page Rule. DNS and the custom domain are managed in [xpilot-org/xpilot-infra](https://github.com/xpilot-org/xpilot-infra) (Pulumi). Do not orange-cloud `meta`, `meta2`, `play`, `wisp`, or game-server names.
+The site is served by Cloudflare Pages project `xpilot-org`, published from `htdocs/`. Apex `xpilot.org` 301s to `www.xpilot.org` via a Page Rule. DNS and the custom domain are managed with Pulumi in a separate (private) infrastructure repo. Do not orange-cloud `meta`, `meta2`, `play`, `wisp`, or game-server names.
 
 ## What’s in this repo
 
