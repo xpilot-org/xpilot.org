@@ -21,8 +21,8 @@ PAGES = [
      "The XPilot community: live servers, tournaments from 1994 to 2002, Kogi's guide, and players' pages."),
     ("about", "/about/", "About — XPilot",
      "The origin of XPilot, its authors, milestones since 1991, and the site news archive."),
-    ("modern", "/modern/", "Modern XPilot",
-     "Making it easier to experience XPilot in today's modern world: modern protocols for hosting and connecting, and fast browser play at play.xpilot.org, without breaking Classic, NG, TNG, or Infinity."),
+    ("modern", "/modern/", "Bringing XPilot to the web era",
+     "Bringing XPilot to the web era: modern protocols for hosting and connecting, and fast browser play at play.xpilot.org, without breaking Classic, NG, TNG, or Infinity."),
 ]
 
 ANCHOR_PAGE = {
@@ -495,7 +495,7 @@ def sync_htdocs() -> None:
     assert "How is this possible?" in home
     assert 'data-anchor="pg-modern">How is this possible?</a>' in home
     assert 'data-anchor="pg-modern">Modern</a>' in home
-    assert 'data-anchor="modern-protocols">xpilot-web-protocols</a>' in home
+    assert 'data-anchor="modern-protocols">web protocols</a>' in home
     assert 'data-anchor="browser-play">web apps</a>' in home
     assert 'data-anchor="xp-maintainers">maintainers</a>' in home
     assert "/modern/#modern-protocols" in home
@@ -515,10 +515,11 @@ def sync_htdocs() -> None:
     assert "https://github.com/birgander2/Xpilot-TNG" in about and "Sri Synadasti (birgander2)" in about
     assert "https://github.com/kekyo/xpilot-infinity" in about
     assert "XPilot Infinity 5.4.0" in about
-    assert "XPilot Web 0.5, direct WebTransport, and a new HTTPS meta server" in about
+    assert "XPilot JS 0.5, direct WebTransport, and a new HTTPS meta server" in about
     assert "1 December 2026" in about
-    assert "https://github.com/xpilot-org/xpilot-web" in about
-    assert "https://github.com/xpilot-org/xpilot-edge" in about
+    assert "https://github.com/xpilot-org/xpilot-js" in about
+    assert "https://github.com/xpilot-org/xpilot-web/tree/main/sidecar" in about
+    assert "https://github.com/xpilot-org/xpilot-edge" not in about
     assert "https://github.com/xpilot-org/xpilot-meta" in about
     assert "https://github.com/xpilot-org/xpilot-servers" not in about
     assert "https://github.com/pithings/unkernel" in about
@@ -535,8 +536,8 @@ def sync_htdocs() -> None:
     modern_art = _art(modern, "modern")
     assert 'class="view inner ed on"' in modern
     assert 'class="view home on"' not in modern
-    assert "<title>Modern XPilot</title>" in modern
-    assert '<h1 class="pg">Modern XPilot</h1>' in modern_art
+    assert "<title>Bringing XPilot to the web era</title>" in modern
+    assert '<h1 class="pg">Bringing XPilot to the web era</h1>' in modern_art
     assert '<h1 class="pg">How is this possible?</h1>' not in modern_art
     assert "Where it falls short today" in modern_art
     assert "How 2026 builds on it" in modern_art
@@ -546,19 +547,23 @@ def sync_htdocs() -> None:
     assert "daily DNS re-lookup" in modern_art
     assert "list-style: disc outside" in modern
     assert 'class="plain points"' in modern_art
-    assert "easier to experience XPilot in today" in modern
+    assert "easier to experience today" in modern
     assert "before the World Wide Web even existed" in modern_art
     assert "XPilot Web 0.5" not in modern_art
     assert "Align protocols with modern standards" in modern_art
     assert "Leverage modern browsers for fast, easy play" in modern_art
-    assert "xpilot-web-protocols" in modern_art
+    assert "Web protocols" in modern_art
+    assert "four repos" in modern_art
     assert "Web apps" in modern_art
     assert "pilot accounts" in modern_art
     assert "ship editor" in modern_art
     assert "map editor" in modern_art
     assert "auto-rotating 13-day pinned ECDSA" in modern
     assert "https://github.com/xpilot-org/xpilot-web" in modern
-    assert "https://github.com/xpilot-org/xpilot-edge" in modern
+    assert "https://github.com/xpilot-org/xpilot-js" in modern
+    assert "https://github.com/xpilot-org/xpilot-web/tree/main/sidecar" in modern
+    assert "https://github.com/xpilot-org/xpilot-edge" not in modern
+    assert "XPilot Web" not in modern_art
     assert "https://github.com/xpilot-org/xpilot-meta" in modern
     assert "https://github.com/xpilot-org/xpilot-play" in modern
     assert "https://github.com/xpilot-org/xpilot-servers" not in modern
@@ -586,7 +591,7 @@ def sync_htdocs() -> None:
     assert "Modern clients" in modern_art
     assert "Classic &amp; NG desktop" in modern_art
     assert "Desktop clients" in modern_art
-    assert "XPilot Web speaks" in modern_art
+    assert "XPilot JS speaks" in modern_art
     assert "0.5.5" not in modern_art
     assert "native desktop, mobile, or custom" in modern_art
     assert "Why WebTransport over WebSocket?" in modern_art
@@ -599,7 +604,8 @@ def sync_htdocs() -> None:
     assert "ship-shape editor" not in modern_art
     assert "home for pilot accounts" in modern_art
     assert "/development/#xp-forks" in modern_art
-    assert "https://github.com/xpilot-org/xpilot-meta/tree/main/patches" in modern_art
+    assert "https://github.com/xpilot-org/xpilot-web/tree/main/patches" in modern_art
+    assert "xpilot-meta/patches" not in modern_art
     assert "classic-4.5.5-https-meta.patch" in modern_art
     assert "ng-https-meta.patch" in modern_art
     assert "tng-https-meta.patch" in modern_art
@@ -618,11 +624,12 @@ def sync_htdocs() -> None:
     assert "-clientPortEnd" in modern_art
     assert "Zero-config TLS on raw IPs" in modern_art
     assert "/info" in modern_art
-    assert "Built-in HTTPS meta heartbeats" in modern_art
+    assert "Listed with its transports" in modern_art
+    assert "Built-in HTTPS meta heartbeats" not in modern_art
     assert "https://meta.xpilot.org" in modern_art
     assert "https://meta2.xpilot.org" in modern_art
     assert "just as classic XPilot always queried both meta servers" in modern_art
-    assert "Reference specs and patches" in modern_art
+    assert "HTTPS Meta API v1" in modern_art
     assert "Query both hosts" in modern_art
     assert "Switch to HTTPS meta" in modern_art
     assert "Switch to HTTPS Meta2" not in modern_art

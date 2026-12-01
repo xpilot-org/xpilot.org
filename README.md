@@ -41,7 +41,7 @@ Account id: `3fea5563acad414fa36c40d5c440368f`.
 
 New pages: `/`, `/gameplay/`, `/development/`, `/community/`, `/about/`, `/modern/`, `/play/`.
 
-`/play/` is a short server-list page that links through to [play.xpilot.org](https://play.xpilot.org), where Join opens XPilot Web at `/join?host=&port=` (or the Linux/WASM fallback). xpilot.io is linked out to https://xpilot.io/. If the list is unavailable, the page still links to play.xpilot.org.
+`/play/` is a short server-list page that links through to [play.xpilot.org](https://play.xpilot.org), where Join opens XPilot JS (the native browser client) at `/join?host=&port=` (or the Linux/WASM fallback). xpilot.io is linked out to https://xpilot.io/. If the list is unavailable, the page still links to play.xpilot.org.
 
 Legacy HTML paths either still serve their original file (`/FAQ.html`, `/NM/`, `/project/`) or redirect to the matching new section (for example `/gaming/` → `/gameplay/`, `/gaming/#classic` keeps the hash so play.xpilot.org’s family links work, `/community/tournament_advice.html` → `/community/#xp-advice`). Static files (`/community/matches/*.xpr.gz`, `/about/authors.png`, identity templates, `/shared/…`) stay at their exact original paths.
 
