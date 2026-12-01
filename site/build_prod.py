@@ -598,7 +598,14 @@ def sync_htdocs() -> None:
     assert "-clientPortEnd" in modern_art
     assert "Zero-config TLS on raw IPs" in modern_art
     assert "/info" in modern_art
-    assert "Built-in meta2 heartbeats" in modern_art
+    assert "Built-in HTTPS meta heartbeats" in modern_art
+    assert "https://meta.xpilot.org" in modern_art
+    assert "https://meta2.xpilot.org" in modern_art
+    assert "just as classic XPilot always queried both meta servers" in modern_art
+    assert "Reference specs and patches" in modern_art
+    assert "Query both hosts" in modern_art
+    assert "Switch to HTTPS meta" in modern_art
+    assert "Switch to HTTPS Meta2" not in modern_art
     assert "Dual transport and localhost isolation" in modern_art
     assert "127.0.0.1" in modern_art
     assert "-webOrigin" in modern_art
