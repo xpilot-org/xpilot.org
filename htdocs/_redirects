@@ -1,4 +1,6 @@
 # Legacy pretty-URL aliases. HTML redirect pages handle hash targets.
+/play https://play.xpilot.org/ 301
+/play/ https://play.xpilot.org/ 301
 /gaming /gameplay/ 301
 /gaming/ /gameplay/ 301
 /gaming/index.html /gameplay/ 301

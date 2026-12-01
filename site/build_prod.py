@@ -21,8 +21,6 @@ PAGES = [
      "The XPilot community: live servers, tournaments from 1994 to 2002, Kogi's guide, and players' pages."),
     ("about", "/about/", "About — XPilot",
      "The origin of XPilot, its authors, milestones since 1991, the identity guide, and the site news archive."),
-    ("play", "/play/", "Play XPilot — Server list",
-     "Live XPilot servers from meta.xpilot.org. Pick a game and join in your browser at play.xpilot.org."),
 ]
 
 ANCHOR_PAGE = {
@@ -55,11 +53,14 @@ REDIRECTS = [
     ("development/faq.html", "/development/#xp-faq", False),
     ("development/classic/credits.html", "/about/#xp-authors", False),
     ("news/index.html", "/about/#xp-updates", True),
+    ("play/index.html", "https://play.xpilot.org/", False),
     ("download/index.html", "https://github.com/xpilot-org/xpilot/releases/latest", False),
 ]
 
 CF_REDIRECTS = """\
 # Legacy pretty-URL aliases. HTML redirect pages handle hash targets.
+/play https://play.xpilot.org/ 301
+/play/ https://play.xpilot.org/ 301
 /gaming /gameplay/ 301
 /gaming/ /gameplay/ 301
 /gaming/index.html /gameplay/ 301
@@ -129,7 +130,9 @@ def href_for(go: str, anchor: str | None, filt: str | None) -> str:
     if go == "home":
         return "/"
     if go == "lobby":
-        return "/play/" + (("?f=" + filt) if filt and filt != "all" else "")
+        fmap = {"classic": "classic", "ng": "ng", "bloods": "bp", "io": "io"}
+        q = fmap.get(filt or "", "") 
+        return "https://play.xpilot.org/" + (("?f=" + q) if q else "")
     if go == "game":
         return "/gameplay/#xp-rules"
     if go == "inner":
@@ -154,6 +157,9 @@ def rewrite_links(s: str) -> str:
             t = re.sub(r'\bhref="[^"]*"', 'href="%s"' % href, t, count=1)
         else:
             t = re.sub(r"<a\b", '<a href="%s"' % href, t, count=1)
+        if g.group(1) == "lobby":
+            t = re.sub(r'\sdata-go="lobby"', "", t)
+            t = re.sub(r'\sdata-filter="[^"]*"', "", t)
         return t
     return re.sub(r"<a\b[^>]*>", tag, s)
 
@@ -166,8 +172,9 @@ def add_family_ids(s: str) -> str:
         ("io", "xpilot-io"),
     ]
     for filt, fid in pairs:
-        needle = '<div class="fam"><h3><a class="fl" href="/play/?f=%s"' % filt
-        repl = '<div class="fam" id="%s"><h3><a class="fl" href="/play/?f=%s"' % (fid, filt)
+        q = {"classic": "classic", "ng": "ng", "bloods": "bp", "io": "io"}[filt]
+        needle = '<div class="fam"><h3><a class="fl" href="https://play.xpilot.org/?f=%s"' % q
+        repl = '<div class="fam" id="%s"><h3><a class="fl" href="https://play.xpilot.org/?f=%s"' % (fid, q)
         if needle in s:
             s = s.replace(needle, repl, 1)
     if 'id="classic"' not in s:
@@ -187,7 +194,7 @@ def add_family_ids(s: str) -> str:
 def make_stage_link(s: str) -> str:
     """The CRT Play control must be a real link so clicks work without relying on a div handler."""
     old = '<div class="stage" tabindex="0" data-stage data-go="lobby" role="button" aria-label="Play XPilot in your browser">'
-    new = '<a class="stage" href="/play/" tabindex="0" data-stage data-go="lobby" role="button" aria-label="Play XPilot in your browser">'
+    new = '<a class="stage" href="https://play.xpilot.org/" tabindex="0" data-stage aria-label="Play XPilot in your browser">'
     if old not in s:
         raise SystemExit("stage markup not found")
     s = s.replace(old, new, 1)
@@ -197,9 +204,23 @@ def make_stage_link(s: str) -> str:
         raise SystemExit("stage close markup not found")
     return s.replace(oldc, newc, 1)
 
+
+def strip_lobby(s: str) -> str:
+    s2, n = re.subn(
+        r'<section class="view lobby"[^>]*>.*?</section>\s*',
+        "",
+        s,
+        count=1,
+        flags=re.S,
+    )
+    if n != 1:
+        raise SystemExit("lobby section not found")
+    return s2
+
+
 def polish_css(s: str) -> str:
     extra = """
-.home .line{display:block !important;margin-top:12px;font-size:16px;line-height:1.5;color:#d5deea;font-weight:400;max-width:36rem}
+.home .line{display:block !important;margin-top:24px;font-size:17px;line-height:1.45;color:#f1f5f9;font-weight:600;letter-spacing:-0.015em;max-width:36rem}
 .inner.ed .rail{display:none}
 .inner.ed .chip{display:inline-block}
 .listnote{margin:16px 0 0;font-size:13.5px;color:#a3afc2}
@@ -357,7 +378,7 @@ def page_404(style: str) -> str:
   <p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8e99ad">404</p>
   <h1 style="margin:8px 0 0;font-size:28px">This page is not here.</h1>
   <p style="margin:12px 0 0;color:#cbd5e1">It may have moved when the site was updated. Try the home page, or jump into a live game.</p>
-  <p style="margin:22px 0 0"><a href="/">xpilot.org</a> &nbsp; <a class="xl" href="/play/">Server list</a> &nbsp; <a class="xl" href="https://play.xpilot.org/">play.xpilot.org</a></p>
+  <p style="margin:22px 0 0"><a href="/">xpilot.org</a> &nbsp; <a class="xl" href="https://play.xpilot.org/">Server list at play.xpilot.org</a></p>
 </div>
 </body>
 </html>
@@ -371,8 +392,6 @@ def initial_view(body: str, kind: str) -> str:
     body = body.replace('class="view lobby on"', 'class="view lobby"')
     if kind == "home":
         body = body.replace('class="view home"', 'class="view home on"', 1)
-    elif kind == "play":
-        body = body.replace('class="view lobby"', 'class="view lobby on"', 1)
     else:
         body = body.replace('class="view inner ed"', 'class="view inner ed on"', 1)
     return body
@@ -442,8 +461,20 @@ def sync_htdocs() -> None:
     assert 'class="view inner ed on"' in gp
     assert 'class="view home on"' not in gp
     assert "html:has(.inner.on)" in gp
-    assert "Ping / Location" in home
-    assert 'class="listalt" hidden' in home
+    assert 'class="view lobby"' not in home
+    assert 'data-go="lobby"' not in home
+    assert 'href="/play/' not in home
+    assert 'href="https://play.xpilot.org/"' in home
+    assert "Play in browser" in home
+    assert "font-weight:600" in home
+    assert "#f1f5f9" in home
+    assert "margin-top:24px" in home
+    playp = (HTDOCS / "play" / "index.html").read_text()
+    assert "https://play.xpilot.org/" in playp
+    assert "location.replace" in playp
+    redir = (HTDOCS / "_redirects").read_text()
+    assert "/play https://play.xpilot.org/ 301" in redir
+    assert "/play/ https://play.xpilot.org/ 301" in redir
     assert "data-style=" not in home
     assert "data-swap" not in home
     assert "Prototype states" not in home
@@ -457,8 +488,15 @@ def main() -> None:
     html = add_family_ids(html)
     html = make_stage_link(html)
     html = polish_css(html)
+    html = strip_lobby(html)
     if "data-style=" in html:
         raise SystemExit("style switcher still present")
+    if 'class="view lobby"' in html:
+        raise SystemExit("lobby markup still present")
+    if 'data-go="lobby"' in html:
+        raise SystemExit("data-go=lobby still present")
+    if 'href="/play/' in html:
+        raise SystemExit("internal /play/ href still present")
     write_pages(html)
     sync_htdocs()
 
