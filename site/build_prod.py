@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""Build the production Editorial www.xpilot.org site into htdocs, preserving legacy static files."""
+from __future__ import annotations
+import os, re, sys, shutil, subprocess, html as htmlmod
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+WWW = Path(__file__).resolve().parent.parent
+HTDOCS = WWW / "htdocs"
+DIST = ROOT / "dist"
+OUTJS = ROOT / "out"
+
+PAGES = [
+    ("home", "/", "XPilot — Multiplayer space action since 1991",
+     "XPilot is a multiplayer 2D space action game, played over the Internet since 1991. Join a live server in your browser."),
+    ("gameplay", "/gameplay/", "Gameplay — XPilot",
+     "How XPilot plays: thrust, gravity, fuel and shields; server families (Classic, NG/TNG, BloodsPilot, xpilot.io); maps, recordings and Blood's Music."),
+    ("development", "/development/", "Development — XPilot",
+     "XPilot source code on GitHub, development lines and remakes, the classic FAQ, and the history of the project."),
+    ("community", "/community/", "Community — XPilot",
+     "The XPilot community: live servers, tournaments from 1994 to 2002, Kogi's guide, and players' pages."),
+    ("about", "/about/", "About — XPilot",
+     "The origin of XPilot, its authors, milestones since 1991, the identity guide, and the site news archive."),
+    ("play", "/play/", "Play XPilot — Server list",
+     "Live XPilot servers from meta.xpilot.org. Pick a game and join in your browser at play.xpilot.org."),
+]
+
+ANCHOR_PAGE = {
+    "pg-gameplay": "gameplay", "xp-rules": "gameplay", "xp-families": "gameplay", "xp-clients": "gameplay",
+    "xp-guides": "gameplay", "xp-ongoing": "gameplay", "xp-maps": "gameplay", "xp-ranking": "gameplay",
+    "xp-recordings": "gameplay", "xp-bm": "gameplay", "classic": "gameplay", "ng": "gameplay",
+    "bloodspilot": "gameplay", "xpilot-io": "gameplay", "families": "gameplay",
+    "pg-development": "development", "xp-source": "development", "xp-forks": "development",
+    "xp-faq": "development", "xp-future": "development", "xp-history": "development",
+    "pg-community": "community", "xp-live": "community", "xp-users": "community", "xp-devs": "community",
+    "xp-community": "community", "xp-advice": "community", "xp-pages": "community",
+    "pg-about": "about", "xp-story": "about", "xp-description": "about", "xp-authors": "about",
+    "xp-milestones": "about", "xp-identity": "about", "xp-contact": "about", "xp-updates": "about",
+}
+
+# (path_under_htdocs, destination, preserve_hash)
+REDIRECTS = [
+    ("gaming/index.html", "/gameplay/", True),
+    ("gaming/bloods_music.html", "/gameplay/#xp-bm", False),
+    ("gaming/bloodsmusic.html", "/gameplay/#xp-bm", False),
+    ("gaming/faq.html", "/development/#xp-faq", False),
+    ("gaming/recordings.html", "/gameplay/#xp-recordings", False),
+    ("about/identity/index.html", "/about/#xp-identity", False),
+    ("about/authors.html", "/about/#xp-authors", False),
+    ("about/milestones.html", "/about/#xp-milestones", False),
+    ("about/identity.html", "/about/#xp-identity", False),
+    ("community/tournament_advice.html", "/community/#xp-advice", False),
+    ("community/tournaments.html", "/community/#xp-community", False),
+    ("community/daimi.html", "/community/#xp-advice", False),
+    ("development/faq.html", "/development/#xp-faq", False),
+    ("development/classic/credits.html", "/about/#xp-authors", False),
+    ("news/index.html", "/about/#xp-updates", True),
+    ("download/index.html", "https://github.com/xpilot-org/xpilot/releases/latest", False),
+]
+
+CF_REDIRECTS = """\
+# Legacy pretty-URL aliases. HTML redirect pages handle hash targets.
+/gaming /gameplay/ 301
+/gaming/ /gameplay/ 301
+/gaming/index.html /gameplay/ 301
+/favicon.ico /shared/favicon.ico 301
+/download https://github.com/xpilot-org/xpilot/releases/latest 301
+/download/ https://github.com/xpilot-org/xpilot/releases/latest 301
+"""
+
+
+def compile_ts() -> None:
+    OUTJS.mkdir(exist_ok=True)
+    r = subprocess.run(
+        ["npx", "--yes", "-p", "typescript@5.9.3", "tsc", "-p", "tsconfig.json"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    if r.returncode != 0:
+        sys.stderr.write(r.stdout + r.stderr)
+        raise SystemExit("TypeScript compile failed")
+    assert (OUTJS / "app.js").exists() and (OUTJS / "cave.js").exists()
+    print("compiled TS", (OUTJS / "app.js").stat().st_size, (OUTJS / "cave.js").stat().st_size)
+
+
+def run_base_build() -> str:
+    src = (ROOT / "build.py").read_text()
+    src = src.replace("/workspace/xpilot/design/experiments-v2", str(ROOT))
+    src = src.replace(
+        '    <div class="stylesw" role="group" aria-label="Page style"><span class="swl">Page style</span><div class="swb"><button class="sty" data-style="la">Living archive</button><button class="sty" data-style="ed">Editorial</button></div></div>\n',
+        "",
+    )
+    src = src.replace(
+        '<section class="view inner" data-v="inner">',
+        '<section class="view inner ed" data-v="inner">',
+    )
+    src = src.replace("+obar+'\\n'+jump", "+obar")
+    src = src.replace(
+        "js=open('/tmp/tsb/out2/cave.js').read()+'\\n'+open('/tmp/tsb/out2/app.js').read()",
+        "js=open(%r).read()+'\\n'+open(%r).read()" % (str(OUTJS / "cave.js"), str(OUTJS / "app.js")),
+    )
+    src = src.replace(
+        "open('index.html','w').write(html)",
+        "open(%r,'w').write(html)" % str(ROOT / "raw.html"),
+    )
+    src = re.sub(
+        r"open\([^)]*body\.html[^)]*\)\.write\([^)]*\)",
+        "pass  # body.html not written for production",
+        src,
+        count=1,
+    )
+    src = src.replace(
+        "</table>\n  </div>\n</section>'''",
+        "</table>\n    <p class=\"listnote\">Loading the server list\u2026</p>\n"
+        "    <p class=\"listalt\">Or open <a class=\"xl\" href=\"https://play.xpilot.org/\">play.xpilot.org</a> directly.</p>\n"
+        "  </div>\n</section>'''",
+    )
+    tmp = ROOT / "_build_run.py"
+    tmp.write_text(src)
+    r = subprocess.run([sys.executable, str(tmp)], cwd=str(ROOT), capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.stderr.write(r.stdout + "\n" + r.stderr)
+        raise SystemExit("base build failed")
+    html = (ROOT / "raw.html").read_text()
+    print("base html", len(html), r.stdout.strip())
+    return html
+
+
+def href_for(go: str, anchor: str | None, filt: str | None) -> str:
+    if go == "home":
+        return "/"
+    if go == "lobby":
+        return "/play/" + (("?f=" + filt) if filt and filt != "all" else "")
+    if go == "game":
+        return "/gameplay/#xp-rules"
+    if go == "inner":
+        page = ANCHOR_PAGE.get(anchor or "", "gameplay")
+        path = f"/{page}/"
+        if anchor and not anchor.startswith("pg-"):
+            return path + "#" + anchor
+        return path
+    return "#"
+
+
+def rewrite_links(s: str) -> str:
+    def tag(m: re.Match) -> str:
+        t = m.group(0)
+        g = re.search(r'\bdata-go="([^"]*)"', t)
+        if not g:
+            return t
+        an = re.search(r'\bdata-anchor="([^"]*)"', t)
+        fi = re.search(r'\bdata-filter="([^"]*)"', t)
+        href = href_for(g.group(1), an.group(1) if an else None, fi.group(1) if fi else None)
+        if re.search(r'\bhref="', t):
+            t = re.sub(r'\bhref="[^"]*"', 'href="%s"' % href, t, count=1)
+        else:
+            t = re.sub(r"<a\b", '<a href="%s"' % href, t, count=1)
+        return t
+    return re.sub(r"<a\b[^>]*>", tag, s)
+
+
+def add_family_ids(s: str) -> str:
+    pairs = [
+        ("classic", "classic"),
+        ("ng", "ng"),
+        ("bloods", "bloodspilot"),
+        ("io", "xpilot-io"),
+    ]
+    for filt, fid in pairs:
+        needle = '<div class="fam"><h3><a class="fl" href="/play/?f=%s"' % filt
+        repl = '<div class="fam" id="%s"><h3><a class="fl" href="/play/?f=%s"' % (fid, filt)
+        if needle in s:
+            s = s.replace(needle, repl, 1)
+    if 'id="classic"' not in s:
+        s = s.replace(
+            'id="xp-families">',
+            'id="xp-families"><span id="classic" hidden></span><span id="ng" hidden></span>'
+            '<span id="bloodspilot" hidden></span><span id="xpilot-io" hidden></span>'
+            '<span id="families" hidden></span>',
+            1,
+        )
+    else:
+        s = s.replace('id="xp-families">', 'id="xp-families"><span id="families" hidden></span>', 1)
+    return s
+
+
+def polish_css(s: str) -> str:
+    extra = """
+.home .line{display:block !important;margin-top:12px;font-size:16px;line-height:1.5;color:#d5deea;font-weight:400;max-width:36rem}
+.inner.ed .rail{display:none}
+.inner.ed .chip{display:inline-block}
+.listnote{margin:16px 0 0;font-size:13.5px;color:#a3afc2}
+.listnote.err{color:#ffb4b4}
+.listalt{margin:8px 0 0;font-size:13px;color:#8e99ad}
+.jump{display:none !important}
+.stylesw{display:none !important}
+"""
+    s = s.replace(".home .line{display:none}", "")
+    s = s.replace("</style>", extra + "\n</style>", 1)
+    assert "Multiplayer space action since 1991" in s
+    assert "view inner ed" in s
+    return s
+
+
+def head_for(path: str, title: str, desc: str) -> str:
+    canon = "https://www.xpilot.org" + (path if path != "/" else "/")
+    og = "https://www.xpilot.org/shared/bg/ship_with_hud.png"
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{htmlmod.escape(title)}</title>
+<meta name="description" content="{htmlmod.escape(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="xpilot.org">
+<meta property="og:title" content="{htmlmod.escape(title)}">
+<meta property="og:description" content="{htmlmod.escape(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{og}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{htmlmod.escape(title)}">
+<meta name="twitter:description" content="{htmlmod.escape(desc)}">
+<link rel="icon" href="/shared/favicon.ico">
+"""
+
+
+def split_style_body(html: str) -> tuple[str, str]:
+    m = re.search(r"<style>(.*?)</style>", html, re.S)
+    assert m, "no style block"
+    style = m.group(0)
+    body = html[html.find("<body>"):]
+    return style, body
+
+
+def js_str(s: str) -> str:
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def redirect_page(dest: str, preserve_hash: bool) -> str:
+    if preserve_hash:
+        js = "var t=%s;if(location.hash)t=t.split('#')[0]+location.hash;location.replace(t);" % js_str(dest)
+        refresh = dest
+    else:
+        js = "location.replace(%s);" % js_str(dest)
+        refresh = dest
+    canon = dest if dest.startswith("http") else "https://www.xpilot.org" + dest
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url={htmlmod.escape(refresh, quote=True)}">
+<link rel="canonical" href="{htmlmod.escape(canon, quote=True)}">
+<title>Redirecting\u2026</title>
+<script>{js}</script>
+</head>
+<body>
+<p>This page has moved to <a href="{htmlmod.escape(dest, quote=True)}">{htmlmod.escape(dest)}</a>.</p>
+</body>
+</html>
+"""
+
+
+def page_404(style: str) -> str:
+    return head_for("/404", "Not found — XPilot", "This page was not found on xpilot.org.") + style + """</head>
+<body>
+<div id="app" style="padding:48px 32px;max-width:40rem;margin:0 auto">
+  <p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8e99ad">404</p>
+  <h1 style="margin:8px 0 0;font-size:28px">This page is not here.</h1>
+  <p style="margin:12px 0 0;color:#cbd5e1">It may have moved when the site was updated. Try the home page, or jump into a live game.</p>
+  <p style="margin:22px 0 0"><a href="/">xpilot.org</a> &nbsp; <a class="xl" href="/play/">Server list</a> &nbsp; <a class="xl" href="https://play.xpilot.org/">play.xpilot.org</a></p>
+</div>
+</body>
+</html>
+"""
+
+
+def write_pages(html: str) -> None:
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    DIST.mkdir()
+    style, body = split_style_body(html)
+    for kind, path, title, desc in PAGES:
+        doc = head_for(path, title, desc) + style + "</head>\n" + body
+        if path == "/":
+            dest = DIST / "index.html"
+        else:
+            dest = DIST / path.strip("/") / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(doc)
+        print("wrote", dest.relative_to(DIST), dest.stat().st_size)
+    (DIST / "404.html").write_text(page_404(style))
+    for rel, dest, preserve in REDIRECTS:
+        p = DIST / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(redirect_page(dest, preserve))
+    (DIST / "_redirects").write_text(CF_REDIRECTS)
+    (DIST / "_headers").write_text(
+        "/shared/*\n  Cache-Control: public, max-age=86400\n"
+        "/community/matches/*\n  Cache-Control: public, max-age=86400\n"
+    )
+
+
+def sync_htdocs() -> None:
+    for src in DIST.rglob("*"):
+        if src.is_dir():
+            continue
+        rel = src.relative_to(DIST)
+        dest = HTDOCS / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest)
+        print("install", rel)
+    required = [
+        "community/matches/2-left-bounce-down-left-113.xpr.gz",
+        "community/matches/BM_obi_vs_adamel.xpr.gz",
+        "about/authors.png",
+        "community/clubhouse.jpg",
+        "about/identity/templates/blank_128x128.png",
+        "about/identity/templates/blank_240x240.png",
+        "shared/favicon.ico",
+        "shared/css/site.css",
+        "shared/bg/ship_with_hud.png",
+        "FAQ.html",
+        "NM/index.html",
+        "project/index.html",
+        "project/index.php",
+        "home/meta_listing.png",
+    ]
+    missing = [r for r in required if not (HTDOCS / r).exists()]
+    if missing:
+        raise SystemExit("missing required legacy files: " + ", ".join(missing))
+    home = (HTDOCS / "index.html").read_text()
+    assert "Multiplayer space action since 1991" in home
+    assert ".home .line{display:none}" not in home
+    assert "ACTIVE" not in home
+    assert "view inner ed" in home
+    assert "data-style=" not in home
+    assert "data-swap" not in home
+    assert "Prototype states" not in home
+    print("htdocs sync ok")
+
+
+def main() -> None:
+    compile_ts()
+    html = run_base_build()
+    html = rewrite_links(html)
+    html = add_family_ids(html)
+    html = polish_css(html)
+    if "data-style=" in html:
+        raise SystemExit("style switcher still present")
+    write_pages(html)
+    sync_htdocs()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,7 @@
+# Legacy pretty-URL aliases. HTML redirect pages handle hash targets.
+/gaming /gameplay/ 301
+/gaming/ /gameplay/ 301
+/gaming/index.html /gameplay/ 301
+/favicon.ico /shared/favicon.ico 301
+/download https://github.com/xpilot-org/xpilot/releases/latest 301
+/download/ https://github.com/xpilot-org/xpilot/releases/latest 301

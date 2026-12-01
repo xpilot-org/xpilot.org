@@ -1,25 +1,51 @@
 # www.xpilot.org
 
-Static sources for the classic XPilot website, converted from the Mercurial tree at `~/code/Archive/xpilot/www.xpilot.org` on Unimac (htdocs + historical `sync.sh`; Mercurial history was not imported because `hg` was not available on that machine).
+Static sources for [www.xpilot.org](https://www.xpilot.org), the classic XPilot website.
 
-This is a Cloudflare Pages-ready static site. The publish directory is `htdocs/`.
+The site is served by Cloudflare Pages project `xpilot-org`, published from `htdocs/`. Apex `xpilot.org` 301s to `www.xpilot.org` via a Page Rule. DNS and the custom domain are managed in [xpilot-org/xpilot-infra](https://github.com/xpilot-org/xpilot-infra) (Pulumi). Do not orange-cloud `meta`, `meta2`, `play`, `wisp`, or game-server names.
 
-## What is not done yet
+## What’s in this repo
 
-- Public repository: https://github.com/xpilot-org/xpilot-web
-- `www.xpilot.org` DNS still points at SourceForge (`vhost.sourceforge.net`, proxied through Cloudflare). Do not switch it until cutover.
-- A preview deploy to `*.pages.dev` was not possible with the current Cloudflare connector: it can manage the `xpilot.org` zone, but lacks Pages scopes (`page.read` / `page.write`). Reconnect the Cloudflare connector and grant Pages Write, then create a direct-upload (or later GitHub-connected) project named `xpilot-www` and deploy `htdocs/` to a `*.pages.dev` preview only.
+- `htdocs/` — the published tree (Editorial redesign plus every legacy static file).
+- `site/` — the generator that rebuilds the new pages from the Editorial design (TypeScript + Python). Run it only when changing the design or copy, then commit the updated `htdocs/` files.
+- Legacy recordings, images, the classic `FAQ.html`, `/NM/`, and `/project/` stay at their original paths.
 
-## Cutover (later)
+## Rebuild the site
 
-1. Grant the Cloudflare connector Pages Write, or deploy with Wrangler after a GitHub repo exists.
-2. Deploy a preview, review it, then promote a production Pages deployment. Do not attach custom domains until ready.
-3. Point `www` at the Pages project (Cloudflare will typically CNAME `www` to `xpilot-www.pages.dev`, proxied). Leave `meta.xpilot.org` as a DNS-only CNAME to `do.stabell.org`.
-4. Keep the existing apex Page Rule (`xpilot.org/*` → `https://www.xpilot.org/$1`) unless apex is also attached to Pages.
-5. Leave MX and the other email records alone.
+```bash
+cd site
+npx -p typescript tsc -p tsconfig.json   # also run automatically by the next step
+python3 build_prod.py
+```
+
+That writes the production HTML into `htdocs/` without deleting legacy assets (`.xpr.gz` recordings, original images, `FAQ.html`, and so on). Preview locally:
+
+```bash
+python3 site/preview.py 8765
+# open http://127.0.0.1:8765/
+```
+
+## Deploy
+
+The Pages GitHub app is not installed on `xpilot-org`, so production is a direct upload:
+
+```bash
+# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must be set in the environment
+npx wrangler pages deploy htdocs --project-name xpilot-org --branch main \
+  --commit-hash "$(git rev-parse HEAD)"
+```
+
+Account id: `3fea5563acad414fa36c40d5c440368f`.
+
+## URLs
+
+New pages: `/`, `/gameplay/`, `/development/`, `/community/`, `/about/`, `/play/`.
+
+`/play/` loads the live server list from `https://play.xpilot.org/servers.json` (CORS is open) and Join launches `https://play.xpilot.org/?server=host:port&client=…`. xpilot.io is linked out to https://xpilot.io/. If the list is unavailable, the page still links to play.xpilot.org.
+
+Legacy HTML paths either still serve their original file (`/FAQ.html`, `/NM/`, `/project/`) or redirect to the matching new section (for example `/gaming/` → `/gameplay/`, `/gaming/#classic` keeps the hash so play.xpilot.org’s family links work, `/community/tournament_advice.html` → `/community/#xp-advice`). Static files (`/community/matches/*.xpr.gz`, `/about/authors.png`, identity templates, `/shared/…`) stay at their exact original paths.
 
 ## Notes
 
-- `htdocs/project/index.php` is leftover SourceForge placeholder PHP and will not run on Pages. `htdocs/project/index.html` is the static page for that path.
+- `htdocs/project/index.php` is leftover SourceForge placeholder PHP and will not run on Pages; `htdocs/project/index.html` is the static page for that path.
 - `sync.sh` rsyncs `htdocs` to SourceForge; it is kept for history and should not be used for the Pages site.
-- A short November 2026 status note was added at the top of `htdocs/index.html`. Historical 2009–2010 news was not rewritten.

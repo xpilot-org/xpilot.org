@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "es2019",
+    "lib": ["dom", "es2019", "es2020"],
+    "outDir": "out",
+    "rootDir": "src",
+    "noUnusedLocals": true,
+    "removeComments": true
+  },
+  "files": ["src/cave.ts", "src/app.ts"]
+}

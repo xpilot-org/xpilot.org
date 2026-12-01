@@ -1,0 +1,4 @@
+/shared/*
+  Cache-Control: public, max-age=86400
+/community/matches/*
+  Cache-Control: public, max-age=86400
