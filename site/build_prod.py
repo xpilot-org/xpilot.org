@@ -342,7 +342,9 @@ def head_for(path: str, title: str, desc: str) -> str:
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{htmlmod.escape(title)}">
 <meta name="twitter:description" content="{htmlmod.escape(desc)}">
-<link rel="icon" href="/shared/favicon.ico">
+<link rel="icon" href="/shared/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/shared/favicon.svg">
+<link rel="apple-touch-icon" href="/shared/apple-touch-icon.png">
 """
 
 
@@ -451,6 +453,8 @@ def sync_htdocs() -> None:
         "about/identity/templates/blank_128x128.png",
         "about/identity/templates/blank_240x240.png",
         "shared/favicon.ico",
+        "shared/favicon.svg",
+        "shared/apple-touch-icon.png",
         "shared/css/site.css",
         "shared/bg/ship_with_hud.png",
         "FAQ.html",
