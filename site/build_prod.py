@@ -539,6 +539,8 @@ def sync_htdocs() -> None:
     assert "How 2026 fixes it" in modern_art
     assert "cached or stale DNS" in modern_art
     assert "daily DNS re-lookup" in modern_art
+    assert "list-style: disc outside" in modern
+    assert 'class="plain points"' in modern_art
     assert "two tracks that move XPilot onto the modern web" in modern
     assert "XPilot Web 0.5" in modern
     assert "Direct WebTransport and UDP-Relay" in modern

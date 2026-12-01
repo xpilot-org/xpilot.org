@@ -571,7 +571,7 @@ modern = page('modern', 'Modern XPilot', 'A native browser client, a new HTTPS d
   ]) +
   H2('xp-repos', 'Source, specs and servers') +
   P('The 2026 work is open source, and the wire protocols are written down:') +
-  LIST([
+  POINTS([
     X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + ' — the native TypeScript/Canvas client',
     X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge') + ' — optional WebTransport / WebSocket sidecar for unchanged xpilots',
     X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + ' — HTTPS meta server (Cloudflare Worker)',

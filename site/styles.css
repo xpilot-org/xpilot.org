@@ -195,8 +195,9 @@
 
 /* Scannable bullet lists on /modern/ */
 .inner .points{
+  list-style: disc outside !important;
   margin:10px 0 0 !important;
-  padding:0 0 0 1.15em !important;
+  padding:0 0 0 1.25em !important;
 }
 .inner .points li{
   padding:1px 0 !important;
@@ -207,7 +208,7 @@
 .inner .points li+li{margin-top:5px !important}
 .inner .points li b{font-weight:600;color:#eef2f8}
 .inner .points li::marker{color:#67d4ff}
-.inner .tracks .fam .points{margin-top:8px !important;padding-left:1.1em !important}
+.inner .tracks .fam .points{margin-top:8px !important;padding-left:1.25em !important}
 
 /* /modern/ architecture: diagram then a matching list */
 .inner .arch-notes{margin:2px 0 8px}
