@@ -183,6 +183,20 @@ def add_family_ids(s: str) -> str:
     return s
 
 
+
+def make_stage_link(s: str) -> str:
+    """The CRT Play control must be a real link so clicks work without relying on a div handler."""
+    old = '<div class="stage" tabindex="0" data-stage data-go="lobby" role="button" aria-label="Play XPilot in your browser">'
+    new = '<a class="stage" href="/play/" tabindex="0" data-stage data-go="lobby" role="button" aria-label="Play XPilot in your browser">'
+    if old not in s:
+        raise SystemExit("stage markup not found")
+    s = s.replace(old, new, 1)
+    oldc = '<div class="play"></div></div></div><div class="badge">'
+    newc = '<div class="play"></div></a></div><div class="badge">'
+    if oldc not in s:
+        raise SystemExit("stage close markup not found")
+    return s.replace(oldc, newc, 1)
+
 def polish_css(s: str) -> str:
     extra = """
 .home .line{display:block !important;margin-top:12px;font-size:16px;line-height:1.5;color:#d5deea;font-weight:400;max-width:36rem}
@@ -193,6 +207,15 @@ def polish_css(s: str) -> str:
 .listalt{margin:8px 0 0;font-size:13px;color:#8e99ad}
 .jump{display:none !important}
 .stylesw{display:none !important}
+.oleg{display:none !important}
+a.stage{display:block;color:inherit;text-decoration:none}
+.srv .city{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:#8e99ad}
+/* Reclaim the 44px oleg footer so the CRT can be taller */
+.split{padding:24px 64px 52px}
+.split .monitor{width:min(620px,calc(100vw - 600px),calc((min(100vh,960px) - 126px) * 1.14))}
+@media (max-width:1180px){.split{padding:20px 32px 44px}.split .monitor{width:min(620px,calc(100vw - 452px),calc((min(100vh,960px) - 126px) * 1.14))}}
+@media (max-width:1060px){.split{padding:28px 32px 52px}.split .monitor{justify-self:center;width:min(100%,560px)}}
+@media (max-width:900px){.split{padding:24px 24px 46px}.split .monitor{justify-self:center;width:min(100%,560px)}}
 """
     s = s.replace(".home .line{display:none}", "")
     s = s.replace("</style>", extra + "\n</style>", 1)
@@ -345,6 +368,7 @@ def main() -> None:
     html = run_base_build()
     html = rewrite_links(html)
     html = add_family_ids(html)
+    html = make_stage_link(html)
     html = polish_css(html)
     if "data-style=" in html:
         raise SystemExit("style switcher still present")

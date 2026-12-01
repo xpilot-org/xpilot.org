@@ -486,6 +486,15 @@ a.xl:hover,.xl:hover{color:#bdf0ff;text-decoration-color:#bdf0ff}
 .listalt{margin:8px 0 0;font-size:13px;color:#8e99ad}
 .jump{display:none !important}
 .stylesw{display:none !important}
+.oleg{display:none !important}
+a.stage{display:block;color:inherit;text-decoration:none}
+.srv .city{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:#8e99ad}
+/* Reclaim the 44px oleg footer so the CRT can be taller */
+.split{padding:24px 64px 52px}
+.split .monitor{width:min(620px,calc(100vw - 600px),calc((min(100vh,960px) - 126px) * 1.14))}
+@media (max-width:1180px){.split{padding:20px 32px 44px}.split .monitor{width:min(620px,calc(100vw - 452px),calc((min(100vh,960px) - 126px) * 1.14))}}
+@media (max-width:1060px){.split{padding:28px 32px 52px}.split .monitor{justify-self:center;width:min(100%,560px)}}
+@media (max-width:900px){.split{padding:24px 24px 46px}.split .monitor{justify-self:center;width:min(100%,560px)}}
 
 </style></head>
 <body>
@@ -493,7 +502,7 @@ a.xl:hover,.xl:hover{color:#bdf0ff;text-decoration-color:#bdf0ff}
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="xg" gradientUnits="userSpaceOnUse" x1="0" y1="-4" x2="0" y2="84"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#b8fbff"/><stop offset=".5" stop-color="#3fe0ff"/><stop offset=".8" stop-color="#2aa8ff"/><stop offset="1" stop-color="#4a7dff"/></linearGradient><linearGradient id="xs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="70" y2="80"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="-140 0;-140 0;520 0" keyTimes="0;.6;1" dur="7s" repeatCount="indefinite"/></linearGradient><mask id="xm" maskUnits="userSpaceOnUse" x="-10" y="-10" width="420" height="100"><rect x="-10" y="-10.000" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="-3.333" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="3.333" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="10.000" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="16.667" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="23.333" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="30.000" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="36.667" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="43.333" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="50.000" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="56.667" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="63.333" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="70.000" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="76.667" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="83.333" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/><rect x="-10" y="90.000" width="420" height="5.000" fill="#fff" shape-rendering="crispEdges"/></mask><filter id="xglow" x="-30%" y="-120%" width="160%" height="340%"><feGaussianBlur stdDeviation="9"/></filter><filter id="xglow3" x="-40%" y="-160%" width="180%" height="420%"><feGaussianBlur stdDeviation="18"/></filter><filter id="xglow2" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="3.2"/></filter><symbol id="wm" viewBox="-2.8 -10 388.8 100" overflow="visible"><g id="wmp" fill="none" stroke-width="14" stroke-linejoin="miter" stroke-linecap="butt"><path d="M3 0L57 80M57 0L3 80"/><path d="M83 80V7H116A20 20 0 0 1 116 47H83"/><path d="M159 0V80"/><path d="M189 0V73H242"/><rect x="261" y="7" width="46" height="66" rx="18"/><path d="M326 7H386M356 7V80"/></g><use href="#wmp" stroke="#1f5bff" opacity=".75" filter="url(#xglow3)"/><use href="#wmp" stroke="#19b4ff" opacity=".9" filter="url(#xglow)"/><use href="#wmp" stroke="#5fe6ff" opacity=".6" filter="url(#xglow2)"/><use href="#wmp" stroke="url(#xg)" mask="url(#xm)"/><use href="#wmp" stroke="url(#xs)" mask="url(#xm)"/></symbol><symbol id="ship" viewBox="0 0 20 20"><path d="M18 10 L3 17 L6.5 10 L3 3 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol></defs></svg>
 <section class="view home on" data-v="home">
   <div class="split swap">
-    <div class="monitor"><div class="bezel"><div class="scr"><div class="stage" tabindex="0" data-stage data-go="lobby" role="button" aria-label="Play XPilot in your browser"><canvas></canvas><div class="play"></div></div></div><div class="badge"><span>XPILOT</span><span class="led"></span></div></div></div>
+    <div class="monitor"><div class="bezel"><div class="scr"><a class="stage" href="/play/" tabindex="0" data-stage data-go="lobby" role="button" aria-label="Play XPilot in your browser"><canvas></canvas><div class="play"></div></a></div><div class="badge"><span>XPILOT</span><span class="led"></span></div></div></div>
     <div class="copy">
       <div class="top">
         <h1 class="ttl" aria-label="XPilot"><svg class="wm" viewBox="-2.8 -10 388.8 100"><use href="#wm"/></svg></h1>
@@ -1323,7 +1332,7 @@ function mount(root) {
         const cl = client || clientsFor(s.ver)[0] || "classic";
         u.searchParams.set("client", cl);
         const name = nick && nick.value.trim();
-        if (name && name !== "pilot")
+        if (name)
             u.searchParams.set("name", name);
         return u.toString();
     }
@@ -1348,6 +1357,8 @@ function mount(root) {
             const c1 = el("td", "c-srv");
             c1.appendChild(el("span", "host", s.host + (s.port ? ":" + s.port : "")));
             c1.appendChild(el("span", "map", s.map));
+            if (s.city)
+                c1.appendChild(el("span", "city", s.city));
             const c3 = el("td", "c-pl");
             c3.appendChild(el("span", "dot" + (empty ? " off" : "")));
             c3.appendChild(document.createTextNode(s.pl + " / " + (s.max || "–")));
@@ -1430,6 +1441,7 @@ function mount(root) {
                     pl: users,
                     max: bases,
                     ping: typeof s.rtt === "number" ? s.rtt : null,
+                    city: String(s.city || ""),
                     players: Array.isArray(s.players) ? s.players : [],
                     reachable: s.reachable !== false,
                     compatible: s.compatible !== false
@@ -1461,7 +1473,7 @@ function mount(root) {
     }
     let edge = false;
     const W = () => root.clientWidth, H = () => root.clientHeight;
-    const bigBox = () => (edge ? { l: 0, t: 0, w: W(), h: H() } : { l: 20, t: 50, w: W() - 40, h: H() - 96 });
+    const bigBox = () => (edge ? { l: 0, t: 0, w: W(), h: H() } : { l: 16, t: 48, w: W() - 32, h: H() - 60 });
     const bezel = () => rel(q(".home .bezel"));
     const shown = () => xpf.style.display === "block";
     function snap(r) { xpf.style.transition = "none"; place(r); void xpf.offsetWidth; xpf.style.transition = ""; }
@@ -1509,7 +1521,7 @@ function mount(root) {
         obar.dataset.s = s;
         oleg.dataset.s = s;
         obar.classList.toggle("show", on);
-        oleg.classList.toggle("show", on);
+        oleg.classList.remove("show");
     }
     function setEdge(on) {
         const fs = q("[data-fs]");
@@ -1693,14 +1705,16 @@ function mount(root) {
     root.addEventListener("click", (e) => {
         if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
             return;
-        const a = e.target.closest("a");
-        if (!a)
-            return;
-        if (a.dataset.go) {
+        const t = e.target;
+        const goEl = t.closest("[data-go]");
+        if (goEl && root.contains(goEl)) {
             e.preventDefault();
-            goFromLink(a);
+            goFromLink(goEl);
             return;
         }
+        const a = t.closest("a");
+        if (!a)
+            return;
         const href = a.getAttribute("href");
         if (!href || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("irc:"))
             return;

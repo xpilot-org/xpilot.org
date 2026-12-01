@@ -3,7 +3,7 @@ type State = "home" | "inner" | "lobby";
 type Fam = "classic" | "ng" | "bloods" | "io";
 type Srv = {
   host: string; port: number; join: string; map: string; fam: Fam; ver: string;
-  pl: number; max: number; ping: number | null; players: string[];
+  pl: number; max: number; ping: number | null; players: string[]; city: string;
   reachable: boolean; compatible: boolean;
 };
 
@@ -75,7 +75,7 @@ function mount(root: HTMLElement): () => void {
     const cl = client || clientsFor(s.ver)[0] || "classic";
     u.searchParams.set("client", cl);
     const name = nick && nick.value.trim();
-    if (name && name !== "pilot") u.searchParams.set("name", name);
+    if (name) u.searchParams.set("name", name);
     return u.toString();
   }
   function setNote(text: string, err?: boolean): void {
@@ -93,6 +93,7 @@ function mount(root: HTMLElement): () => void {
       const full = s.max > 0 && s.pl >= s.max, empty = s.pl === 0;
       const tr = el("tr", "row" + (empty ? " empty" : "")); tr.tabIndex = 0;
       const c1 = el("td", "c-srv"); c1.appendChild(el("span", "host", s.host + (s.port ? ":" + s.port : ""))); c1.appendChild(el("span", "map", s.map));
+      if (s.city) c1.appendChild(el("span", "city", s.city));
       const c3 = el("td", "c-pl"); c3.appendChild(el("span", "dot" + (empty ? " off" : ""))); c3.appendChild(document.createTextNode(s.pl + " / " + (s.max || "–")));
       if (full) c3.appendChild(el("span", "full", "full"));
       const c4 = el("td", "c-ping", s.ping != null ? s.ping + " ms" : "–");
@@ -155,6 +156,7 @@ function mount(root: HTMLElement): () => void {
           pl: users,
           max: bases,
           ping: typeof s.rtt === "number" ? s.rtt : null,
+          city: String(s.city || ""),
           players: Array.isArray(s.players) ? (s.players as string[]) : [],
           reachable: s.reachable !== false,
           compatible: s.compatible !== false
@@ -182,7 +184,7 @@ function mount(root: HTMLElement): () => void {
   }
   let edge = false;
   const W = (): number => root.clientWidth, H = (): number => root.clientHeight;
-  const bigBox = (): Box => (edge ? { l: 0, t: 0, w: W(), h: H() } : { l: 20, t: 50, w: W() - 40, h: H() - 96 });
+  const bigBox = (): Box => (edge ? { l: 0, t: 0, w: W(), h: H() } : { l: 16, t: 48, w: W() - 32, h: H() - 60 });
   const bezel = (): Box => rel(q(".home .bezel"));
   const shown = (): boolean => xpf.style.display === "block";
   function snap(r: Box): void { xpf.style.transition = "none"; place(r); void xpf.offsetWidth; xpf.style.transition = ""; }
@@ -220,7 +222,7 @@ function mount(root: HTMLElement): () => void {
   function chrome(s: State): void {
     const on = s === "lobby";
     obar.dataset.s = s; oleg.dataset.s = s;
-    obar.classList.toggle("show", on); oleg.classList.toggle("show", on);
+    obar.classList.toggle("show", on); oleg.classList.remove("show");
   }
   function setEdge(on: boolean): void {
     const fs = q("[data-fs]");
@@ -342,9 +344,11 @@ function mount(root: HTMLElement): () => void {
 
   root.addEventListener("click", (e: MouseEvent): void => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    const a = (e.target as HTMLElement).closest("a") as HTMLAnchorElement | null;
+    const t = e.target as HTMLElement;
+    const goEl = t.closest("[data-go]") as HTMLElement | null;
+    if (goEl && root.contains(goEl)) { e.preventDefault(); goFromLink(goEl); return; }
+    const a = t.closest("a") as HTMLAnchorElement | null;
     if (!a) return;
-    if (a.dataset.go) { e.preventDefault(); goFromLink(a); return; }
     const href = a.getAttribute("href");
     if (!href || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("irc:")) return;
     try {

@@ -1,6 +1,6 @@
 # All of www.xpilot.org, rewritten into the prototype's inner pages (4 pages, one per top-level section).
 import re, html, base64
-SRC = '/workspace/xpilot/www/htdocs/'
+SRC = '/workspace/xpilot/www/site/legacy/'
 IMG = str(__import__('pathlib').Path(__file__).resolve().parent / 'img') + '/'
 def uri(n): return 'data:image/jpeg;base64,' + base64.b64encode(open(IMG + n, 'rb').read()).decode()
 def X(href, t): return '<a class="xl" href="%s" target="_blank" rel="noopener">%s</a>' % (href, t)
