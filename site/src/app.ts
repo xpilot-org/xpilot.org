@@ -54,6 +54,7 @@ function mount(root: HTMLElement): () => void {
   const stage = q(".home .stage"), xpf = q(".xpf"), xpCv = q(".xpf canvas") as HTMLCanvasElement;
   const tbody = q(".srv tbody"), obar = q(".obar"), oleg = q(".oleg");
   const listnote = q(".listnote");
+  const listalt = q(".listalt");
   const nick = q(".nick input") as HTMLInputElement;
   let state: State = "home", busy = false, alive = true, raf = 0, acc = 0, last = performance.now();
   let filter = "all", servers: Srv[] = [], listTimer = 0, pushing = false;
@@ -138,10 +139,11 @@ function mount(root: HTMLElement): () => void {
     const full = s.max > 0 && s.pl >= s.max, empty = s.pl === 0;
     const tr = el("tr", "row" + (empty ? " empty" : "")); tr.tabIndex = 0;
     const c1 = el("td", "c-srv"); c1.appendChild(el("span", "host", s.host + (s.port ? ":" + s.port : ""))); c1.appendChild(el("span", "map", s.map));
-    if (s.city) c1.appendChild(el("span", "city", s.city));
     const c3 = el("td", "c-pl"); c3.appendChild(el("span", "dot" + (empty ? " off" : ""))); c3.appendChild(document.createTextNode(s.pl + " / " + (s.max || "–")));
     if (full) c3.appendChild(el("span", "full", "full"));
-    const c4 = el("td", "c-ping", s.ping != null ? s.ping + " ms" : "–");
+    const c4 = el("td", "c-ping");
+    c4.appendChild(el("span", "ms", s.ping != null ? s.ping + " ms" : "–"));
+    if (s.city) c4.appendChild(el("span", "city", s.city));
     const c5 = el("td", "c-join"); addJoin(c5, s);
     [c1, el("td", "c-ver", s.ver), c3, c4, c5].forEach((c: HTMLElement): void => { tr.appendChild(c); });
     tr.onclick = (e: MouseEvent): void => {
@@ -223,11 +225,13 @@ function mount(root: HTMLElement): () => void {
           compatible: s.compatible !== false
         };
       });
-      if (!servers.length) setNote("No reachable servers right now. Try again in a minute, or open play.xpilot.org.");
+      if (listalt) listalt.hidden = true;
+      if (!servers.length) setNote("No reachable servers right now. Try again in a minute.");
       else setNote("");
       rows();
     } catch {
-      setNote("The server list is unavailable right now. You can still open play.xpilot.org.", true);
+      setNote("The server list is unavailable right now.", true);
+      if (listalt) listalt.hidden = false;
       rows();
     }
   }
