@@ -592,6 +592,15 @@ def sync_htdocs() -> None:
     assert "For maintainers: how to upgrade" in modern_art
     assert "Zero code changes" in modern_art
     assert "Happy to help" in modern_art
+    assert "Single port" in modern_art
+    assert "4433" in modern_art
+    assert "-clientPortStart" in modern_art
+    assert "-clientPortEnd" in modern_art
+    assert "Zero-config TLS on raw IPs" in modern_art
+    assert "/info" in modern_art
+    assert "Built-in meta2 heartbeats" in modern_art
+    assert "Dual transport and localhost isolation" in modern_art
+    assert "127.0.0.1" in modern_art
     assert "-webOrigin" in modern_art
     assert modern_art.find('id="xp-unkernel"') < modern_art.find('id="xp-maintainers"')
     assert modern_art.find('id="xp-maintainers"') < modern_art.find('id="xp-repos"')

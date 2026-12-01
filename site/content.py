@@ -521,6 +521,13 @@ about = page('about', 'About', 'How XPilot began, who wrote it, and what happene
   H2('xp-updates', 'Updates', 'News, from the current status back to 2009') + newshtml)
 
 
+EDGE_BENEFITS = '<ul class="plain points sub2">' + ''.join('<li>%s</li>' % i for i in [
+    '<b>Single port (<code>4433</code>).</b> Replaces ephemeral UDP port-forwarding ranges (<code>-clientPortStart</code> / <code>-clientPortEnd</code>) with one port.',
+    '<b>Zero-config TLS on raw IPs.</b> Auto-generates a short-lived self-signed cert (auto-rotating 13-day pinned ECDSA) and serves <code>/info</code> with its hash, so browsers connect directly with no domain or CA.',
+    '<b>Built-in meta2 heartbeats.</b> Registers unchanged Classic, NG, TNG and Infinity servers with meta2.xpilot.org, including <code>wt://</code> and <code>wss://</code> transport URLs, with no C code changes.',
+    '<b>Dual transport and localhost isolation.</b> Terminates both WebTransport/QUIC and WebSocket in one binary, and keeps the legacy C server bound to <code>127.0.0.1</code>.',
+  ]) + '</ul>'
+
 # ---------------- Modern (2026) ----------------
 modern = page('modern', 'Modern XPilot', 'A native browser client, a new HTTPS directory, and two tracks that move XPilot onto the modern web without breaking existing servers.',
   H2('xp-web', 'XPilot Web 0.5') +
@@ -535,7 +542,7 @@ modern = page('modern', 'Modern XPilot', 'A native browser client, a new HTTPS d
   P('Browsers cannot send raw UDP, which is how XPilot has always talked to a server. The direct path is not limited to xpilot-web: any modern client (native desktop, mobile, or custom) can use WebTransport or WebSocket, and discover games over HTTPS meta2.') +
   POINTS([
     '<b>Built-in transport.</b> A modern server can speak <b>WebTransport</b> (unreliable QUIC datagrams) and WebSocket itself, as one binary, with no sidecar.',
-    '<b>Optional sidecar.</b> ' + X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge') + ' sits beside an unchanged xpilots, terminates WebTransport and WebSocket with auto-rotating 13-day pinned ECDSA certificates (no domain or CA required), and bridges the game over loopback UDP.',
+    '<b>Optional sidecar.</b> ' + X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge') + ' sits beside an unchanged xpilots:' + EDGE_BENEFITS,
     '<b>UDP-Relay.</b> Servers with neither a built-in transport nor xpilot-edge stay playable through the <b>UDP-Relay</b> at play.xpilot.org.',
     '<b>Status line.</b> The client spells out the path you are on: WebTransport, WebSocket, or UDP-Relay.',
   ]) +
@@ -563,7 +570,7 @@ modern = page('modern', 'Modern XPilot', 'A native browser client, a new HTTPS d
   H2('xp-maintainers', 'For maintainers: how to upgrade') +
   P('A few paths, from a five-minute sidecar to a built-in transport, get an existing server or client onto the 2026 stack.') +
   POINTS([
-    '<b>Zero code changes (5 minutes).</b> Run ' + X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge') + ' beside an unchanged xpilots server to get direct WebTransport/WSS browser play and a ' + LOB('play.xpilot.org') + ' listing.',
+    '<b>Zero code changes (5 minutes).</b> Run ' + X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge') + ' beside an unchanged xpilots server to get direct WebTransport/WSS browser play and a ' + LOB('play.xpilot.org') + ' listing:' + EDGE_BENEFITS,
     '<b>Switch to HTTPS Meta2 (before the end of 2027).</b> Add <code>POST</code> ' + X('https://meta2.xpilot.org/v1/heartbeat', 'https://meta2.xpilot.org/v1/heartbeat') + ' (and <code>GET /v1/servers.json</code> for clients), with optional <code>transports</code> URLs (<code>wt://</code>, <code>wss://</code>) and periodic DNS re-resolution.',
     '<b>Already have WebSocket (like Infinity)?</b> Allow ' + LOB('play.xpilot.org') + ' in <code>-webOrigin</code> and advertise your <code>wss://</code> endpoint in meta2 heartbeats; xpilot-web already speaks xpilot-infinity-v1.',
     '<b>Native WebTransport (optional).</b> Add WebTransport/QUIC directly to a modern server or client so no sidecar is needed.',
