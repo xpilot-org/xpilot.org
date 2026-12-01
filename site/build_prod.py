@@ -491,6 +491,7 @@ def sync_htdocs() -> None:
     assert "Identity guide" not in about and "Classic colors" not in about and "colours" not in about
     assert "https://en.wikipedia.org/wiki/Gravitar" in about and "https://en.wikipedia.org/wiki/Gravity_Force" in about and "Asteroids_(video_game)" in about
     assert "Bert Gijsbers" in about
+    assert "https://github.com/birgander2/Xpilot-TNG" in about and "Sri Synadasti (birgander2)" in about
     for pg_ in (home, gp, about):
         assert 'class="chip' not in pg_ and "Mostly for historical interest" not in pg_ and 'class="rh"' not in pg_
         assert '<div class="intro">' not in pg_

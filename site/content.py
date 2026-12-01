@@ -29,7 +29,7 @@ HUD = '<figure class="fig hud"><img src="%s" width="240" height="208" alt="The c
 CONTROLS = TABLE(['Key', 'Action'], [('<kbd>Shift</kbd>', 'Thrust'), ('<kbd>A</kbd> <kbd>S</kbd>', 'Turn left / right'), ('<kbd>Enter</kbd>', 'Fire'), ('<kbd>Space</kbd>', 'Shield'), ('<kbd>F</kbd>', 'Refuel at a fuel station'), ('<kbd>M</kbd>', 'Send a message')], 'ctl')
 SVG_FORK = ('<figure class="viz"><svg viewBox="0 0 680 198" role="img" aria-label="XPilot family tree">'
   '<g fill="none" stroke="#2b3d6e" stroke-width="1.5"><path d="M 128 88 H 150 V 24 H 168"/><path d="M 150 88 H 168"/><path d="M 150 88 V 152 H 168"/><path d="M 286 24 H 330"/><path d="M 286 88 H 330"/></g><line x1="500" y1="6" x2="500" y2="170" stroke="#1c2536" stroke-dasharray="3 4"/>'
-  '<g font-family="Inter,Arial,sans-serif">' + _node(10, 71, 'XPilot', '1991, X11') + _node(168, 7, 'Classic 4.5.x', 'last: 4.5.5, 2010') + _node(330, 7, 'BloodsPilot', 'new X11 clients') + _node(168, 71, 'NG 4.7.x', 'polygon maps') + _node(330, 71, 'TNG 5.x', 'continues NG') + _node(168, 135, 'XPilot5', 'rewritten in C++') +
+  '<g font-family="Inter,Arial,sans-serif">' + _node(10, 71, 'XPilot', '1991, X11') + _node(168, 7, 'Classic 4.5.x', 'last: 4.5.5, 2010') + _node(330, 7, 'BloodsPilot', 'new X11 clients') + _node(168, 71, 'NG 4.7.x', 'polygon maps') + _node(330, 71, 'TNG 5.x', 'SDL3, 2026') + _node(168, 135, 'XPilot5', 'rewritten in C++') +
   _node(522, 7, 'WPilot', 'browser, 2010', '#3a4456') + _node(522, 71, 'xpilot.io', 'Rust remake', '#3a4456') + _node(522, 135, 'iPhone app', '7b5 Labs, 2009', '#3a4456') +
   '<text x="522" y="190" font-size="10.5" fill="#8e99ad">remakes and ports</text><text x="168" y="190" font-size="10.5" fill="#8e99ad">development lines</text></g></svg><figcaption>Development lines and remakes, simplified.</figcaption></figure>')
 PQ_ORIGIN = '<blockquote class="pq"><p>Really good games, like XPilot, are still around after decades.</p><cite>The XPilot Classic identity guide, 2010</cite></blockquote>'
@@ -47,7 +47,7 @@ META = {
    intro='',
    hero='',
    arch=['xp-faq', 'xp-history'],
-   rail=RB('Quick facts', FACTS([('Source', 'git on GitHub'), ('License', 'GPL v2'), ('Meta servers', 'meta, meta2')])) + RB('Key links', LINKS([X('https://github.com/xpilot-org/xpilot', 'github.com/xpilot-org/xpilot'), X('https://github.com/xpilot-org/xpilot/releases/latest', 'Latest release'), X(W + '/FAQ.html', 'The classic FAQ')])) + RB('Jump to', JC('xp-forks', 'Development lines', '11 lines and remakes') + JC('xp-faq', 'FAQ', '28 questions, 2002'))),
+   rail=RB('Quick facts', FACTS([('Source', 'git on GitHub'), ('License', 'GPL v2'), ('Meta servers', 'meta, meta2')])) + RB('Key links', LINKS([X('https://github.com/xpilot-org/xpilot', 'github.com/xpilot-org/xpilot'), X('https://github.com/xpilot-org/xpilot/releases/latest', 'Latest release'), X(W + '/FAQ.html', 'The classic FAQ')])) + RB('Jump to', JC('xp-forks', 'Development lines', '12 lines and remakes') + JC('xp-faq', 'FAQ', '28 questions, 2002'))),
  'community': dict(
    intro='',
    hero='',
@@ -85,7 +85,7 @@ gameplay = page('gameplay', 'Gameplay', 'How it flies, which client joins which 
   P('Servers on the public list come in a few families. On ' + LOB('play.xpilot.org') + ' each family has its own group, and Join uses a client that fits it.') +
   '<div class="fams">' +
   fam('Classic', 'classic', '4.5.x', 'The original server. The last release is 4.5.5, and live servers report 4.5.4 or 4.5.5. The classic, NG and BloodsPilot clients all join.') +
-  fam('XPilot NG and TNG', 'ng', '4.7.x and 5.x', X('https://github.com/ksoderbl/xpilot-ng', 'XPilot NG') + ' continued after 4.5 and added polygon maps; its servers report versions like 4.7.3ng. TNG (5.x, e.g. 5.1.0tng) continues NG. The NG client draws polygon walls properly. The classic and BloodsPilot clients also join, but the classic client draws the walls only approximately.') +
+  fam('XPilot NG and TNG', 'ng', '4.7.x and 5.x', X('https://github.com/ksoderbl/xpilot-ng', 'XPilot NG') + ' continued after 4.5 and added polygon maps; its servers report versions like 4.7.3ng. ' + X('https://github.com/birgander2/Xpilot-TNG', 'XPilot TNG') + ' (The Next Generation, 5.x, e.g. 5.1.0tng) continues NG since 2026, with a modern SDL3 client, Smartbots and voice chat (' + X('https://xpilot.nought.de', 'xpilot.nought.de') + '). The NG client draws polygon walls properly. The classic and BloodsPilot clients also join, but the classic client draws the walls only approximately.') +
   fam('BloodsPilot', 'bloods', 'clients', X('https://github.com/ksoderbl/bloodspilot-clients', 'BloodsPilot') + ' is a family of clients by Peter Majorin, Kristian Söderblom and Piotr Kamisiński (' + X('https://bloodspilot.sourceforge.net/', 'bloodspilot.sourceforge.net') + '). It has no servers of its own; its X11 client joins Classic and NG/TNG servers.') +
   fam('xpilot.io', 'io', 'separate game', X('https://xpilot.io/', 'xpilot.io') + ' is a separate remake, written from scratch in Rust. It runs in the browser at 60 Hz, with touch controls on phones, but has no items or power-ups. It runs its own servers and cannot connect to the ones above, nor they to it.') +
   '</div>' +
@@ -120,6 +120,7 @@ dev_rows = [
   ('XPilot for Windows', 'Port of the classic line to Windows NT and 95, from release 3.7; later releases shipped as XPilot-NT installers with XPWho and the MapXpress editor', 'Dick Balaska'),
   (X('http://www.buckosoft.com/xpilot/xpilot5/', 'XPilot5'), 'Rewritten in C++', 'Dick Balaska'),
   (X('http://xpilot.sf.net/', 'XPilot NG'), 'Polygons, better collision detection, different textures and colors, detailed recording, higher frame rates, authentication', 'Uoti Urpala'),
+  (X('https://github.com/birgander2/Xpilot-TNG', 'XPilot TNG'), 'The Next Generation (5.x), continuing NG since October 2026: CMake and C23; an SDL3 client with GPU 2D rendering and audio on Wayland and X11; a fuzz-tested, hardened server that still takes older clients; Smartbots, voice chat, a working newbie mode, a launcher, a GUI map editor and human-only highscores', 'Sri Synadasti (birgander2)'),
   (X('http://bloodspilot.sourceforge.net/', 'BloodsPilot'), 'Optimized for Blood\'s Music; the most recent classic-line development; includes XPilot fxi', 'Peter Majorin, Kristian Söderblom and Piotr Kamisiński'),
   (X('http://www.xpilot-ai.org/', 'XPilot-AI'), 'Artificial combat intelligence; a library for robot control', 'Gary B. Parker and Matt Parker'),
   (X('http://7b5labs.com/xpilotiphone', 'XPilot iPhone App'), 'Native iPhone game, 2009', '7b5 Labs'),
@@ -137,7 +138,7 @@ development = page('development', 'Development', 'Source code, servers, and the 
   P('The ' + X('https://github.com/xpilot-org/xpilot/releases/latest', 'latest release') + ' has Linux clients and servers (x86_64 and ARM64) and source for XPilot Classic 4.5.5.') +
   P('Anyone can run a server: start xpilots (see xpilots(6)). Servers register with the meta servers meta.xpilot.org and meta2.xpilot.org, which feed the ' + LOB('server list') + '.') +
   H2('xp-forks', 'Development lines', 'Forks and ports') +
-  P('NG and TNG carried the server on with polygon maps, BloodsPilot added new X11 clients, and xpilot.io remade the game for browsers and phones. Dick Balaska ported the classic line to Windows in the 1990s, 7b5 Labs brought it to the iPhone in 2009, and the classic clients now run in the browser.') +
+  P('NG carried the server on with polygon maps, and since 2026 ' + X('https://github.com/birgander2/Xpilot-TNG', 'XPilot TNG') + ' has rebuilt it for modern systems. BloodsPilot added new X11 clients, and xpilot.io remade the game for browsers and phones. Dick Balaska ported the classic line to Windows in the 1990s, 7b5 Labs brought it to the iPhone in 2009, and the classic clients now run in the browser.') +
   SVG_FORK + '<div class="cards lines">' + ''.join('<div class="card"><h3>%s</h3><p>%s</p>%s</div>' % (a, b, ('<p class="who">%s</p>' % c) if c else '') for a, b, c in dev_rows) + '</div>' +
   H2('xp-faq', 'FAQ', 'Last updated 2002, for version 4.5.4') +
   P('The classic ' + X(W + '/FAQ.html', 'XPilot FAQ') + ' was posted to rec.games.computer.xpilot and shipped with the distribution. Its 28 questions:') +
@@ -183,10 +184,11 @@ community = page('community', 'Community', 'Where XPilot players and developers 
 # ---------------- About ----------------
 mil = [('1991', 'The first XPilot, by Bjørn Stabell and Ken Ronny Schouten, for Unix workstations running X11.'),
   ('1990s', 'Regular releases; a meta server lists games worldwide, and rating servers rank pilots.'),
-  ('2000s', 'XPilot NG and TNG carry the server on with polygon maps; BloodsPilot adds new X11 clients.'),
+  ('2000s', 'XPilot NG carries the server on with polygon maps; BloodsPilot adds new X11 clients.'),
   ('July 2009', 'XPilot for the iPhone, by 7b5 Labs, with touch steering and thrust.'),
   ('January 2010', 'XPilot Classic 4.5.5, the last classic release.'),
   ('2010', 'WPilot, a browser remake with HTML5 canvas and WebSockets.'),
+  ('October 2026', 'XPilot TNG, a modernized NG with an SDL3 client, Smartbots and voice chat.'),
   ('November 2026', 'XPilot returns: meta servers back online, source on GitHub, and play in the browser at play.xpilot.org.')]
 log = lambda items: '<ol class="log">' + ''.join('<li><span class="when">%s</span><span class="what">%s</span></li>' % u for u in items) + '</ol>'
 news = [
