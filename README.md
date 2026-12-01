@@ -1,5 +1,7 @@
 # www.xpilot.org
 
+> Part of [XPilot Web](https://github.com/xpilot-org/xpilot-web), bringing XPilot to the web era. See that repo for the architecture, protocols, and roadmap.
+
 Static sources for [www.xpilot.org](https://www.xpilot.org), the classic XPilot website.
 
 The site is served by Cloudflare Pages project `xpilot-org`, published from `htdocs/`. Apex `xpilot.org` 301s to `www.xpilot.org` via a Page Rule. DNS and the custom domain are managed with Pulumi in a separate (private) infrastructure repo. Do not orange-cloud `meta`, `meta2`, `play`, `wisp`, or game-server names.
@@ -39,7 +41,7 @@ Account id: `3fea5563acad414fa36c40d5c440368f`.
 
 ## URLs
 
-New pages: `/`, `/gameplay/`, `/development/`, `/community/`, `/about/`, `/modern/`, `/play/`.
+Pages: `/`, `/gameplay/`, `/development/`, `/community/`, `/about/`, `/modern/`, `/play/`.
 
 `/play/` is a short server-list page that links through to [play.xpilot.org](https://play.xpilot.org), where Join opens XPilot JS (the native browser client) at `/join?host=&port=` (or the Linux/WASM fallback). xpilot.io is linked out to https://xpilot.io/. If the list is unavailable, the page still links to play.xpilot.org.
 
