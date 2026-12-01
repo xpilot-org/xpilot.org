@@ -64,7 +64,7 @@ wrap=wrap.replace(_o,_n,1)
 _o,_n=('Servers are still listed today, and play.xpilot.org joins them from the browser.','Servers are still listed today, and <a class="xl" href="#" data-go="lobby">play.xpilot.org</a> joins them from the browser. See the <a class="xl" href="#" data-go="lobby">live servers</a>.')
 assert _o in wrap,_o
 wrap=wrap.replace(_o,_n,1)
-_o,_n=('and the classic clients now run in the browser.</p>','and the classic clients now run in the browser.</p>\n    <h2 class="pg" id="xp-source">Source code and servers</h2>\n    <p class="body">The source code is open, on <a class="xl" href="https://github.com/xpilot-org/xpilot" target="_blank" rel="noopener">GitHub</a>, and anyone can run a server. Servers report to meta.xpilot.org, which is how they show up in the <a class="xl" href="#" data-go="lobby">server list</a>.</p>')
+_o,_n=('and the classic clients now run in the browser.</p>','and the classic clients now run in the browser.</p>\n    <h2 class="pg" id="xp-source">Source code and servers</h2>\n    <p class="body">The source code is open, on <a class="xl" href="https://github.com/xpilot-org/xpilot-classic" target="_blank" rel="noopener">GitHub</a>, and anyone can run a server. Servers report to meta.xpilot.org, which is how they show up in the <a class="xl" href="#" data-go="lobby">server list</a>.</p>')
 assert _o in wrap,_o
 wrap=wrap.replace(_o,_n,1)
 _o='<h2 class="pg" id="xp-story">The story</h2>'

@@ -58,7 +58,7 @@ REDIRECTS = [
     ("development/classic/credits.html", "/about/#xp-authors", False),
     ("news/index.html", "/about/#xp-updates", True),
     ("play/index.html", "https://play.xpilot.org/", False),
-    ("download/index.html", "https://github.com/xpilot-org/xpilot/releases/latest", False),
+    ("download/index.html", "https://github.com/xpilot-org/xpilot-classic/releases/latest", False),
 ]
 
 CF_REDIRECTS = """\
@@ -69,8 +69,8 @@ CF_REDIRECTS = """\
 /gaming/ /gameplay/ 301
 /gaming/index.html /gameplay/ 301
 /favicon.ico /shared/favicon.ico 301
-/download https://github.com/xpilot-org/xpilot/releases/latest 301
-/download/ https://github.com/xpilot-org/xpilot/releases/latest 301
+/download https://github.com/xpilot-org/xpilot-classic/releases/latest 301
+/download/ https://github.com/xpilot-org/xpilot-classic/releases/latest 301
 """
 
 
@@ -517,7 +517,7 @@ def sync_htdocs() -> None:
     assert "https://github.com/xpilot-org/xpilot-web" in about
     assert "https://github.com/xpilot-org/xpilot-edge" in about
     assert "https://github.com/xpilot-org/xpilot-meta" in about
-    assert "https://github.com/xpilot-org/xpilot-servers" in about
+    assert "https://github.com/xpilot-org/xpilot-servers" not in about
     assert "https://github.com/pithings/unkernel" in about
     assert "https://github.com/kekyo/xpilot-infinity" in about
     assert "https://meta2.xpilot.org/v1/servers.json" in about
@@ -549,10 +549,10 @@ def sync_htdocs() -> None:
     assert "https://github.com/xpilot-org/xpilot-edge" in modern
     assert "https://github.com/xpilot-org/xpilot-meta" in modern
     assert "https://github.com/xpilot-org/xpilot-play" in modern
-    assert "https://github.com/xpilot-org/xpilot-servers" in modern
+    assert "https://github.com/xpilot-org/xpilot-servers" not in modern
     assert "https://github.com/xpilot-org/xpilot-infra" not in modern
     assert "https://github.com/xpilot-org/xpilot-meta-classic" not in modern
-    assert "https://github.com/xpilot-org/xpilot" in modern
+    assert "https://github.com/xpilot-org/xpilot-classic" in modern
     assert "https://github.com/pithings/unkernel" in modern
     assert "https://meta2.xpilot.org/v1/servers.json" in modern
     assert "/development/#xp-protocols" in modern
