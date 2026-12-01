@@ -558,7 +558,10 @@ def sync_htdocs() -> None:
     assert "built-in transport" in modern_art
     assert "optional sidecar" in modern_art
     assert "no sidecar" in modern_art
-    assert "two ways in" in modern_art
+    assert "Modern clients" in modern_art
+    assert "already speaks" in modern_art
+    assert "0.5.5" in modern_art
+    assert "native desktop, mobile, or custom" in modern_art
     assert "Why WebTransport over WebSocket?" in modern_art
     assert "head-of-line blocking" in modern_art
     assert "serverCertificateHashes" in modern_art
