@@ -21,7 +21,7 @@ PAGES = [
      "The XPilot community: live servers, tournaments from 1994 to 2002, Kogi's guide, and players' pages."),
     ("about", "/about/", "About — XPilot",
      "The origin of XPilot, its authors, milestones since 1991, and the site news archive."),
-    ("modern", "/modern/", "How is this possible? — XPilot in 2026",
+    ("modern", "/modern/", "Modern XPilot",
      "How XPilot runs in the browser in 2026: XPilot Web, direct WebTransport, the HTTPS meta server, unkernel Linux clients, and two tracks for the meta and game protocols."),
 ]
 
@@ -492,6 +492,12 @@ def sync_htdocs() -> None:
     assert "/about/#xp-updates" in home
     assert "/modern/" in home
     assert "How is this possible?" in home
+    assert 'data-anchor="pg-modern">How is this possible?</a>' in home
+    assert 'data-anchor="pg-modern">Modern</a>' in home
+    assert 'data-anchor="xp-transport">WebTransport</a>' in home
+    assert 'data-anchor="xp-https-meta">Meta2</a>' in home
+    assert "/modern/#xp-transport" in home
+    assert "/modern/#xp-https-meta" in home
     assert "/development/#xp-protocols" in home
     assert "font-weight:600" in home
     assert "#f1f5f9" in home
@@ -526,7 +532,13 @@ def sync_htdocs() -> None:
     modern_art = _art(modern, "modern")
     assert 'class="view inner ed on"' in modern
     assert 'class="view home on"' not in modern
-    assert "How is this possible?" in modern
+    assert "<title>Modern XPilot</title>" in modern
+    assert '<h1 class="pg">Modern XPilot</h1>' in modern_art
+    assert '<h1 class="pg">How is this possible?</h1>' not in modern_art
+    assert "What was wrong" in modern_art
+    assert "How 2026 fixes it" in modern_art
+    assert "cached or stale DNS" in modern_art
+    assert "daily DNS re-lookup" in modern_art
     assert "two tracks that move XPilot onto the modern web" in modern
     assert "XPilot Web 0.5" in modern
     assert "Direct WebTransport and UDP-Relay" in modern

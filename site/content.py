@@ -172,8 +172,8 @@ def _svg_new_wide():
     g += _harr(ax1, ax2, y_relay + 28, '', '', _DASH, 'ah-new-d', True)
     modern_bottom = y_relay + BH
     # Lower band: classic desktop + the servers they still reach (each box once)
-    g += _lane(R, modern_bottom + 68, '4  CLASSIC DESKTOP')
-    y_meta = modern_bottom + 80
+    g += _lane(R, modern_bottom + 100, '4  CLASSIC DESKTOP')
+    y_meta = modern_bottom + 112
     g += _abox(R, y_meta, BW, BH, 'meta.xpilot.org', 'classic meta', _MUTE)
     y_leg = y_meta + BH + 30
     g += _abox(R, y_leg, BW, BH, 'legacy xpilots', 'unchanged game server', _INK)
@@ -182,10 +182,16 @@ def _svg_new_wide():
     cy_m2, cy_meta = y_m2 + BH / 2, y_meta + BH / 2
     cy_leg, cy_unp = y_leg + BH / 2, y_unp + BH / 2
     cy_relay = y_relay + BH / 2
-    gap = modern_bottom + 24
-    g += _right_bus(box_r, cy_m2, cy_meta, 708, 'compat bridge', 'until the end of 2027', _DASH, 'ah-new-d', True, label_y=gap)
-    g += _right_bus(box_r, cy_edge, cy_leg, 722, 'loopback UDP', '127.0.0.1 · no C/C++ changes', _ACCENT, 'ah-new-a', label_y=gap + 32)
+    # Buses first, no labels — labels sit in a clear column to the right of every line.
+    g += _right_bus(box_r, cy_m2, cy_meta, 708, '', '', _DASH, 'ah-new-d', True)
+    g += _right_bus(box_r, cy_edge, cy_leg, 722, '', '', _ACCENT, 'ah-new-a')
     g += _right_bus(box_r, cy_relay, cy_unp, 736, '', '', _DASH, 'ah-new-d', True)
+    lx = 756
+    ly = modern_bottom + 28
+    g += '<text x="%s" y="%s" font-size="11" font-weight="500" fill="#8fdcff">compat bridge</text>' % (lx, ly)
+    g += '<text x="%s" y="%s" font-size="10.5" fill="#8e99ad">until the end of 2027</text>' % (lx, ly + 14)
+    g += '<text x="%s" y="%s" font-size="11" font-weight="500" fill="#8fdcff">loopback UDP</text>' % (lx, ly + 40)
+    g += '<text x="%s" y="%s" font-size="10.5" fill="#8e99ad">127.0.0.1 · no C/C++ changes</text>' % (lx, ly + 54)
     # Classic clients: list/heartbeat to meta, raw UDP fork to game servers
     cf = 400
     g += _harr(ax1, ax2, cy_meta, 'TCP 4401 · UDP 5500', 'server list & heartbeat', _DIMLINE, 'ah-new')
@@ -206,7 +212,7 @@ def _svg_new_wide():
     # The classic sub may be long for one line; draw a two-line sub instead if needed — patch after first pass if clipped.
     g += '<text x="28" y="%s" font-size="11.5" fill="#8e99ad">Classic, NG and BloodsPilot also join from the lobby as Linux/WASM, via unkernel.</text>' % (y_unp + BH + 28)
     vb = y_unp + BH + 48
-    return '<svg class="arch-wide" viewBox="0 0 920 %s" width="100%%" role="img" aria-label="New XPilot architecture in 2026: modern clients (XPilot Web, Infinity, and other native or custom clients) discover games at meta2.xpilot.org over HTTPS and play over WebTransport or WebSocket, with a UDP-Relay fallback. Classic and NG desktop clients still use meta.xpilot.org and raw UDP to game servers. A compatibility bridge keeps classic meta running until the end of 2027."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (vb, m, g)
+    return '<svg class="arch-wide" viewBox="0 0 1000 %s" width="100%%" role="img" aria-label="New XPilot architecture in 2026: modern clients (XPilot Web, Infinity, and other native or custom clients) discover games at meta2.xpilot.org over HTTPS and play over WebTransport or WebSocket, with a UDP-Relay fallback. Classic and NG desktop clients still use meta.xpilot.org and raw UDP to game servers. A compatibility bridge keeps classic meta running until the end of 2027."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (vb, m, g)
 
 def _svg_new_narrow():
     X, W, H, CX, X2 = 16, 288, 58, 160, 304
@@ -250,8 +256,26 @@ SVG_ARCH = (
     '<div class="archs">'
     '<figure class="viz">' + _svg_old_wide() + _svg_old_narrow() +
     '<figcaption>How desktop clients found servers and talked raw UDP, 1992–2025.</figcaption></figure>'
+    '<div class="arch-notes">'
+    '<h3 class="arch-h">What was wrong</h3>' +
+    POINTS([
+        '<b>Browsers cannot join.</b> They cannot speak raw UDP, so you needed an extra relay or a desktop install.',
+        '<b>Unencrypted directory.</b> A single-VM meta.xpilot.org over unencrypted TCP 4401 and UDP 5500: no TLS, no transport discovery, and cached or stale DNS.',
+        '<b>NAT and firewalls.</b> Ephemeral UDP ports need port forwarding, which is painful at home and on campus.',
+        '<b>Desktop only.</b> Clients were native installs; there was no instant in-browser play.',
+    ]) +
+    '</div>'
     '<figure class="viz">' + _svg_new_wide() + _svg_new_narrow() +
     '<figcaption>Modern clients use meta2, WebTransport or WebSocket, and the UDP-Relay. Classic and NG desktop clients still talk to meta.xpilot.org and game servers over raw UDP.</figcaption></figure>'
+    '<div class="arch-notes">'
+    '<h3 class="arch-h">How 2026 fixes it</h3>' +
+    POINTS([
+        '<b>Instant browser and modern play.</b> WebTransport over QUIC datagrams, plus WebSocket, so browsers and other modern clients can join without raw UDP.',
+        '<b>HTTPS directory.</b> meta2 is a Cloudflare Worker with a SQLite Durable Object: TLS, transport metadata, notices, and daily DNS re-lookup.',
+        '<b>Existing servers keep working.</b> The optional xpilot-edge sidecar and the UDP-Relay fallback leave Classic, NG, TNG and Infinity servers unchanged.',
+        '<b>Classic desktop is untouched.</b> Classic and NG desktop clients still talk to meta.xpilot.org and raw UDP, with the compat bridge through the end of 2027.',
+    ]) +
+    '</div>'
     '</div>'
 )
 
@@ -498,7 +522,7 @@ about = page('about', 'About', 'How XPilot began, who wrote it, and what happene
 
 
 # ---------------- Modern (2026) ----------------
-modern = page('modern', 'How is this possible?', 'A native browser client, a new HTTPS directory, and two tracks that move XPilot onto the modern web without breaking existing servers.',
+modern = page('modern', 'Modern XPilot', 'A native browser client, a new HTTPS directory, and two tracks that move XPilot onto the modern web without breaking existing servers.',
   H2('xp-web', 'XPilot Web 0.5') +
   P(LOB('play.xpilot.org') + ' now runs <b>XPilot Web 0.5</b> (' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + '), a native TypeScript and Canvas client written for the browser.') +
   POINTS([

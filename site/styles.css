@@ -208,3 +208,14 @@
 .inner .points li b{font-weight:600;color:#eef2f8}
 .inner .points li::marker{color:#67d4ff}
 .inner .tracks .fam .points{margin-top:8px !important;padding-left:1.1em !important}
+
+/* /modern/ architecture: diagram then a matching list */
+.inner .arch-notes{margin:2px 0 8px}
+.inner .arch-h{
+  margin:0 !important;
+  font-size:15px;
+  font-weight:600;
+  line-height:1.3;
+  color:#f1f5f9;
+}
+.inner .arch-notes .points{margin-top:8px !important}
