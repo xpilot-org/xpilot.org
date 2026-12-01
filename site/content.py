@@ -47,7 +47,7 @@ META = {
    intro='',
    hero='',
    arch=['xp-faq', 'xp-history'],
-   rail=RB('Quick facts', FACTS([('Source', 'git on GitHub'), ('License', 'GPL v2'), ('Meta servers', 'meta, meta2')])) + RB('Key links', LINKS([X('https://github.com/xpilot-org/xpilot', 'github.com/xpilot-org/xpilot'), X('https://github.com/xpilot-org/xpilot/releases/latest', 'Latest release'), X(W + '/FAQ.html', 'The classic FAQ')])) + RB('Jump to', JC('xp-forks', 'Development lines', '12 lines and remakes') + JC('xp-faq', 'FAQ', '28 questions, 2002'))),
+   rail=RB('Quick facts', FACTS([('Source', 'git on GitHub'), ('License', 'GPL v2'), ('Meta servers', 'meta, meta2')])) + RB('Key links', LINKS([X('https://github.com/xpilot-org/xpilot', 'github.com/xpilot-org/xpilot'), X('https://github.com/xpilot-org/xpilot/releases/latest', 'Latest release'), X('https://github.com/xpilot-org/xpilot-meta/blob/main/docs/HTTPS-API.md', 'HTTPS meta API'), X('https://github.com/xpilot-org/xpilot-edge/blob/main/docs/TRANSPORT-PROTOCOL.md', 'WebTransport / WSS spec'), X(W + '/FAQ.html', 'The classic FAQ')])) + RB('Jump to', JC('xp-protocols', 'Modern protocols', 'HTTPS meta &amp; WebTransport') + JC('xp-forks', 'Development lines', '12 lines and remakes') + JC('xp-faq', 'FAQ', '28 questions, 2002'))),
  'community': dict(
    intro='',
    hero='',
@@ -137,6 +137,13 @@ development = page('development', 'Development', 'Source code, servers, and the 
   '<pre class="code">git clone https://github.com/xpilot-org/xpilot.git</pre>' +
   P('The ' + X('https://github.com/xpilot-org/xpilot/releases/latest', 'latest release') + ' has Linux clients and servers (x86_64 and ARM64) and source for XPilot Classic 4.5.5.') +
   P('Anyone can run a server: start xpilots (see xpilots(6)). Servers register with the meta servers meta.xpilot.org and meta2.xpilot.org, which feed the ' + LOB('server list') + '.') +
+  H2('xp-protocols', 'Modern protocols', 'HTTPS Meta &amp; WebTransport') +
+  P('New clients and servers can talk to the directory over HTTPS, and browsers can join a game over WebTransport (with a WebSocket fallback) instead of raw UDP. A client that tries both meta.xpilot.org and meta2.xpilot.org does not need an update when raw UDP meta is retired.') +
+  P('The specifications:') +
+  LINKS([
+    X('https://github.com/xpilot-org/xpilot-meta/blob/main/docs/HTTPS-API.md', 'HTTPS Meta API v1') + ' — live directory at meta2.xpilot.org, the meta / meta2 failover contract, and the 3–6 month UDP end-of-life plan',
+    X('https://github.com/xpilot-org/xpilot-edge/blob/main/docs/TRANSPORT-PROTOCOL.md', 'WebTransport and WebSocket transport') + ' — xpilot-edge framing, serverCertificateHashes, and the fallback order (WebTransport, then direct WSS, then the legacy gateway)',
+  ]) +
   H2('xp-forks', 'Development lines', 'Forks and ports') +
   P('NG carried the server on with polygon maps, and since 2026 ' + X('https://github.com/birgander2/Xpilot-TNG', 'XPilot TNG') + ' has rebuilt it for modern systems. BloodsPilot added new X11 clients, and xpilot.io remade the game for browsers and phones. Dick Balaska ported the classic line to Windows in the 1990s, 7b5 Labs brought it to the iPhone in 2009, and the classic clients now run in the browser.') +
   SVG_FORK + '<div class="cards lines">' + ''.join('<div class="card"><h3>%s</h3><p>%s</p>%s</div>' % (a, b, ('<p class="who">%s</p>' % c) if c else '') for a, b, c in dev_rows) + '</div>' +
@@ -222,7 +229,7 @@ about = page('about', 'About', 'How XPilot began, who wrote it, and what happene
 
 WRAP = '<div class="wrap">' + gameplay + development + community + about + '</div>'
 SIDE = [('gameplay', 'Gameplay', [('xp-rules', 'How it plays'), ('xp-families', 'Server families'), ('xp-clients', 'Which client joins'), ('xp-guides', 'Newbie guides'), ('xp-ongoing', 'Ongoing games'), ('xp-maps', 'Space maps'), ('xp-ranking', 'Ranking lists'), ('xp-recordings', 'Recordings'), ('xp-bm', 'Blood\'s Music')]),
-  ('development', 'Development', [('xp-source', 'Source code and servers'), ('xp-forks', 'Development lines'), ('xp-faq', 'FAQ'), ('xp-future', 'Future'), ('xp-history', 'History')]),
+  ('development', 'Development', [('xp-source', 'Source code and servers'), ('xp-protocols', 'Modern protocols'), ('xp-forks', 'Development lines'), ('xp-faq', 'FAQ'), ('xp-future', 'Future'), ('xp-history', 'History')]),
   ('community', 'Community', [('@lobby', 'Live servers'), ('xp-users', 'Users'), ('xp-devs', 'Developers'), ('xp-community', 'Tournaments'), ('xp-advice', 'How to beat a Daimi!'), ('xp-pages', 'Players\' pages')]),
   ('about', 'About', [('xp-story', 'Origin story'), ('xp-description', 'General description'), ('xp-authors', 'Authors'), ('xp-milestones', 'Milestones'), ('xp-contact', 'Contact'), ('xp-updates', 'Updates')])]
 def _ord(p, subs):
