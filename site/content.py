@@ -95,64 +95,65 @@ _INK, _MUTE, _ACCENT, _DIMLINE = '#4e7cff', '#3a4456', '#67d4ff', '#2b3d6e'
 _DASH = '#6f7b91'
 
 def _svg_old_wide():
-    L, R, W, H, BW, BH = 28, 462, 230, 56, 230, 56
+    L, R, BW, BH = 28, 462, 230, 56
     ax1, ax2, rcx = L + BW, R, R + BW / 2
     m = _amark('ah-old', _DIMLINE)
     g = _atitle(28, 'Old Architecture (1992–2025)', 'Classic Raw UDP & TCP')
-    g += _lane(28, 74, '1  SERVER LIST')
-    g += _abox(L, 86, BW, BH, 'Desktop clients', 'Classic · NG · TNG')
-    g += _abox(R, 86, BW, BH, 'meta.xpilot.org', 'single VM')
-    g += _harr(ax1, ax2, 114, 'TCP 4401', 'server list', _DIMLINE, 'ah-old')
-    g += _lane(28, 166, '2  HEARTBEAT')
-    g += _abox(L, 178, BW, BH, 'Game servers', 'xpilots')
-    g += _abox(R, 178, BW, BH, 'meta.xpilot.org', 'single VM')
-    g += _harr(ax1, ax2, 206, 'UDP 5500', 'heartbeat', _DIMLINE, 'ah-old')
-    g += _lane(28, 258, '3  GAMEPLAY')
-    g += _abox(L, 270, BW, BH, 'Desktop clients', 'Classic · NG · TNG')
-    g += _abox(R, 270, BW, BH, 'Game servers', 'xpilots')
-    g += _harr(ax1, ax2, 298, 'Raw UDP 15345+', 'direct, desktop only', _DIMLINE, 'ah-old')
-    g += '<text x="28" y="356" font-size="11.5" fill="#8e99ad">Browsers could not join a game without an extra relay.</text>'
-    return '<svg class="arch-wide" viewBox="0 0 720 376" width="100%%" role="img" aria-label="Old XPilot architecture, 1992 to 2025: desktop clients talk TCP 4401 and UDP 5500 to meta.xpilot.org, and raw UDP 15345+ to game servers. Browsers could not join without a relay."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (m, g)
+    y_meta, y_game = 86, 222
+    g += _abox(R, y_meta, BW, BH, 'meta.xpilot.org', 'single VM')
+    g += _abox(R, y_game, BW, BH, 'Game servers', 'xpilots')
+    g += _harr(ax1, ax2, y_meta + 28, 'TCP 4401', 'server list', _DIMLINE, 'ah-old')
+    g += _harr(ax1, ax2, y_game + 28, 'Raw UDP 15345+', 'direct, desktop only', _DIMLINE, 'ah-old')
+    g += _varr(rcx, y_game, y_meta + BH, 'UDP 5500', 'heartbeat', _DIMLINE, 'ah-old')
+    left_h = (y_game + BH) - y_meta
+    g += _abox(L, y_meta, BW, left_h, 'Desktop clients', 'Classic · NG · TNG', ts=13, ss=11.5, ty=left_h / 2 - 4, sy=left_h / 2 + 16)
+    g += '<text x="28" y="%s" font-size="11.5" fill="#8e99ad">Browsers could not join a game without an extra relay.</text>' % (y_game + BH + 28)
+    vb = y_game + BH + 48
+    return '<svg class="arch-wide" viewBox="0 0 720 %s" width="100%%" role="img" aria-label="Old XPilot architecture, 1992 to 2025: desktop clients talk TCP 4401 to meta.xpilot.org for the server list, game servers send a UDP 5500 heartbeat to meta, and clients play over raw UDP 15345+. Browsers could not join without a relay."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (vb, m, g)
 
 def _svg_old_narrow():
     X, W, H, CX, X2 = 16, 288, 58, 160, 304
     m = _amark('ah-old-m', _DIMLINE)
     g = _mtitle(16, 'Old Architecture (1992–2025)', 'Classic Raw UDP & TCP', X2)
-    y = 74
-    g += _lane(16, y, '1  SERVER LIST'); y += 12
+    y = 72
     g += _abox(X, y, W, H, 'Desktop clients', 'Classic · NG · TNG', ts=13, ss=11.5, ty=24, sy=42)
     g += _varr_gap(CX, y + H, y + H + 64, 'TCP 4401', 'server list', _DIMLINE, 'ah-old-m'); y += H + 64
-    g += _abox(X, y, W, H, 'meta.xpilot.org', 'single VM', ts=13, ss=11.5, ty=24, sy=42); y += H + 28
-    g += _lane(16, y, '2  HEARTBEAT'); y += 12
-    g += _abox(X, y, W, H, 'Game servers', 'xpilots', ts=13, ss=11.5, ty=24, sy=42)
-    g += _varr_gap(CX, y + H, y + H + 64, 'UDP 5500', 'heartbeat', _DIMLINE, 'ah-old-m'); y += H + 64
-    g += _abox(X, y, W, H, 'meta.xpilot.org', 'single VM', ts=13, ss=11.5, ty=24, sy=42); y += H + 28
-    g += _lane(16, y, '3  GAMEPLAY'); y += 12
-    g += _abox(X, y, W, H, 'Desktop clients', 'Classic · NG · TNG', ts=13, ss=11.5, ty=24, sy=42)
-    g += _varr_gap(CX, y + H, y + H + 64, 'Raw UDP 15345+', 'direct, desktop only', _DIMLINE, 'ah-old-m'); y += H + 64
-    g += _abox(X, y, W, H, 'Game servers', 'xpilots', ts=13, ss=11.5, ty=24, sy=42); y += H + 28
+    g += _abox(X, y, W, H, 'meta.xpilot.org', 'single VM', ts=13, ss=11.5, ty=24, sy=42); y += H + 20
+    g += _varr_gap(CX, y, y + 72, 'Raw UDP 15345+', 'from Desktop clients', _DIMLINE, 'ah-old-m'); y += 72
+    g += _abox(X, y, W, H, 'Game servers', 'xpilots', ts=13, ss=11.5, ty=24, sy=42); y += H + 22
+    g += '<text x="16" y="%s" font-size="12" font-weight="500" fill="#8fdcff">UDP 5500 heartbeat</text>' % y
+    g += '<text x="16" y="%s" font-size="11.5" fill="#8e99ad">from game servers back to meta.xpilot.org.</text>' % (y + 16)
+    y += 36
     g += '<text x="16" y="%s" font-size="12" fill="#8e99ad">Browsers could not join a game</text>' % y
     g += '<text x="16" y="%s" font-size="12" fill="#8e99ad">without an extra relay.</text>' % (y + 16)
-    return '<svg class="arch-narrow" viewBox="0 0 320 %d" width="100%%" role="img" aria-label="Old XPilot architecture, 1992 to 2025: desktop clients talk TCP 4401 and UDP 5500 to meta.xpilot.org, and raw UDP 15345+ to game servers. Browsers could not join without a relay."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (y + 32, m, g)
+    return '<svg class="arch-narrow" viewBox="0 0 320 %d" width="100%%" role="img" aria-label="Old XPilot architecture, 1992 to 2025: desktop clients talk TCP 4401 to meta.xpilot.org for the server list, game servers send a UDP 5500 heartbeat to meta, and clients play over raw UDP 15345+. Browsers could not join without a relay."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (y + 32, m, g)
+
+def _right_bus(x_box, cy1, cy2, x_bus, label, sub, stroke, mid, dashed=False, label_y=None):
+    """Route around the right edge of the right-hand column, so long links do not pass through other boxes."""
+    g = _aline(x_box, cy1, x_bus, cy1, stroke, dashed=dashed)
+    g += _aline(x_bus, cy1, x_bus, cy2, stroke, dashed=dashed)
+    g += _aline(x_bus, cy2, x_box, cy2, stroke, mid, dashed)
+    midy = (cy1 + cy2) / 2 if label_y is None else label_y
+    if label:
+        g += '<text x="%s" y="%s" font-size="11" font-weight="500" fill="#8fdcff">%s</text>' % (x_bus + 8, midy - (4 if sub else 0), _esc(label))
+    if sub:
+        g += '<text x="%s" y="%s" font-size="10.5" fill="#8e99ad">%s</text>' % (x_bus + 8, midy + 12, _esc(sub))
+    return g
 
 def _svg_new_wide():
     L, R, BW, BH = 28, 462, 230, 56
     ax1, ax2, rcx = L + BW, R, R + BW / 2
-    fx = 400
+    fx, box_r = 400, R + BW
     m = _amark('ah-new', _DIMLINE) + _amark('ah-new-a', _ACCENT) + _amark('ah-new-d', _DASH)
-    g = _atitle(28, 'New Architecture (2026)', 'Web, native and custom clients — backward compatible')
-    # 1 Directory
+    g = _atitle(28, 'New Architecture (2026)', 'Modern and classic clients — backward compatible')
+    # Upper band: modern clients
     y_m2 = 86
     g += _lane(R, 74, '1  DIRECTORY')
     g += _abox(R, y_m2, BW, BH, 'meta2.xpilot.org', 'Worker + SQLite Durable Object', _ACCENT)
     g += _harr(ax1, ax2, y_m2 + 28, 'HTTPS GET', '/v1/servers.json', _ACCENT, 'ah-new-a')
-    g += _varr(rcx, y_m2 + BH, y_m2 + BH + 52, 'compat bridge', 'until the end of 2027', _DASH, 'ah-new-d', True)
-    y_meta = y_m2 + BH + 52
-    g += _abox(R, y_meta, BW, BH, 'meta.xpilot.org', 'TCP 4401 · UDP 5500', _MUTE)
-    # 2 Direct play
-    g += _lane(R, y_meta + BH + 24, '2  DIRECT PLAY')
-    y_ms = y_meta + BH + 36
-    g += _abox(R, y_ms, BW, BH, 'Modern server', 'built-in transport', _ACCENT)
+    g += _lane(R, y_m2 + BH + 24, '2  DIRECT PLAY')
+    y_ms = y_m2 + BH + 36
+    g += _abox(R, y_ms, BW, BH, 'Modern server', 'built-in transport · also raw UDP', _ACCENT)
     y_edge = y_ms + BH + 30
     midy = y_ms + BH + 15
     g += '<text text-anchor="middle" x="%s" y="%s" font-size="10.5" font-weight="650" letter-spacing=".08em" fill="#8e99ad">OR</text>' % ((fx + ax2) / 2, midy + 4)
@@ -165,31 +166,54 @@ def _svg_new_wide():
     g += _aline(fx, cy_ms, ax2, cy_ms, _ACCENT, 'ah-new-a')
     g += _aline(fx, fy, fx, cy_edge, _ACCENT)
     g += _aline(fx, cy_edge, ax2, cy_edge, _ACCENT, 'ah-new-a')
-    g += _varr(rcx, y_edge + BH, y_edge + BH + 52, '127.0.0.1 UDP', 'zero C/C++ changes', _ACCENT, 'ah-new-a')
-    y_leg = y_edge + BH + 52
-    g += _abox(R, y_leg, BW, BH, 'legacy xpilots', 'unchanged game server', _INK)
-    # 3 Legacy fallback
-    g += _lane(R, y_leg + BH + 24, '3  LEGACY FALLBACK')
-    y_relay = y_leg + BH + 36
+    g += _lane(R, y_edge + BH + 24, '3  FALLBACK')
+    y_relay = y_edge + BH + 36
     g += _abox(R, y_relay, BW, BH, 'UDP-Relay', 'play.xpilot.org', _MUTE)
     g += _harr(ax1, ax2, y_relay + 28, '', '', _DASH, 'ah-new-d', True)
-    g += _varr(rcx, y_relay + BH, y_relay + BH + 52, '', '', _DASH, 'ah-new-d', True)
-    y_unp = y_relay + BH + 52
-    g += _abox(R, y_unp, BW, BH, 'Unpatched servers', 'unchanged · Raw UDP', _MUTE)
-    # single client, spanning all three destinations
-    left_y, left_b = y_m2, y_relay + BH
-    left_h = left_b - left_y
-    g += _abox(L, left_y, BW, left_h, 'Modern clients', 'XPilot Web · native · custom', _ACCENT, ts=13, ss=11.5, ty=left_h / 2 - 4, sy=left_h / 2 + 16)
-    g += '<text x="28" y="%s" font-size="11.5" fill="#8e99ad">Classic, NG and BloodsPilot Linux/WASM clients also join via unkernel.</text>' % (y_unp + BH + 28)
+    modern_bottom = y_relay + BH
+    # Lower band: classic desktop + the servers they still reach (each box once)
+    g += _lane(R, modern_bottom + 68, '4  CLASSIC DESKTOP')
+    y_meta = modern_bottom + 80
+    g += _abox(R, y_meta, BW, BH, 'meta.xpilot.org', 'classic meta', _MUTE)
+    y_leg = y_meta + BH + 30
+    g += _abox(R, y_leg, BW, BH, 'legacy xpilots', 'unchanged game server', _INK)
+    y_unp = y_leg + BH + 30
+    g += _abox(R, y_unp, BW, BH, 'Unpatched servers', 'community · raw UDP', _MUTE)
+    cy_m2, cy_meta = y_m2 + BH / 2, y_meta + BH / 2
+    cy_leg, cy_unp = y_leg + BH / 2, y_unp + BH / 2
+    cy_relay = y_relay + BH / 2
+    gap = modern_bottom + 24
+    g += _right_bus(box_r, cy_m2, cy_meta, 708, 'compat bridge', 'until the end of 2027', _DASH, 'ah-new-d', True, label_y=gap)
+    g += _right_bus(box_r, cy_edge, cy_leg, 722, 'loopback UDP', '127.0.0.1 · no C/C++ changes', _ACCENT, 'ah-new-a', label_y=gap + 32)
+    g += _right_bus(box_r, cy_relay, cy_unp, 736, '', '', _DASH, 'ah-new-d', True)
+    # Classic clients: list/heartbeat to meta, raw UDP fork to game servers
+    cf = 400
+    g += _harr(ax1, ax2, cy_meta, 'TCP 4401 · UDP 5500', 'server list & heartbeat', _DIMLINE, 'ah-new')
+    fy2 = (cy_leg + cy_unp) / 2
+    g += _aline(ax1, fy2, cf, fy2, _INK)
+    g += '<text text-anchor="middle" x="%s" y="%s" font-size="11" font-weight="500" fill="#8fdcff">Raw UDP 15345+</text>' % ((ax1 + cf) / 2, fy2 - 9)
+    g += _aline(cf, fy2, cf, cy_leg, _INK)
+    g += _aline(cf, cy_leg, ax2, cy_leg, _INK, 'ah-new')
+    g += _aline(cf, fy2, cf, cy_unp, _INK)
+    g += _aline(cf, cy_unp, ax2, cy_unp, _INK, 'ah-new')
+    # Client boxes
+    mh = modern_bottom - y_m2
+    g += _abox(L, y_m2, BW, mh, 'Modern clients', '', _ACCENT, ts=13, ty=mh / 2 - 10)
+    g += '<text x="%s" y="%s" font-size="10.5" fill="#a3afc2">XPilot Web · Infinity</text>' % (L + 12, y_m2 + mh / 2 + 8)
+    g += '<text x="%s" y="%s" font-size="10.5" fill="#a3afc2">future native/custom</text>' % (L + 12, y_m2 + mh / 2 + 22)
+    ch = (y_unp + BH) - y_meta
+    g += _abox(L, y_meta, BW, ch, 'Classic & NG desktop', 'Classic · NG · TNG · BloodsPilot · Infinity UDP', _INK, ts=12.5, ss=10, ty=ch / 2 - 4, sy=ch / 2 + 16)
+    # The classic sub may be long for one line; draw a two-line sub instead if needed — patch after first pass if clipped.
+    g += '<text x="28" y="%s" font-size="11.5" fill="#8e99ad">Classic, NG and BloodsPilot also join from the lobby as Linux/WASM, via unkernel.</text>' % (y_unp + BH + 28)
     vb = y_unp + BH + 48
-    return '<svg class="arch-wide" viewBox="0 0 720 %s" width="100%%" role="img" aria-label="New XPilot architecture in 2026: modern clients (XPilot Web, native or custom) discover games at meta2.xpilot.org over HTTPS, with a compatibility bridge to classic meta until the end of 2027. They play over WebTransport or WebSocket, either to a modern server with built-in transport or through the optional xpilot-edge sidecar to unchanged xpilots. Unpatched servers are reached through the UDP-Relay at play.xpilot.org."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (vb, m, g)
+    return '<svg class="arch-wide" viewBox="0 0 920 %s" width="100%%" role="img" aria-label="New XPilot architecture in 2026: modern clients (XPilot Web, Infinity, and other native or custom clients) discover games at meta2.xpilot.org over HTTPS and play over WebTransport or WebSocket, with a UDP-Relay fallback. Classic and NG desktop clients still use meta.xpilot.org and raw UDP to game servers. A compatibility bridge keeps classic meta running until the end of 2027."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (vb, m, g)
 
 def _svg_new_narrow():
     X, W, H, CX, X2 = 16, 288, 58, 160, 304
-    m = _amark('ah-new-m', _DIMLINE) + _amark('ah-new-m-a', _ACCENT) + _amark('ah-new-m-d', _DASH)
-    g = _mtitle(16, 'New Architecture (2026)', 'Web, native and custom clients', X2)
+    m = _amark('ah-new-m', _DIMLINE) + _amark('ah-new-m-a', _ACCENT) + _amark('ah-new-m-d', _DASH) + _amark('ah-new-m-ink', _INK)
+    g = _mtitle(16, 'New Architecture (2026)', 'Modern and classic clients', X2)
     y = 72
-    g += _abox(X, y, W, H, 'Modern clients', 'XPilot Web · native · custom', _ACCENT, ts=13, ss=11.5, ty=24, sy=42)
+    g += _abox(X, y, W, H, 'Modern clients', 'XPilot Web · Infinity · native/custom', _ACCENT, ts=12.5, ss=10.5, ty=24, sy=42)
     y += H + 20
     g += _lane(16, y, '1  DIRECTORY'); y += 12
     g += _varr_gap(CX, y, y + 64, 'HTTPS GET', '/v1/servers.json', _ACCENT, 'ah-new-m-a'); y += 64
@@ -198,22 +222,28 @@ def _svg_new_narrow():
     g += _abox(X, y, W, H, 'meta.xpilot.org', 'TCP 4401 · UDP 5500', _MUTE, ts=13, ss=11.5, ty=24, sy=42); y += H + 28
     g += _lane(16, y, '2  DIRECT PLAY  ·  WebTransport / WSS'); y += 12
     g += _varr_gap(CX, y, y + 72, 'from Modern clients', '', _ACCENT, 'ah-new-m-a'); y += 72
-    g += _abox(X, y, W, H, 'Modern server', 'built-in transport', _ACCENT, ts=13, ss=11.5, ty=24, sy=42); y += H + 22
+    g += _abox(X, y, W, H, 'Modern server', 'built-in transport · also raw UDP', _ACCENT, ts=12.5, ss=10.5, ty=24, sy=42); y += H + 22
     g += '<text text-anchor="middle" x="%s" y="%s" font-size="11" font-weight="650" letter-spacing=".08em" fill="#8e99ad">OR</text>' % (CX, y + 12)
     y += 22
     g += _varr_gap(CX, y, y + 44, '', '', _ACCENT, 'ah-new-m-a'); y += 44
     g += _abox(X, y, W, H, 'xpilot-edge', 'optional sidecar', _ACCENT, ts=13, ss=11.5, ty=24, sy=42)
     g += _varr_gap(CX, y + H, y + H + 64, '127.0.0.1 UDP', 'zero C/C++ changes', _ACCENT, 'ah-new-m-a'); y += H + 64
     g += _abox(X, y, W, H, 'legacy xpilots', 'unchanged game server', _INK, ts=13, ss=11.5, ty=24, sy=42); y += H + 28
-    g += _lane(16, y, '3  LEGACY FALLBACK'); y += 12
+    g += _lane(16, y, '3  FALLBACK'); y += 12
     g += _varr_gap(CX, y, y + 64, 'from Modern clients', '', _DASH, 'ah-new-m-d', True); y += 64
     g += _abox(X, y, W, H, 'UDP-Relay', 'play.xpilot.org', _MUTE, ts=13, ss=11.5, ty=24, sy=42)
     g += _varr_gap(CX, y + H, y + H + 48, '', '', _DASH, 'ah-new-m-d', True); y += H + 48
-    g += _abox(X, y, W, H, 'Unpatched servers', 'unchanged · Raw UDP', _MUTE, ts=13, ss=11.5, ty=24, sy=42); y += H + 28
-    g += '<text x="16" y="%s" font-size="12" fill="#8e99ad">Classic, NG and BloodsPilot</text>' % y
-    g += '<text x="16" y="%s" font-size="12" fill="#8e99ad">Linux/WASM clients also join via unkernel.</text>' % (y + 16)
-    return '<svg class="arch-narrow" viewBox="0 0 320 %d" width="100%%" role="img" aria-label="New XPilot architecture in 2026: modern clients (XPilot Web, native or custom) discover games at meta2.xpilot.org over HTTPS, with a compatibility bridge to classic meta until the end of 2027. They play over WebTransport or WebSocket, either to a modern server with built-in transport or through the optional xpilot-edge sidecar to unchanged xpilots. Unpatched servers are reached through the UDP-Relay at play.xpilot.org."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (y + 32, m, g)
-
+    g += _abox(X, y, W, H, 'Unpatched servers', 'community · raw UDP', _MUTE, ts=13, ss=11.5, ty=24, sy=42); y += H + 28
+    g += _lane(16, y, '4  CLASSIC DESKTOP  —  still works unchanged'); y += 14
+    g += _abox(X, y, W, 70, 'Classic & NG desktop', 'Classic · NG · TNG · BloodsPilot · Infinity UDP', _INK, ts=12.5, ss=10, ty=28, sy=46)
+    y += 70 + 28
+    g += '<text text-anchor="middle" x="%s" y="%s" font-size="12" font-weight="500" fill="#8fdcff">TCP 4401 · UDP 5500 to meta.xpilot.org</text>' % (CX, y)
+    y += 18
+    g += '<text text-anchor="middle" x="%s" y="%s" font-size="12" font-weight="500" fill="#8fdcff">Raw UDP 15345+ to game servers that still speak UDP</text>' % (CX, y)
+    y += 28
+    g += '<text x="16" y="%s" font-size="12" fill="#8e99ad">Classic, NG and BloodsPilot also join</text>' % y
+    g += '<text x="16" y="%s" font-size="12" fill="#8e99ad">from the lobby as Linux/WASM, via unkernel.</text>' % (y + 16)
+    return '<svg class="arch-narrow" viewBox="0 0 320 %d" width="100%%" role="img" aria-label="New XPilot architecture in 2026: modern clients (XPilot Web, Infinity, and other native or custom clients) discover games at meta2.xpilot.org over HTTPS and play over WebTransport or WebSocket, with a UDP-Relay fallback. Classic and NG desktop clients still use meta.xpilot.org and raw UDP to game servers. A compatibility bridge keeps classic meta running until the end of 2027."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (y + 32, m, g)
 
 
 SVG_ARCH = (
@@ -221,9 +251,11 @@ SVG_ARCH = (
     '<figure class="viz">' + _svg_old_wide() + _svg_old_narrow() +
     '<figcaption>How desktop clients found servers and talked raw UDP, 1992–2025.</figcaption></figure>'
     '<figure class="viz">' + _svg_new_wide() + _svg_new_narrow() +
-    '<figcaption>Modern clients discover games at meta2 over HTTPS, play over WebTransport or WebSocket (built-in, or via the xpilot-edge sidecar), and reach unpatched servers through the UDP-Relay.</figcaption></figure>'
+    '<figcaption>Modern clients use meta2, WebTransport or WebSocket, and the UDP-Relay. Classic and NG desktop clients still talk to meta.xpilot.org and game servers over raw UDP.</figcaption></figure>'
     '</div>'
 )
+
+
 
 VISION = (
     '<section class="sec">' +
@@ -512,7 +544,6 @@ modern = page('modern', 'How is this possible?', 'A native browser client, a new
     X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + ' — HTTPS meta server (Cloudflare Worker)',
     X('https://github.com/xpilot-org/xpilot-play', 'xpilot-play') + ' — the play.xpilot.org lobby and WASM Linux runner',
     X('https://github.com/xpilot-org/xpilot-servers', 'xpilot-servers') + ' — reproducible Classic 4.5.5 and TNG Docker images',
-    X('https://github.com/xpilot-org/xpilot-infra', 'xpilot-infra') + ' — DNS, droplets and how the public hosts are wired',
     X('https://github.com/xpilot-org/xpilot', 'xpilot') + ' — Classic 4.5.5 source and releases',
     IN('HTTPS Meta API v1 and WebTransport specifications', 'xp-protocols') + ' on the Development page',
   ]) +
