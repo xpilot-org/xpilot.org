@@ -527,7 +527,7 @@ def sync_htdocs() -> None:
     assert 'class="view inner ed on"' in modern
     assert 'class="view home on"' not in modern
     assert "How is this possible?" in modern
-    assert "XPilot in 2026:" in modern
+    assert "two tracks that move XPilot onto the modern web" in modern
     assert "XPilot Web 0.5" in modern
     assert "Direct WebTransport and UDP-Relay" in modern
     assert "auto-rotating 13-day pinned ECDSA" in modern
@@ -556,7 +556,9 @@ def sync_htdocs() -> None:
     assert "daily DNS re-lookup" in modern_art
     assert "single-binary" in modern_art
     assert "built-in transport" in modern_art
-    assert "embeddable transport" in modern_art
+    assert "optional sidecar" in modern_art
+    assert "no sidecar" in modern_art
+    assert "two ways in" in modern_art
     assert "ship-shape editor" in modern_art
     assert "/development/#xp-forks" in modern_art
     assert "xpilot-infinity-v1" in modern_art

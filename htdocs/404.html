@@ -492,6 +492,40 @@ a.xl:hover,.xl:hover{color:#bdf0ff;text-decoration-color:#bdf0ff}
   .inner .phead .archs{margin-left:-36px;margin-right:-36px}
 }
 
+/* /modern/ vision: why-now callout and two-track cards */
+.inner .phead>.sec{margin-top:4px}
+.inner .phead>.sec>h2.pg{margin-top:20px !important;padding-top:16px !important}
+.inner .why{
+  margin:14px 0 0;
+  padding:14px 16px;
+  border:1px solid #1a2833;
+  border-left:3px solid #67d4ff;
+  border-radius:8px;
+  background:#0c151c;
+}
+.inner .why p{margin:0 !important;font-size:15px;line-height:1.55;color:#e6ebf3}
+.inner .why+.tracks,
+.inner .tracks{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:16px !important;
+  border:0 !important;
+}
+.inner .tracks .fam{
+  margin:0 !important;
+  padding:14px 16px !important;
+  border:1px solid #1a2833 !important;
+  border-radius:8px;
+  background:#0b0f16;
+}
+.inner .tracks .fam h3{margin:0 !important;font-size:16px;font-weight:600;color:#f1f5f9}
+.inner .tracks .fam p{margin-top:8px !important;font-size:14px;line-height:1.55;color:#cbd5e1}
+.inner .phead>.sec>.body{margin-top:14px !important}
+@container (max-width:620px){
+  .inner .tracks{grid-template-columns:minmax(0,1fr)}
+}
+
 /* monitor hover Play: always readable */
 .home .play{background:rgba(103,212,255,.95) !important;border:0 !important;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 28px rgba(103,212,255,.55),0 6px 20px rgba(0,0,0,.6)}
 .home .play:before{border-left-color:#04121a !important}
