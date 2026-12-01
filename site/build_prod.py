@@ -22,7 +22,7 @@ PAGES = [
     ("about", "/about/", "About — XPilot",
      "The origin of XPilot, its authors, milestones since 1991, and the site news archive."),
     ("modern", "/modern/", "How is this possible? — XPilot in 2026",
-     "How XPilot runs in the browser in 2026: XPilot Web, direct WebTransport, the HTTPS meta server, XPilot Infinity, and the vision and roadmap."),
+     "How XPilot runs in the browser in 2026: XPilot Web, direct WebTransport, the HTTPS meta server, unkernel Linux clients, and two tracks for the meta and game protocols."),
 ]
 
 ANCHOR_PAGE = {
@@ -37,7 +37,7 @@ ANCHOR_PAGE = {
     "pg-about": "about", "xp-story": "about", "xp-description": "about", "xp-authors": "about",
     "xp-milestones": "about", "xp-identity": "about", "xp-contact": "about", "xp-updates": "about",
     "pg-modern": "modern", "xp-web": "modern", "xp-transport": "modern", "xp-https-meta": "modern",
-    "xp-unkernel": "modern", "xp-infinity": "modern", "xp-vision": "modern", "xp-repos": "modern",
+    "xp-unkernel": "modern", "xp-vision": "modern", "xp-repos": "modern", "xp-infinity": "development",
 }
 
 # (path_under_htdocs, destination, preserve_hash)
@@ -518,6 +518,12 @@ def sync_htdocs() -> None:
     assert "December 2026" in about and "xpilot-edge" in about
     assert "How is this possible?" in about
     modern = (HTDOCS / "modern" / "index.html").read_text()
+    import re as _re
+    def _art(html, name):
+        m = _re.search(r'<article class="page" data-page="%s"[^>]*>.*?</article>' % name, html, _re.S)
+        assert m, name
+        return m.group(0)
+    modern_art = _art(modern, "modern")
     assert 'class="view inner ed on"' in modern
     assert 'class="view home on"' not in modern
     assert "How is this possible?" in modern
@@ -535,18 +541,23 @@ def sync_htdocs() -> None:
     assert "https://github.com/pithings/unkernel" in modern
     assert "https://meta2.xpilot.org/v1/servers.json" in modern
     assert "/development/#xp-protocols" in modern
-    assert "https://github.com/kekyo/xpilot-infinity" in modern
-    assert 'id="xp-infinity"' in modern
-    assert "xpilot-infinity-v1" in modern
-    assert "0x4F15" in modern
-    assert 'id="xp-vision"' in modern
-    assert "Vision and roadmap" in modern
-    assert "single binary" in modern
-    assert "embeddable xpilot-edge" in modern
-    assert "meta2 heartbeats" in modern
-    assert "ship-shape editor" in modern
-    assert "daily DNS re-lookup" in modern
-    assert "end of 2027" in modern
+    assert 'id="xp-vision"' in modern_art
+    assert "Vision and roadmap" in modern_art
+    assert "Meta protocol" in modern_art
+    assert "Game protocol" in modern_art
+    assert "POST /v1/heartbeat" in modern_art
+    assert "GET /v1/servers.json" in modern_art
+    assert "daily DNS re-lookup" in modern_art
+    assert "single-binary" in modern_art
+    assert "built-in transport" in modern_art
+    assert "embeddable transport" in modern_art
+    assert "ship-shape editor" in modern_art
+    assert "/development/#xp-forks" in modern_art
+    assert "xpilot-infinity-v1" in modern_art
+    assert "end of 2027" in modern_art
+    assert "Two paths to a game server" not in modern_art
+    assert '<h2 class="pg" id="xp-infinity"' not in modern_art
+    assert "Transports in the C server" not in modern_art
     assert "href=\"https://play.xpilot.org/\"" in modern
     assert "Old Architecture (1992–2025)" in modern
     assert "New Architecture (2026)" in modern
@@ -556,8 +567,15 @@ def sync_htdocs() -> None:
     assert "until the end of 2027" in modern
     assert "3–6 month" not in modern
     dev = (HTDOCS / "development" / "index.html").read_text()
-    assert "https://github.com/kekyo/xpilot-infinity" in dev
-    assert "Kouji Matsui (kekyo)" in dev
+    dev_art = _art(dev, "development")
+    assert "https://github.com/kekyo/xpilot-infinity" in dev_art
+    assert "Kouji Matsui (kekyo)" in dev_art
+    assert "xpilot-infinity-v1" in dev_art
+    assert "15347" in dev_art
+    assert "30-second session resumption" in dev_art
+    assert "Emscripten WASM" in dev_art
+    assert "0x4F15" in dev_art
+    assert "SDL3, OpenGL 3.3, OpenAL" in dev_art
     assert "retire raw UDP meta by the end of 2027" in dev
     assert "3–6 month" not in dev
     assert "until the end of 2027" in about
