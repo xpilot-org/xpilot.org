@@ -27,7 +27,7 @@ jobs:
 
       - name: Run Semgrep
         run: |
-          docker run --rm --user "$(id -u):$(id -g)" \
+          docker run --rm \
             -v "$PWD:/src" \
             -w /src \
             semgrep/semgrep:1.187.0 \
