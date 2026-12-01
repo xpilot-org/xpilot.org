@@ -535,8 +535,10 @@ def sync_htdocs() -> None:
     assert "<title>Modern XPilot</title>" in modern
     assert '<h1 class="pg">Modern XPilot</h1>' in modern_art
     assert '<h1 class="pg">How is this possible?</h1>' not in modern_art
-    assert "What was wrong" in modern_art
-    assert "How 2026 fixes it" in modern_art
+    assert "Where it falls short today" in modern_art
+    assert "How 2026 builds on it" in modern_art
+    assert "What was wrong" not in modern_art
+    assert "How 2026 fixes it" not in modern_art
     assert "cached or stale DNS" in modern_art
     assert "daily DNS re-lookup" in modern_art
     assert "list-style: disc outside" in modern

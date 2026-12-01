@@ -263,7 +263,7 @@ SVG_ARCH = (
     '<figure class="viz">' + _svg_old_wide() + _svg_old_narrow() +
     '<figcaption>How desktop clients found servers and talked raw UDP, 1992–2025.</figcaption></figure>'
     '<div class="arch-notes">'
-    '<h3 class="arch-h">What was wrong</h3>' +
+    '<h3 class="arch-h">Where it falls short today</h3>' +
     POINTS([
         '<b>Browsers cannot join.</b> They cannot speak raw UDP, so you needed an extra relay or a desktop install.',
         '<b>Unencrypted directory.</b> A single-VM meta.xpilot.org over unencrypted TCP 4401 and UDP 5500: no TLS, no transport discovery, and cached or stale DNS.',
@@ -274,7 +274,7 @@ SVG_ARCH = (
     '<figure class="viz">' + _svg_new_wide() + _svg_new_narrow() +
     '<figcaption>Modern clients use HTTPS meta, WebTransport or WebSocket, and the UDP-Relay. Classic and NG desktop clients still talk to classic meta.xpilot.org and game servers over raw UDP.</figcaption></figure>'
     '<div class="arch-notes">'
-    '<h3 class="arch-h">How 2026 fixes it</h3>' +
+    '<h3 class="arch-h">How 2026 builds on it</h3>' +
     POINTS([
         '<b>Instant browser and modern play.</b> WebTransport over QUIC datagrams, plus WebSocket, so browsers and other modern clients can join without raw UDP.',
         '<b>HTTPS directory.</b> A Cloudflare Worker with a SQLite Durable Object, currently at meta2.xpilot.org: TLS, transport metadata, notices, and daily DNS re-lookup. Clients and servers should query both https://meta.xpilot.org and https://meta2.xpilot.org, just as classic XPilot always queried both meta servers.',
