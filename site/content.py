@@ -54,7 +54,7 @@ META = {
    arch=['xp-advice', 'xp-pages'],
    rail=RB('Quick facts', FACTS([('Live now', 'public servers'), ('Tournaments', '1994 to 2002'), ('Map of choice', 'Blood\'s Music')])) + RB('Meet', LINKS([X('http://www.facebook.com/pages/XPilot/234042381034', 'Facebook page'), X('irc://irc.freenode.net/xpilot', '#xpilot on IRC'), X('https://lists.sourceforge.net/lists/listinfo/xpilotgame-announce', 'Classic announce list')])) + RB('Jump to', JC('xp-community', 'Tournaments', '11 cups') + JC('xp-advice', 'How to beat a Daimi!', 'Kogi, 1998'))),
  'about': dict(
-   intro=P('A game first written in 1991 that is still played, forked and ported more than three decades later.') + P('Read the origin story and the authors, the milestones since, the classic identity guide with its colours and names, and the full news archive.'),
+   intro='',
    hero='',
    arch=['xp-description', 'xp-updates'],
    rail=RB('Quick facts', FACTS([('Born', '1991'), ('Platform', 'Unix, X11'), ('Last classic', '4.5.5, 2010')])) + RB('Classic colours', '<div class="swatches mini">' + ''.join('<i class="sw sw%d"></i>' % n for n in range(8)) + '</div>') + RB('Contact', LINKS(['<a class="xl" href="mailto:maintainers@xpilot.org">maintainers@xpilot.org</a>'])) + RB('Jump to', JC('xp-identity', 'Identity guide', 'colours, names, terms') + JC('xp-updates', 'Updates', 'news archive'))),
@@ -77,7 +77,8 @@ def page(name, title, lede, body):
         i = re.match(r'<h2 class="pg" id="([^"]+)"', s).group(1)
         (arch if i in m['arch'] else main).append((i, '<section class="sec">%s</section>' % s))
     ORDER[name] = [i for i, _ in main + arch]
-    head = '<header class="phead"><h1 class="pg">%s</h1><p class="lede">%s</p><div class="intro">%s</div>%s</header>' % (title, lede, m['intro'], m['hero'])
+    intro_html = ('<div class="intro">%s</div>' % m['intro']) if m['intro'] else ''
+    head = '<header class="phead"><h1 class="pg">%s</h1><p class="lede">%s</p>%s%s</header>' % (title, lede, intro_html, m['hero'])
     out = head + '<div class="pbody"><div class="main">' + pre + ''.join(h for _, h in main) + '</div><aside class="rail">' + m['rail'] + '</aside></div>'
     if arch: out += '<div class="archive"><div class="band"><h2 class="bandh">Historical archive</h2><p class="sub">Preserved from www.xpilot.org, mostly for historical interest</p></div>' + ''.join(h for _, h in arch) + '</div>'
     return '<article class="page" data-page="%s" id="pg-%s">%s</article>' % (name, name, out)
@@ -208,7 +209,7 @@ _li = re.findall(r'<li>.*?</li>(?=<li>|</ol>)', newshtml)
 assert len(_li) == 7
 newshtml = '<ol class="news">' + _li[0] + '</ol>' + DET('6 older news items', 'July 2009 to January 2010, and one for anytime', '<ol class="news">' + ''.join(_li[1:]) + '</ol>')
 colors = [('0', '#000000'), ('1', '#ffffff'), ('2', '#4e7cff'), ('3', '#ff3a27'), ('4', '#33bb44'), ('5', '#992200'), ('6', '#bb7700'), ('7', '#ee9900')]
-about = page('about', 'About', 'Where XPilot came from, who made it, and the log of what has happened since.',
+about = page('about', 'About', 'The story of XPilot, the people who built it, and three decades of milestones.',
   H2('xp-story', 'Origin story') + '<div class="flow">' +
   '<figure class="fig"><img src="' + uri('authors.jpg') + '" alt="The first three authors of XPilot" width="240" height="240"><figcaption>The first three authors of XPilot.</figcaption></figure>' +
   P('Bjørn Stabell and Ken Ronny Schouten wrote the first XPilot in 1991, for Unix workstations running X11. It was one of the first action games people played with each other over the Internet. Releases continued through the 1990s, up to Classic 4.5.5.') +

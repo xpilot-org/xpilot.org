@@ -119,30 +119,69 @@ function mount(root: HTMLElement): () => void {
     if (push) syncUrl(to, anchor);
   }
   const EASE = "transform .5s cubic-bezier(.2,.8,.2,1)";
+  const canVT = typeof (document as unknown as { startViewTransition?: unknown }).startViewTransition === "function";
+  function withViewTransition(update: () => void): void {
+    if (canVT) (document as unknown as { startViewTransition: (cb: () => void) => void }).startViewTransition(update);
+    else update();
+  }
   function navShift(): string {
     const sn = q(".snav"), keep = sn.style.transform; sn.style.transform = "";
     const h = rel(q(".home .menu")), r = rel(sn); sn.style.transform = keep;
     return "translate(" + Math.round(h.l - r.l) + "px," + Math.round(h.t - r.t) + "px)";
   }
+  function playBtn(): HTMLElement | null {
+    return root.querySelector(".side2 > a.cta.big") as HTMLElement | null;
+  }
+  function playShift(): string {
+    const btn = playBtn(), homeBtn = q(".home .acts .cta.play2");
+    if (!btn || !homeBtn) return "";
+    const keep = btn.style.transform; btn.style.transform = "";
+    const h = rel(homeBtn), r = rel(btn); btn.style.transform = keep;
+    if (r.w < 1 || h.w < 1) return "";
+    return "translate(" + Math.round(h.l - r.l) + "px," + Math.round(h.t - r.t) + "px) scale(" + (h.w / r.w) + "," + (h.h / r.h) + ")";
+  }
   function monDir(): void { views.home.style.setProperty("--mx", "40px"); }
   function toInner(): void {
     busy = true; monDir();
-    const sn = q(".snav");
-    views.home.classList.add("toinner");
-    setOn("inner");
-    sn.style.transition = "none"; sn.style.transform = navShift(); void sn.offsetWidth;
-    sn.style.transition = EASE;
-    requestAnimationFrame((): void => { sn.style.transform = ""; });
-    later(520, (): void => { views.home.classList.remove("toinner"); sn.style.transition = ""; busy = false; });
+    const sn = q(".snav"), btn = playBtn();
+    const go = (): void => {
+      views.home.classList.add("toinner");
+      setOn("inner");
+      sn.style.transition = "none"; sn.style.transform = navShift(); void sn.offsetWidth;
+      sn.style.transition = EASE;
+      if (!canVT && btn) {
+        btn.style.transformOrigin = "0 0";
+        btn.style.transition = "none"; btn.style.transform = playShift(); void btn.offsetWidth;
+        btn.style.transition = EASE;
+      }
+      requestAnimationFrame((): void => {
+        sn.style.transform = "";
+        if (!canVT && btn) btn.style.transform = "";
+      });
+    };
+    withViewTransition(go);
+    later(520, (): void => {
+      views.home.classList.remove("toinner"); sn.style.transition = "";
+      if (btn) { btn.style.transition = ""; btn.style.transform = ""; }
+      busy = false;
+    });
   }
   function fromInner(): void {
     busy = true; monDir();
-    const sn = q(".snav");
-    sn.style.transition = EASE; sn.style.transform = navShift();
-    views.home.classList.add("toinner"); views.home.classList.remove("out");
-    setOn("home");
-    requestAnimationFrame((): void => { requestAnimationFrame((): void => { views.home.classList.remove("toinner"); }); });
-    later(520, (): void => { sn.style.transition = "none"; sn.style.transform = ""; busy = false; });
+    const sn = q(".snav"), btn = playBtn();
+    const go = (): void => {
+      sn.style.transition = EASE; sn.style.transform = navShift();
+      if (!canVT && btn) { btn.style.transformOrigin = "0 0"; btn.style.transition = EASE; btn.style.transform = playShift(); }
+      views.home.classList.add("toinner"); views.home.classList.remove("out");
+      setOn("home");
+      requestAnimationFrame((): void => { requestAnimationFrame((): void => { views.home.classList.remove("toinner"); }); });
+    };
+    withViewTransition(go);
+    later(520, (): void => {
+      sn.style.transition = "none"; sn.style.transform = "";
+      if (btn) { btn.style.transition = ""; btn.style.transform = ""; }
+      busy = false;
+    });
   }
 
   function parsePath(): { state: State; page?: string; anchor?: string } {

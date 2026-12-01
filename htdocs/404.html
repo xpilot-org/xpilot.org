@@ -559,6 +559,15 @@ html:has(.inner.on),body:has(.inner.on){height:auto !important;min-height:100vh;
   .inner.on .art{padding:8px max(24px, env(safe-area-inset-right, 0px) + 16px) 48px}
 }
 
+/* Play button morphs with the nav on home <-> inner (only the visible one is named) */
+:root{view-transition-name:none}
+@view-transition{navigation:auto}
+.home.on .acts .cta.play2,.inner.on .side2 > a.cta.big{view-transition-name:xp-play-btn}
+::view-transition-group(xp-play-btn){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.home.toinner .copy .top{opacity:1}
+.home.toinner .copy .top > :not(.acts){opacity:0;transition:opacity .3s ease}
+.side2 > a.cta.big{transform-origin:0 0}
+
 </style></head>
 <body>
 <div id="app" style="padding:48px 32px;max-width:40rem;margin:0 auto">

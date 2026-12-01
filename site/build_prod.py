@@ -300,6 +300,15 @@ html:has(.inner.on),body:has(.inner.on){height:auto !important;min-height:100vh;
   .inner.on .side2{position:relative !important;height:auto;max-height:none;padding:22px max(24px, env(safe-area-inset-left, 0px) + 16px) 16px}
   .inner.on .art{padding:8px max(24px, env(safe-area-inset-right, 0px) + 16px) 48px}
 }
+
+/* Play button morphs with the nav on home <-> inner (only the visible one is named) */
+:root{view-transition-name:none}
+@view-transition{navigation:auto}
+.home.on .acts .cta.play2,.inner.on .side2 > a.cta.big{view-transition-name:xp-play-btn}
+::view-transition-group(xp-play-btn){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.home.toinner .copy .top{opacity:1}
+.home.toinner .copy .top > :not(.acts){opacity:0;transition:opacity .3s ease}
+.side2 > a.cta.big{transform-origin:0 0}
 """
     s = s.replace(".home .line{display:none}", "")
     s = s.replace('<th class="ping">Ping</th>', '<th class="ping">Ping / Location</th>', 1)
@@ -469,6 +478,13 @@ def sync_htdocs() -> None:
     assert "font-weight:600" in home
     assert "#f1f5f9" in home
     assert "margin-top:24px" in home
+    assert "view-transition-name:xp-play-btn" in home
+    assert "view-transition-name:xp-play-btn" in gp
+    about = (HTDOCS / "about" / "index.html").read_text()
+    assert "The story of XPilot, the people who built it, and three decades of milestones." in about
+    assert "Where XPilot came from, who made it" not in about
+    assert "A game first written in 1991" not in about
+    assert "Read the origin story and the authors" not in about
     playp = (HTDOCS / "play" / "index.html").read_text()
     assert "https://play.xpilot.org/" in playp
     assert "location.replace" in playp
