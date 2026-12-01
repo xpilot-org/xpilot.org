@@ -263,31 +263,11 @@ def _svg_new_narrow():
 SVG_ARCH = (
     '<div class="archs">'
     '<figure class="viz">' + _svg_old_wide() + _svg_old_narrow() +
-    '<figcaption>How desktop clients found servers and talked raw UDP, 1992–2025.</figcaption></figure>'
-    '<div class="arch-notes">'
-    '<h3 class="arch-h">Where it falls short today</h3>' +
-    POINTS([
-        '<b>Browsers cannot join.</b> They cannot speak raw UDP, so you needed an extra relay or a desktop install.',
-        '<b>Unencrypted directory.</b> A single-VM meta.xpilot.org over unencrypted TCP 4401 and UDP 5500: no TLS, no transport discovery, and cached or stale DNS.',
-        '<b>NAT and firewalls.</b> Ephemeral UDP ports need port forwarding, which is painful at home and on campus.',
-        '<b>Desktop only.</b> Clients were native installs; there was no instant in-browser play.',
-    ]) +
-    '</div>'
+    '<figcaption>1992–2025: desktop clients find servers over unencrypted TCP/UDP meta and play over raw UDP.</figcaption></figure>'
     '<figure class="viz">' + _svg_new_wide() + _svg_new_narrow() +
-    '<figcaption>Modern clients use HTTPS meta, WebTransport or WebSocket, and the UDP-Relay. Classic and NG desktop clients still talk to classic meta.xpilot.org and game servers over raw UDP.</figcaption></figure>'
-    '<div class="arch-notes">'
-    '<h3 class="arch-h">How 2026 builds on it</h3>' +
-    POINTS([
-        '<b>Instant browser and modern play.</b> WebTransport over QUIC datagrams, plus WebSocket, so browsers and other modern clients can join without raw UDP.',
-        '<b>HTTPS directory.</b> A Cloudflare Worker with a SQLite Durable Object, currently at meta2.xpilot.org: TLS, transport metadata, notices, and daily DNS re-lookup. Clients and servers should query both https://meta.xpilot.org and https://meta2.xpilot.org, just as classic XPilot always queried both meta servers.',
-        '<b>Existing servers keep working.</b> The optional xpilot-edge sidecar (from xpilot-web) and the UDP-Relay fallback leave Classic, NG, TNG and Infinity servers unchanged.',
-        '<b>Classic desktop is untouched.</b> Classic and NG desktop clients still talk to meta.xpilot.org and raw UDP, with the compat bridge through the end of 2027.',
-    ]) +
-    '</div>'
+    '<figcaption>2026: modern clients use HTTPS meta and WebTransport or WebSocket, with the UDP-Relay as fallback. Classic and NG desktop clients keep working unchanged.</figcaption></figure>'
     '</div>'
 )
-
-
 
 PATCHES = (
     X('https://github.com/xpilot-org/xpilot-web/tree/main/patches', 'xpilot-web/patches')
@@ -297,26 +277,36 @@ PATCH_NG = X('https://github.com/xpilot-org/xpilot-web/blob/main/patches/ng-http
 PATCH_TNG = X('https://github.com/xpilot-org/xpilot-web/blob/main/patches/tng-https-meta.patch', 'TNG')
 PATCH_INF = X('https://github.com/xpilot-org/xpilot-web/blob/main/patches/infinity-https-meta-and-multiorigin.patch', 'Infinity')
 
+PROBLEMS = (
+    '<h3 class="arch-h" id="xp-problems">The problems</h3>' +
+    POINTS([
+        '<b>Hard to try and play.</b> Native installs and X11/OS setup, and no instant play in a browser tab.',
+        '<b>Painful to host.</b> Ephemeral UDP port ranges that need port forwarding behind modern NATs and firewalls.',
+        '<b>Aging discovery.</b> An unencrypted TCP 4401 / UDP 5500 meta protocol on a single VM, with no TLS, no transport discovery, and cached or stale DNS.',
+        '<b>Fragmented ecosystem.</b> Classic, NG, TNG, and Infinity all need modern upgrades without breaking their game wire protocols.',
+    ])
+)
 PILLARS = (
+    PROBLEMS +
+    '<h3 class="arch-h">Two parts, four repos</h3>'
     '<span id="xp-vision" hidden></span>'
     '<ol class="pillars">'
     '<li><b>' + IN('Web protocols', 'modern-protocols') + '</b>' +
-    '<span class="pdesc"><b>Align protocols with modern standards.</b> Makes it easier to host and connect to meta and game servers — and opens the door to browsers — while keeping the game wire protocols unchanged. Two parts:</span>' +
+    '<span class="pdesc"><b>Align protocols with modern standards:</b> HTTPS discovery and browser-ready transports; the game wire protocols stay as they are.</span>' +
     POINTS([
-        '<b>' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + '</b> — the umbrella: protocol specs, the xpilot-edge drop-in sidecar for any existing server, reference server patches, and the roadmap',
+        '<b>' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + '</b> — the umbrella: protocol specs, the xpilot-edge sidecar, server patches, and the roadmap',
         '<b>' + X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + '</b> — the HTTPS server directory',
     ]) +
     '</li>'
     '<li><b>' + IN('Web apps', 'browser-play') + '</b>' +
-    '<span class="pdesc"><b>Leverage modern browsers for fast, easy play.</b> Jump straight into live servers from a browser tab on ' + LOB('play.xpilot.org') + ', with no install required. Two parts:</span>' +
+    '<span class="pdesc"><b>Leverage modern browsers for fast, easy play:</b> find a game and join it from a browser tab on ' + LOB('play.xpilot.org') + '.</span>' +
     POINTS([
-        '<b>' + X('https://github.com/xpilot-org/xpilot-play', 'xpilot-play') + '</b> — the web portal: live lobby, Direct Connect, and home for pilot accounts, ship editor, and map editor',
+        '<b>' + X('https://github.com/xpilot-org/xpilot-play', 'xpilot-play') + '</b> — the web portal: lobby, Direct Connect, and home for pilot accounts, ship editor, and map editor',
         '<b>' + X('https://github.com/xpilot-org/xpilot-js', 'xpilot-js') + '</b> — XPilot JS, the native browser game client',
     ]) +
     '</li>'
     '</ol>'
 )
-
 PQ_ORIGIN = '<blockquote class="pq"><p>Really good games, like XPilot, are still around after decades.</p><cite>The XPilot Classic identity guide, 2010</cite></blockquote>'
 PQ_KOGI = '<blockquote class="pq"><p>It is a pity that the earlier tournaments have evolved into a two-horse race.</p><cite>Kogi (Knut Martinsen), 1998</cite></blockquote>'
 def RB(h, body): return '<div class="rb"><h4>%s</h4>%s</div>' % (h, body)
@@ -530,81 +520,46 @@ about = page('about', 'About', 'How XPilot began, who wrote it, and what happene
 
 
 EDGE_BENEFITS = '<ul class="plain points sub2">' + ''.join('<li>%s</li>' % i for i in [
-    '<b>Single port (<code>4433</code>).</b> Replaces ephemeral UDP port-forwarding ranges (<code>-clientPortStart</code> / <code>-clientPortEnd</code>) with one port.',
-    '<b>Zero-config TLS on raw IPs.</b> Auto-generates a short-lived self-signed cert (auto-rotating 13-day pinned ECDSA) and serves <code>/info</code> with its hash, so browsers connect directly with no domain or CA.',
-    '<b>Listed with its transports.</b> The sidecar publishes its WebTransport and WebSocket URLs and certificate hash at <code>/info</code>, for the server\'s HTTPS meta heartbeat to advertise (the reference patches read them from the environment), so modern clients find the direct path. Heartbeats should go to both ' + META_HTTPS_BOTH + '.',
-    '<b>Dual transport and localhost isolation.</b> Terminates both WebTransport/QUIC and WebSocket in one binary, and keeps the legacy C server bound to <code>127.0.0.1</code>.',
+    '<b>Single port (<code>4433</code>)</b> instead of <code>-clientPortStart</code> / <code>-clientPortEnd</code> UDP ranges.',
+    '<b>Zero-config TLS on raw IPs:</b> an auto-rotating 13-day pinned ECDSA certificate, with its hash at <code>/info</code>, so no domain or CA is needed.',
+    '<b>Listed with its transports:</b> the server\'s HTTPS meta heartbeat advertises the sidecar\'s <code>wt://</code> / <code>wss://</code> URLs and certificate hash.',
+    '<b>Dual transport and localhost isolation:</b> WebTransport/QUIC and WebSocket in one binary; the C server can stay on <code>127.0.0.1</code>.',
   ]) + '</ul>'
 
 # ---------------- Modern (2026) ----------------
-modern = page('modern', 'Bringing XPilot to the web era', 'XPilot is an old game — built in 1992, before the World Wide Web even existed. Bringing it to the web era means making XPilot easier to experience today: easier to play, and easier to host, without breaking Classic, NG, TNG, or Infinity.',
-  H2('modern-protocols', 'Web protocols', 'Modern protocols for hosting and connecting') +
+modern = page('modern', 'Bringing XPilot to the web era', 'XPilot is an old game — built in 1992, before the World Wide Web even existed. Bringing it to the web era means making it easy to play and easy to host today, without breaking Classic, NG, TNG, or Infinity.',
+  H2('modern-protocols', 'Web protocols', 'Hosting and connecting') +
   '<span id="xpilot-web-protocols" hidden></span>' +
-  P('Aligning discovery and transport with today\'s internet standards makes it far easier to host and connect to meta and game servers — through modern NATs, firewalls, and DNS — and it is what lets browsers join. The Classic, NG, TNG, and Infinity game wire protocols themselves stay unchanged. The specs, the sidecar, and the server patches live together in ' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + ', the umbrella for this work; the directory itself runs from xpilot-meta. Two drop-in pieces:') +
+  P('Discovery and transport move to HTTPS, WebTransport, and WebSocket, which work through NATs, firewalls, and browsers. The specs, the sidecar, and the server patches live in ' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + '.') +
   POINTS([
-    '<b id="xp-https-meta">' + X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + ' — HTTPS server directory.</b> ' +
-    META_HTTPS_BOTH + ' serve <code>GET /v1/servers.json</code> and <code>POST /v1/heartbeat</code>, replacing unencrypted TCP 4401 / UDP 5500. Clients and servers should query both hosts, just as classic XPilot always queried both meta servers. A reference C drop-in helper and patches in ' + PATCHES + ' let existing servers can advertise themselves over HTTPS.' +
-    POINTS([
-        '<b>How it runs.</b> A Cloudflare Worker with a SQLite Durable Object, currently at meta2.xpilot.org: TLS, transport metadata, notices, and daily DNS re-lookup. Live directory: ' + X('https://meta2.xpilot.org/v1/servers.json', 'meta2.xpilot.org/v1/servers.json') + '. Spec: ' + X('https://github.com/xpilot-org/xpilot-web/blob/main/protocols/HTTPS-API.md', 'HTTPS Meta API v1') + '; patches: ' + PATCHES + '.',
-        '<b>Classic bridge.</b> The unencrypted meta.xpilot.org service (UDP 5500 / TCP 4401) stays up until the end of 2027.',
-        '<b>Query both hosts.</b> Heartbeats and directory lookups should go to both ' + META_HTTPS_BOTH + '.',
-    ]),
-    '<b id="xp-transport">' + X('https://github.com/xpilot-org/xpilot-web/tree/main/sidecar', 'xpilot-edge') + ' — drop-in sidecar.</b> A standalone single-binary sidecar, in ' + X('https://github.com/xpilot-org/xpilot-web/tree/main/sidecar', 'xpilot-web/sidecar') + ', that adds WebTransport, WebSocket, and raw-IP TLS on port <code>4433</code> to any existing xpilots server, with <code>127.0.0.1</code> loopback isolation and zero C code changes. Any modern client (native desktop, mobile, or custom) can use this path, not only browsers. A modern server can also speak that itself, as a single-binary server with built-in transport and no sidecar; unchanged xpilots keep the optional sidecar.' +
-    EDGE_BENEFITS +
-    POINTS([
-        '<b>Why WebTransport over WebSocket?</b>' +
-        POINTS([
-            '<b>True UDP-like datagrams.</b> WebSocket runs over TCP, so a single dropped packet stalls every newer frame behind it (head-of-line blocking). WebTransport over QUIC delivers unreliable datagrams, just like classic XPilot UDP.',
-            '<b>Self-hosted without a domain or CA.</b> A <code>wss://</code> connection from ' + LOB('play.xpilot.org') + ' needs a publicly trusted domain and CA certificate. WebTransport <code>serverCertificateHashes</code> lets a home server on a raw IP connect directly with a short-lived self-signed cert.',
-            '<b>Zero-change server compatibility.</b> The same datagram framing works in front of unmodified Classic 4.5.5, NG, TNG and Infinity servers. XPilot JS speaks xpilot-infinity-v1 WebSocket, alongside WebTransport and classic UDP.',
-        ]),
-        '<b>UDP-Relay fallback.</b> Unpatched community servers stay playable through the UDP-Relay at ' + LOB('play.xpilot.org') + '. The client status line spells out the path you are on: WebTransport, WebSocket, or UDP-Relay.',
-    ]),
+    '<b id="xp-https-meta">' + X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + ' — HTTPS server directory.</b> ' + META_HTTPS_BOTH + ' serve <code>GET /v1/servers.json</code> and <code>POST /v1/heartbeat</code>: a Cloudflare Worker with a SQLite Durable Object, with TLS, transport metadata, notices, and daily DNS re-lookup. Query both hosts, just as classic XPilot always queried both meta servers. A compat bridge keeps classic meta.xpilot.org running until the end of 2027. Live: ' + X('https://meta2.xpilot.org/v1/servers.json', 'meta2.xpilot.org/v1/servers.json') + ' · spec: ' + X('https://github.com/xpilot-org/xpilot-web/blob/main/protocols/HTTPS-API.md', 'HTTPS Meta API v1') + '.',
+    '<b id="xp-transport">' + X('https://github.com/xpilot-org/xpilot-web/tree/main/sidecar', 'xpilot-edge') + ' — drop-in sidecar.</b> A single-binary sidecar that gives an unchanged xpilots server WebTransport, WebSocket, and raw-IP TLS, with zero C code changes; any modern client (native desktop, mobile, or custom) can use it. A modern server can build the same transport in, with no sidecar. Spec: ' + X('https://github.com/xpilot-org/xpilot-web/blob/main/protocols/TRANSPORT-PROTOCOL.md', 'WebTransport and WebSocket transport') + '.' + EDGE_BENEFITS,
+    '<b>Why WebTransport over WebSocket?</b> True UDP-like datagrams over QUIC, with no TCP head-of-line blocking, and <code>serverCertificateHashes</code> lets a home server on a raw IP connect without a domain or CA.',
+    '<b>UDP-Relay fallback.</b> Unpatched servers on the meta list stay playable through the UDP-Relay at ' + LOB('play.xpilot.org') + '.',
   ]) +
   '<h3 class="arch-h">Architecture</h3>' +
-  P('The 1992 stack still works. 2026 adds a modern path around it, for hosting, connecting, and browser play.') +
   SVG_ARCH +
-  H2('browser-play', 'Web apps', 'Fast and easy play in the browser at play.xpilot.org') +
-  P('The other half is a pair of web apps on ' + LOB('play.xpilot.org') + ': a portal to find a game, and a native client to play it — no install required.') +
+  H2('browser-play', 'Web apps', 'Play in the browser at play.xpilot.org') +
   POINTS([
-    '<b>' + X('https://github.com/xpilot-org/xpilot-play', 'xpilot-play') + ' — the web portal.</b> Live lobby, one-click Join, and Direct Connect, and the home for pilot accounts, a ship editor, and a map editor.' +
-    POINTS([
-        '<b id="xp-unkernel">In-browser Linux/WASM fallback.</b> The Join menu also offers the original X11 clients — unmodified Classic 4.5.5, XPilot NG 4.7.3 and BloodsPilot 1.4.0 — running on ' + X('https://github.com/pithings/unkernel', 'unkernel') + ' (Linux in WebAssembly), for the original feel or a server the web client does not yet cover.',
-    ]),
-    '<b id="xp-web">' + X('https://github.com/xpilot-org/xpilot-js', 'xpilot-js') + ' — the native browser game client.</b> XPilot JS is a TypeScript and Canvas client that speaks Classic 4.5.5, NG/TNG, and Infinity (<code>xpilot-infinity-v1</code>) at 50–60&nbsp;Hz, with neon glow, procedural textures, and HiDPI cached-tile rendering. Join a server and you are in the game, with no Linux virtual machine to boot. See ' + IN('XPilot Infinity', 'xp-forks') + ' under Development lines.',
+    '<b>' + X('https://github.com/xpilot-org/xpilot-play', 'xpilot-play') + ' — the web portal.</b> Live lobby, one-click Join, and Direct Connect, and the home for pilot accounts, a ship editor, and a map editor. <span id="xp-unkernel"></span>Its Join menu also runs the original Classic 4.5.5, NG 4.7.3, and BloodsPilot 1.4.0 clients on ' + X('https://github.com/pithings/unkernel', 'unkernel') + ' (Linux in WebAssembly).',
+    '<b id="xp-web">' + X('https://github.com/xpilot-org/xpilot-js', 'xpilot-js') + ' — the native browser game client.</b> XPilot JS is TypeScript and Canvas, speaks Classic 4.5.5, NG/TNG, and ' + IN('Infinity', 'xp-forks') + ' (<code>xpilot-infinity-v1</code>) at 50–60&nbsp;Hz, and needs no virtual machine.',
   ]) +
   H2('xp-maintainers', 'For maintainers: how to upgrade') +
-  P('A few paths, from a five-minute sidecar to a built-in transport, get an existing server or client onto the 2026 stack.') +
   POINTS([
-    '<b>Zero code changes (5 minutes).</b> Run the ' + X('https://github.com/xpilot-org/xpilot-web/tree/main/sidecar', 'xpilot-edge sidecar') + ' beside an unchanged xpilots server to get direct WebTransport/WSS browser play and a ' + LOB('play.xpilot.org') + ' listing:' + EDGE_BENEFITS,
-    '<b>Switch to HTTPS meta (before the end of 2027).</b> Add <code>POST /v1/heartbeat</code> (and <code>GET /v1/servers.json</code> for clients) to both ' + META_HTTPS_BOTH + ', just as classic XPilot always queried both meta servers, with optional <code>transports</code> URLs (<code>wt://</code>, <code>wss://</code>) and periodic DNS re-resolution. The reference C drop-in helper and patches live in ' + PATCHES + ':' +
-    POINTS([
-        PATCH_CLASSIC + ' HTTPS meta heartbeat',
-        PATCH_NG + ' HTTPS meta heartbeat',
-        PATCH_TNG + ' HTTPS meta heartbeat',
-        PATCH_INF + ' HTTPS meta heartbeat, plus multi-origin <code>-webOrigin</code> (up to 8 origins) and <code>-metaWebsocketUrl</code>',
-    ]),
-    '<b>Already have WebSocket (like Infinity)?</b> Allow ' + LOB('play.xpilot.org') + ' in <code>-webOrigin</code> and advertise your <code>wss://</code> endpoint in HTTPS meta heartbeats; XPilot JS speaks xpilot-infinity-v1.',
-    '<b>Native WebTransport (optional).</b> Add WebTransport/QUIC directly to a modern server or client so no sidecar is needed.',
-    '<b>Happy to help.</b> The XPilot team is happy to review or submit PRs for any fork, server, or client that wants to add HTTPS meta or WebTransport support.',
+    '<b>Zero code changes (5 minutes).</b> Run the ' + X('https://github.com/xpilot-org/xpilot-web/tree/main/sidecar', 'xpilot-edge sidecar') + ' beside an unchanged xpilots server for direct browser play and a ' + LOB('play.xpilot.org') + ' listing.',
+    '<b>Switch to HTTPS meta (before the end of 2027).</b> Send <code>POST /v1/heartbeat</code> to both ' + META_HTTPS_BOTH + ', with optional <code>transports</code> URLs, and re-resolve DNS daily. Ready-made patches in ' + PATCHES + ': ' + PATCH_CLASSIC + ', ' + PATCH_NG + ', ' + PATCH_TNG + ', and ' + PATCH_INF + ' (which also adds multi-origin <code>-webOrigin</code>).',
+    '<b>Already have WebSocket (like Infinity)?</b> Allow ' + LOB('play.xpilot.org') + ' in <code>-webOrigin</code> and advertise your <code>wss://</code> endpoint in heartbeats; XPilot JS speaks xpilot-infinity-v1.',
+    '<b>Native WebTransport (optional).</b> Build the transport into a server or client so no sidecar is needed.',
+    '<b>Happy to help.</b> We are happy to review or submit PRs for any fork, server, or client.',
   ]) +
-  H2('xp-repos', 'Source, specs and servers') +
-  P('The work is open source in four repos, with xpilot-web as the umbrella:') +
+  H2('xp-repos', 'Source and specs') +
   POINTS([
-    '<b>' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + '</b> — the umbrella for bringing XPilot to the web era: protocol specs (HTTPS meta, WebTransport / WebSocket), the ' + X('https://github.com/xpilot-org/xpilot-web/tree/main/sidecar', 'xpilot-edge sidecar') + ', ' + PATCHES + ' for Classic, NG, TNG and Infinity, and the roadmap',
-    '<b>Web protocols</b> — hosting and connecting' +
-    POINTS([
-        X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + ' — the HTTPS meta server (Cloudflare Worker + Durable Object) at meta2.xpilot.org',
-    ]),
-    '<b>Web apps</b> — fast and easy play at ' + LOB('play.xpilot.org') +
-    POINTS([
-        X('https://github.com/xpilot-org/xpilot-play', 'xpilot-play') + ' — the play.xpilot.org portal: lobby, Direct Connect, and home for pilot accounts, ship editor, and map editor',
-        X('https://github.com/xpilot-org/xpilot-js', 'xpilot-js') + ' — XPilot JS, the native TypeScript/Canvas game client',
-    ]),
-    X('https://github.com/xpilot-org/xpilot-classic', 'xpilot-classic') + ' — Classic 4.5.5 source and releases',
-    IN('HTTPS Meta API v1 and WebTransport specifications', 'xp-protocols') + ' on the Development page',
-  ]) +
-  P('To play, open ' + LOB('play.xpilot.org') + '.'))
+    X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + ' — umbrella: specs, sidecar, patches, roadmap',
+    X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + ' — HTTPS meta server',
+    X('https://github.com/xpilot-org/xpilot-play', 'xpilot-play') + ' — the play.xpilot.org portal',
+    X('https://github.com/xpilot-org/xpilot-js', 'xpilot-js') + ' — XPilot JS browser client',
+    X('https://github.com/xpilot-org/xpilot-classic', 'xpilot-classic') + ' — Classic 4.5.5 source and releases · ' + IN('specifications', 'xp-protocols') + ' on the Development page',
+  ]))
 
 
 
