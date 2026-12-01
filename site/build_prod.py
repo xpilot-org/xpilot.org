@@ -580,8 +580,8 @@ def sync_htdocs() -> None:
     assert 'id="browser-play"' in modern_art
     assert "Vision and roadmap" not in modern_art
     assert "Why now." not in modern_art
-    assert modern_art.find('id="modern-protocols"') < modern_art.find("Old Architecture (1992")
-    assert modern_art.find("Old Architecture (1992") < modern_art.find('id="browser-play"')
+    assert modern_art.find('id="modern-protocols"') < modern_art.find("Old Architecture (1991")
+    assert modern_art.find("Old Architecture (1991") < modern_art.find('id="browser-play"')
     assert modern_art.find('id="browser-play"') < modern_art.find('id="xp-maintainers"')
     assert modern_art.find('data-anchor="modern-protocols"') < modern_art.find('data-anchor="browser-play"')
     assert "POST /v1/heartbeat" in modern_art
@@ -646,7 +646,8 @@ def sync_htdocs() -> None:
     assert '<h2 class="pg" id="xp-infinity"' not in modern_art
     assert "Transports in the C server" not in modern_art
     assert "href=\"https://play.xpilot.org/\"" in modern
-    assert "Old Architecture (1992–2025)" in modern
+    assert "Old Architecture (1991–2025)" in modern
+    assert "XPilot was built in 1991," in modern and "built in 1992" not in modern and "(1992" not in modern
     assert "New Architecture (2026)" in modern
     assert 'class="archs"' in modern
     assert 'class="arch-wide"' in modern

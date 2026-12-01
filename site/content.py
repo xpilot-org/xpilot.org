@@ -104,7 +104,7 @@ def _svg_old_wide():
     L, R, BW, BH = 28, 462, 230, 56
     ax1, ax2, rcx = L + BW, R, R + BW / 2
     m = _amark('ah-old', _DIMLINE)
-    g = _atitle(28, 'Old Architecture (1992–2025)', 'Classic Raw UDP & TCP')
+    g = _atitle(28, 'Old Architecture (1991–2025)', 'Classic Raw UDP & TCP')
     y_meta, y_game = 86, 222
     g += _abox(R, y_meta, BW, BH, 'meta.xpilot.org', 'single VM')
     g += _abox(R, y_game, BW, BH, 'Game servers', 'xpilots')
@@ -115,12 +115,12 @@ def _svg_old_wide():
     g += _abox(L, y_meta, BW, left_h, 'Desktop clients', 'Classic · NG · TNG', ts=13, ss=11.5, ty=left_h / 2 - 4, sy=left_h / 2 + 16)
     g += '<text x="28" y="%s" font-size="11.5" fill="#8e99ad">Browsers could not join a game without an extra relay.</text>' % (y_game + BH + 28)
     vb = y_game + BH + 48
-    return '<svg class="arch-wide" viewBox="0 0 720 %s" width="100%%" role="img" aria-label="Old XPilot architecture, 1992 to 2025: desktop clients talk TCP 4401 to meta.xpilot.org for the server list, game servers send a UDP 5500 heartbeat to meta, and clients play over raw UDP 15345+. Browsers could not join without a relay."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (vb, m, g)
+    return '<svg class="arch-wide" viewBox="0 0 720 %s" width="100%%" role="img" aria-label="Old XPilot architecture, 1991 to 2025: desktop clients talk TCP 4401 to meta.xpilot.org for the server list, game servers send a UDP 5500 heartbeat to meta, and clients play over raw UDP 15345+. Browsers could not join without a relay."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (vb, m, g)
 
 def _svg_old_narrow():
     X, W, H, CX, X2 = 16, 288, 58, 160, 304
     m = _amark('ah-old-m', _DIMLINE)
-    g = _mtitle(16, 'Old Architecture (1992–2025)', 'Classic Raw UDP & TCP', X2)
+    g = _mtitle(16, 'Old Architecture (1991–2025)', 'Classic Raw UDP & TCP', X2)
     y = 72
     g += _abox(X, y, W, H, 'Desktop clients', 'Classic · NG · TNG', ts=13, ss=11.5, ty=24, sy=42)
     g += _varr_gap(CX, y + H, y + H + 64, 'TCP 4401', 'server list', _DIMLINE, 'ah-old-m'); y += H + 64
@@ -132,7 +132,7 @@ def _svg_old_narrow():
     y += 36
     g += '<text x="16" y="%s" font-size="12" fill="#8e99ad">Browsers could not join a game</text>' % y
     g += '<text x="16" y="%s" font-size="12" fill="#8e99ad">without an extra relay.</text>' % (y + 16)
-    return '<svg class="arch-narrow" viewBox="0 0 320 %d" width="100%%" role="img" aria-label="Old XPilot architecture, 1992 to 2025: desktop clients talk TCP 4401 to meta.xpilot.org for the server list, game servers send a UDP 5500 heartbeat to meta, and clients play over raw UDP 15345+. Browsers could not join without a relay."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (y + 32, m, g)
+    return '<svg class="arch-narrow" viewBox="0 0 320 %d" width="100%%" role="img" aria-label="Old XPilot architecture, 1991 to 2025: desktop clients talk TCP 4401 to meta.xpilot.org for the server list, game servers send a UDP 5500 heartbeat to meta, and clients play over raw UDP 15345+. Browsers could not join without a relay."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (y + 32, m, g)
 
 def _right_bus(x_box, cy1, cy2, x_bus, label, sub, stroke, mid, dashed=False, label_y=None):
     """Route around the right edge of the right-hand column, so long links do not pass through other boxes."""
@@ -263,7 +263,7 @@ def _svg_new_narrow():
 SVG_ARCH = (
     '<div class="archs">'
     '<figure class="viz">' + _svg_old_wide() + _svg_old_narrow() +
-    '<figcaption>1992–2025: desktop clients find servers over unencrypted TCP/UDP meta and play over raw UDP.</figcaption></figure>'
+    '<figcaption>1991–2025: desktop clients find servers over unencrypted TCP/UDP meta and play over raw UDP.</figcaption></figure>'
     '<figure class="viz">' + _svg_new_wide() + _svg_new_narrow() +
     '<figcaption>2026: modern clients use HTTPS meta and WebTransport or WebSocket, with the UDP-Relay as fallback. Classic and NG desktop clients keep working unchanged.</figcaption></figure>'
     '</div>'
@@ -527,7 +527,7 @@ EDGE_BENEFITS = '<ul class="plain points sub2">' + ''.join('<li>%s</li>' % i for
   ]) + '</ul>'
 
 # ---------------- Modern (2026) ----------------
-modern = page('modern', 'Bringing XPilot to the web era', 'XPilot is an old game — built in 1992, before the World Wide Web even existed. Bringing it to the web era means making it easy to play and easy to host today, without breaking Classic, NG, TNG, or Infinity.',
+modern = page('modern', 'Bringing XPilot to the web era', 'XPilot was built in 1991, before the World Wide Web even existed. Bringing it to the web era means making it easy to play and easy to host today, without breaking Classic, NG, TNG, or Infinity.',
   H2('modern-protocols', 'Web protocols', 'Hosting and connecting') +
   '<span id="xpilot-web-protocols" hidden></span>' +
   P('Discovery and transport move to HTTPS, WebTransport, and WebSocket, which work through NATs, firewalls, and browsers. The specs, the sidecar, and the server patches live in ' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + '.') +
