@@ -316,7 +316,7 @@ META = {
    hero=VISION + SVG_ARCH,
    lead_ids=['xp-vision'],
    arch=[],
-   rail=RB('Quick facts', FACTS([('Client', 'XPilot Web 0.5'), ('Transport', 'WebTransport'), ('Meta', 'meta2.xpilot.org')])) + RB('Play and source', LINKS([X('https://play.xpilot.org/', 'play.xpilot.org'), X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web'), X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge'), X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta'), IN('Protocol specs', 'xp-protocols')])) + RB('Jump to', JC('xp-vision', 'Vision and roadmap', 'why now, and two tracks') + JC('xp-web', 'XPilot Web', 'native browser client') + JC('xp-transport', 'WebTransport', 'and UDP-Relay') + JC('xp-https-meta', 'HTTPS meta', 'meta2.xpilot.org') + JC('xp-unkernel', 'Linux clients', 'in the browser'))),
+   rail=RB('Quick facts', FACTS([('Client', 'XPilot Web 0.5'), ('Transport', 'WebTransport'), ('Meta', 'meta2.xpilot.org')])) + RB('Play and source', LINKS([X('https://play.xpilot.org/', 'play.xpilot.org'), X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web'), X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge'), X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta'), IN('Protocol specs', 'xp-protocols')])) + RB('Jump to', JC('xp-vision', 'Vision and roadmap', 'why now, and two tracks') + JC('xp-web', 'XPilot Web', 'native browser client') + JC('xp-transport', 'WebTransport', 'and UDP-Relay') + JC('xp-https-meta', 'HTTPS meta', 'meta2.xpilot.org') + JC('xp-unkernel', 'Linux clients', 'in the browser') + JC('xp-maintainers', 'For maintainers', 'how to upgrade'))),
 }
 ORDER = {}
 def page(name, title, lede, body):
@@ -536,6 +536,15 @@ modern = page('modern', 'How is this possible?', 'A native browser client, a new
     '<b>The binaries.</b> Unmodified Classic 4.5.5, XPilot NG 4.7.3 and BloodsPilot 1.4.0, via ' + X('https://github.com/pithings/unkernel', 'unkernel') + ' (Linux in WebAssembly).',
     '<b>Why.</b> They are the real X11 clients, for the original feel, or a server the web client does not yet cover.',
   ]) +
+  H2('xp-maintainers', 'For maintainers: how to upgrade') +
+  P('A few paths, from a five-minute sidecar to a built-in transport, get an existing server or client onto the 2026 stack.') +
+  POINTS([
+    '<b>Zero code changes (5 minutes).</b> Run ' + X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge') + ' beside an unchanged xpilots server to get direct WebTransport/WSS browser play and a ' + LOB('play.xpilot.org') + ' listing.',
+    '<b>Switch to HTTPS Meta2 (before the end of 2027).</b> Add <code>POST</code> ' + X('https://meta2.xpilot.org/v1/heartbeat', 'https://meta2.xpilot.org/v1/heartbeat') + ' (and <code>GET /v1/servers.json</code> for clients), with optional <code>transports</code> URLs (<code>wt://</code>, <code>wss://</code>) and periodic DNS re-resolution.',
+    '<b>Already have WebSocket (like Infinity)?</b> Allow ' + LOB('play.xpilot.org') + ' in <code>-webOrigin</code> and advertise your <code>wss://</code> endpoint in meta2 heartbeats; xpilot-web already speaks xpilot-infinity-v1.',
+    '<b>Native WebTransport (optional).</b> Add WebTransport/QUIC directly to a modern server or client so no sidecar is needed.',
+    '<b>Happy to help.</b> The XPilot team is happy to review or submit PRs for any fork, server, or client that wants to add meta2 or WebTransport support.',
+  ]) +
   H2('xp-repos', 'Source, specs and servers') +
   P('The 2026 work is open source, and the wire protocols are written down:') +
   LIST([
@@ -555,7 +564,7 @@ SIDE = [('gameplay', 'Gameplay', [('xp-rules', 'How it plays'), ('xp-families', 
   ('development', 'Development', [('xp-source', 'Source code and servers'), ('xp-protocols', 'Modern protocols'), ('xp-forks', 'Development lines'), ('xp-faq', 'FAQ'), ('xp-future', 'Future'), ('xp-history', 'History')]),
   ('community', 'Community', [('@lobby', 'Live servers'), ('xp-users', 'Users'), ('xp-devs', 'Developers'), ('xp-community', 'Tournaments'), ('xp-advice', 'How to beat a Daimi!'), ('xp-pages', 'Players\' pages')]),
   ('about', 'About', [('xp-story', 'Origin story'), ('xp-description', 'General description'), ('xp-authors', 'Authors'), ('xp-milestones', 'Milestones'), ('xp-contact', 'Contact'), ('xp-updates', 'Updates')]),
-  ('modern', 'Modern', [('xp-vision', 'Vision and roadmap'), ('xp-web', 'XPilot Web'), ('xp-transport', 'WebTransport'), ('xp-https-meta', 'HTTPS meta'), ('xp-unkernel', 'Linux clients'), ('xp-repos', 'Source and specs')])]
+  ('modern', 'Modern', [('xp-vision', 'Vision and roadmap'), ('xp-web', 'XPilot Web'), ('xp-transport', 'WebTransport'), ('xp-https-meta', 'HTTPS meta'), ('xp-unkernel', 'Linux clients'), ('xp-maintainers', 'For maintainers'), ('xp-repos', 'Source and specs')])]
 def _ord(p, subs):
     pos = {a: n for n, a in enumerate(ORDER[p])}
     return sorted(subs, key=lambda x: pos.get('xp-live' if x[0] == '@lobby' else x[0], 99))

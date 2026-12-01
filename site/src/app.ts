@@ -20,7 +20,7 @@ const ANCHOR_PAGE: Record<string, string> = {
   "pg-about": "about", "xp-story": "about", "xp-description": "about", "xp-authors": "about",
   "xp-milestones": "about", "xp-identity": "about", "xp-contact": "about", "xp-updates": "about",
   "pg-modern": "modern", "xp-web": "modern", "xp-transport": "modern", "xp-https-meta": "modern",
-  "xp-unkernel": "modern", "xp-vision": "modern", "xp-repos": "modern", "xp-infinity": "development"
+  "xp-unkernel": "modern", "xp-vision": "modern", "xp-maintainers": "modern", "xp-repos": "modern", "xp-infinity": "development"
 };
 
 function mount(root: HTMLElement): () => void {
