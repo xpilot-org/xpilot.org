@@ -578,8 +578,8 @@ def sync_htdocs() -> None:
     assert "Modern clients" in modern_art
     assert "Classic &amp; NG desktop" in modern_art
     assert "Desktop clients" in modern_art
-    assert "already speaks" in modern_art
-    assert "0.5.5" in modern_art
+    assert "XPilot Web speaks" in modern_art
+    assert "0.5.5" not in modern_art
     assert "native desktop, mobile, or custom" in modern_art
     assert "Why WebTransport over WebSocket?" in modern_art
     assert "head-of-line blocking" in modern_art

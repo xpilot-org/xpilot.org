@@ -308,7 +308,7 @@ VISION = (
     POINTS([
         '<b>Built-in transport.</b> A modern server can speak that itself, as a single-binary server, with no sidecar.',
         '<b>Legacy servers.</b> Unchanged xpilots keep the optional xpilot-edge sidecar, or the UDP-Relay at play.xpilot.org.',
-        '<b>Infinity interop.</b> xpilot-web 0.5.5 already speaks xpilot-infinity-v1 WebSocket, alongside WebTransport and classic UDP; see ' + IN('XPilot Infinity', 'xp-forks') + ' under Development lines.',
+        '<b>Infinity interop.</b> XPilot Web speaks xpilot-infinity-v1 WebSocket, alongside WebTransport and classic UDP; see ' + IN('XPilot Infinity', 'xp-forks') + ' under Development lines.',
     ]) +
     '</div>'
     '</div>' +
@@ -412,7 +412,7 @@ dev_rows = [
   (X('http://www.buckosoft.com/xpilot/xpilot5/', 'XPilot5'), 'Rewritten in C++', 'Dick Balaska'),
   (X('http://xpilot.sf.net/', 'XPilot NG'), 'Polygons, better collision detection, different textures and colors, detailed recording, higher frame rates, authentication', 'Uoti Urpala'),
   (X('https://github.com/birgander2/Xpilot-TNG', 'XPilot TNG'), 'The Next Generation (5.x), continuing NG since October 2026: CMake and C23; an SDL3 client with GPU 2D rendering and audio on Wayland and X11; a fuzz-tested, hardened server that still takes older clients; Smartbots, voice chat, a working newbie mode, a launcher, a GUI map editor and human-only highscores', 'Sri Synadasti (birgander2)'),
-  (X('https://github.com/kekyo/xpilot-infinity', 'XPilot Infinity'), 'A modern native NG client and server (SDL3, OpenGL 3.3, OpenAL) with Windows installers and Debian and Ubuntu packages. The recommended desktop client for Windows and Linux NG players; macOS is not packaged; play in the browser at play.xpilot.org. The C server, of the NG 4.7.3 line, speaks UDP (15345), TCP (15346) and WebSocket (15347, at /xpilot, subprotocol xpilot-infinity-v1, with 30-second session resumption) in-process, rather than through a sidecar. npx xpilot-infinity or Docker compiles the server and the SDL client to Emscripten WASM for self-hosted, same-origin browser play. It keeps the standard NG UDP protocol (0x4F15), so play.xpilot.org and xpilot-web already join its servers.', 'Kouji Matsui (kekyo)'),
+  (X('https://github.com/kekyo/xpilot-infinity', 'XPilot Infinity'), 'A modern native NG client and server (SDL3, OpenGL 3.3, OpenAL) with Windows installers and Debian and Ubuntu packages. The recommended desktop client for Windows and Linux NG players; macOS is not packaged; play in the browser at play.xpilot.org. The C server, of the NG 4.7.3 line, speaks UDP (15345), TCP (15346) and WebSocket (15347, at /xpilot, subprotocol xpilot-infinity-v1, with 30-second session resumption) in-process, rather than through a sidecar. npx xpilot-infinity or Docker compiles the server and the SDL client to Emscripten WASM for self-hosted, same-origin browser play. It keeps the standard NG UDP protocol (0x4F15), so play.xpilot.org and XPilot Web join its servers.', 'Kouji Matsui (kekyo)'),
   (X('http://bloodspilot.sourceforge.net/', 'BloodsPilot'), 'Optimized for Blood\'s Music; the most recent classic-line development; includes XPilot fxi', 'Peter Majorin, Kristian Söderblom and Piotr Kamisiński'),
   (X('http://www.xpilot-ai.org/', 'XPilot-AI'), 'Artificial combat intelligence; a library for robot control', 'Gary B. Parker and Matt Parker'),
   (X('http://7b5labs.com/xpilotiphone', 'XPilot iPhone App'), 'Native iPhone game, 2009', '7b5 Labs'),
@@ -538,12 +538,12 @@ EDGE_BENEFITS = '<ul class="plain points sub2">' + ''.join('<li>%s</li>' % i for
 # ---------------- Modern (2026) ----------------
 modern = page('modern', 'Modern XPilot', 'A native browser client, a new HTTPS directory, and two tracks that move XPilot onto the modern web without breaking existing servers.',
   H2('xp-web', 'XPilot Web 0.5') +
-  P(LOB('play.xpilot.org') + ' now runs <b>XPilot Web 0.5</b> (' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + '), a native TypeScript and Canvas client written for the browser.') +
+  P(LOB('play.xpilot.org') + ' runs <b>XPilot Web 0.5</b> (' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + '), a native TypeScript and Canvas client written for the browser.') +
   POINTS([
     '<b>Wire protocols.</b> Classic 4.5.5 and XPilot NG/TNG, at 50–60&nbsp;Hz.',
     '<b>Look.</b> Neon glow, procedural textures, and HiDPI cached-tile rendering.',
     '<b>In this tab.</b> Join a server and you are in the game, with no Linux virtual machine to boot.',
-    '<b>Infinity.</b> Version 0.5.5 already speaks the xpilot-infinity-v1 WebSocket protocol, alongside WebTransport and classic UDP.',
+    '<b>Infinity.</b> XPilot Web speaks the xpilot-infinity-v1 WebSocket protocol, alongside WebTransport and classic UDP.',
   ]) +
   H2('xp-transport', 'Direct WebTransport and UDP-Relay') +
   P('Browsers cannot send raw UDP, which is how XPilot has always talked to a server. The direct path is not limited to xpilot-web: any modern client (native desktop, mobile, or custom) can use WebTransport or WebSocket, and discover games over HTTPS meta (query both https://meta.xpilot.org and https://meta2.xpilot.org).') +
@@ -558,7 +558,7 @@ modern = page('modern', 'Modern XPilot', 'A native browser client, a new HTTPS d
   '<ul>'
   '<li><b>True UDP-like datagrams.</b> WebSocket runs over TCP, so a single dropped packet stalls every newer frame behind it (head-of-line blocking). WebTransport over QUIC delivers unreliable datagrams, just like classic XPilot UDP.</li>'
   '<li><b>Self-hosted without a domain or CA.</b> A <code>wss://</code> connection from ' + LOB('play.xpilot.org') + ' needs a publicly trusted domain and CA certificate. WebTransport <code>serverCertificateHashes</code> lets a home server on a raw IP connect directly with a short-lived self-signed cert.</li>'
-  '<li><b>Zero-change server compatibility.</b> The same datagram framing works in front of unmodified Classic 4.5.5, NG, TNG and Infinity servers. xpilot-web 0.5.5 already speaks xpilot-infinity-v1 WebSocket, alongside WebTransport and classic UDP.</li>'
+  '<li><b>Zero-change server compatibility.</b> The same datagram framing works in front of unmodified Classic 4.5.5, NG, TNG and Infinity servers. XPilot Web speaks xpilot-infinity-v1 WebSocket, alongside WebTransport and classic UDP.</li>'
   '</ul>'
   '</div>' +
   H2('xp-https-meta', 'The HTTPS meta server') +
@@ -580,7 +580,7 @@ modern = page('modern', 'Modern XPilot', 'A native browser client, a new HTTPS d
   POINTS([
     '<b>Zero code changes (5 minutes).</b> Run ' + X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge') + ' beside an unchanged xpilots server to get direct WebTransport/WSS browser play and a ' + LOB('play.xpilot.org') + ' listing:' + EDGE_BENEFITS,
     '<b>Switch to HTTPS meta (before the end of 2027).</b> Add <code>POST /v1/heartbeat</code> (and <code>GET /v1/servers.json</code> for clients) to both ' + META_HTTPS_BOTH + ', just as classic XPilot always queried both meta servers, with optional <code>transports</code> URLs (<code>wt://</code>, <code>wss://</code>) and periodic DNS re-resolution. Specs and patches: ' + X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + '.',
-    '<b>Already have WebSocket (like Infinity)?</b> Allow ' + LOB('play.xpilot.org') + ' in <code>-webOrigin</code> and advertise your <code>wss://</code> endpoint in HTTPS meta heartbeats; xpilot-web already speaks xpilot-infinity-v1.',
+    '<b>Already have WebSocket (like Infinity)?</b> Allow ' + LOB('play.xpilot.org') + ' in <code>-webOrigin</code> and advertise your <code>wss://</code> endpoint in HTTPS meta heartbeats; XPilot Web speaks xpilot-infinity-v1.',
     '<b>Native WebTransport (optional).</b> Add WebTransport/QUIC directly to a modern server or client so no sidecar is needed.',
     '<b>Happy to help.</b> The XPilot team is happy to review or submit PRs for any fork, server, or client that wants to add HTTPS meta or WebTransport support.',
   ]) +
