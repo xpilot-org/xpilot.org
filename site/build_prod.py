@@ -543,6 +543,12 @@ def sync_htdocs() -> None:
     assert "/development/#xp-protocols" in modern
     assert 'id="xp-vision"' in modern_art
     assert "Vision and roadmap" in modern_art
+    assert "Why now." in modern_art
+    assert "35-year-old codebase" in modern_art
+    assert "AI-assisted engineering" in modern_art
+    assert modern_art.find('id="xp-vision"') < modern_art.find("Old Architecture (1992")
+    assert modern_art.find("Old Architecture (1992") < modern_art.find('id="xp-web"')
+    assert modern_art.find("data-anchor=\"xp-vision\"") < modern_art.find("data-anchor=\"xp-web\"") or modern_art.find("data-anchor=\'xp-vision\'") < modern_art.find("data-anchor=\'xp-web\'") or modern_art.find('data-anchor="xp-vision"') < modern_art.find('data-anchor="xp-web"')
     assert "Meta protocol" in modern_art
     assert "Game protocol" in modern_art
     assert "POST /v1/heartbeat" in modern_art

@@ -189,6 +189,19 @@ SVG_ARCH = (
     '</div>'
 )
 
+VISION = (
+    '<section class="sec">' +
+    H2('xp-vision', 'Vision and roadmap', 'Two tracks: how you find a server, and how you play') +
+    P('<b>Why now.</b> Modern web standards — WebTransport over QUIC, and WebAssembly — finally fit XPilot cleanly: a browser can play with low-latency datagrams, and the original Linux clients can run in the page. AI-assisted engineering makes it realistic for a tiny team to modernize a 35-year-old codebase without breaking the classic servers still out there.') +
+    P('The work ahead runs on two tracks. One modernizes the directory that lists games; the other modernizes the path a browser takes into a game, without breaking the servers already out there.') +
+    '<div class="fams">'
+    '<div class="fam"><h3>Meta protocol<span class="ver">directory</span></h3><p>Move server discovery off the 1990s raw UDP (5500) and TCP (4401) meta to the HTTPS meta2 API: GET /v1/servers.json, POST /v1/heartbeat, transports, notices, and daily DNS re-lookup. A compatibility bridge keeps the classic meta running until the end of 2027, when raw UDP meta is retired. The same HTTPS heartbeat should be open to Classic, NG, TNG and Infinity servers alike.</p></div>'
+    '<div class="fam"><h3>Game protocol<span class="ver">play</span></h3><p>Bring browser-native, low-latency play over WebTransport (QUIC datagrams) and WebSocket via xpilot-edge today, then fold that into a single-binary, built-in transport for modern servers, while staying wire-compatible with Classic, NG, TNG and Infinity. Keep the sidecar for unmodified legacy servers. Teaching xpilot-web the xpilot-infinity-v1 WebSocket protocol is part of that interop; see ' + IN('XPilot Infinity', 'xp-forks') + ' under Development lines.</p></div>'
+    '</div>' +
+    P('Alongside both tracks: a web ship-shape editor and gallery, tied to optional pilot accounts on ' + LOB('play.xpilot.org') + '.') +
+    '</section>'
+)
+
 PQ_ORIGIN = '<blockquote class="pq"><p>Really good games, like XPilot, are still around after decades.</p><cite>The XPilot Classic identity guide, 2010</cite></blockquote>'
 PQ_KOGI = '<blockquote class="pq"><p>It is a pity that the earlier tournaments have evolved into a two-horse race.</p><cite>Kogi (Knut Martinsen), 1998</cite></blockquote>'
 def RB(h, body): return '<div class="rb"><h4>%s</h4>%s</div>' % (h, body)
@@ -217,9 +230,10 @@ META = {
    rail=RB('Quick facts', FACTS([('Born', '1991'), ('Platform', 'Unix, X11'), ('Last classic', '4.5.5, 2010')])) + RB('Contact', LINKS(['<a class="xl" href="mailto:maintainers@xpilot.org">maintainers@xpilot.org</a>'])) + RB('Jump to', JC('xp-story', 'Origin story', 'how it began') + JC('xp-updates', 'Updates', 'news archive'))),
  'modern': dict(
    intro='',
-   hero=SVG_ARCH,
+   hero=VISION + SVG_ARCH,
+   lead_ids=['xp-vision'],
    arch=[],
-   rail=RB('Quick facts', FACTS([('Client', 'XPilot Web 0.5'), ('Transport', 'WebTransport'), ('Meta', 'meta2.xpilot.org')])) + RB('Play and source', LINKS([X('https://play.xpilot.org/', 'play.xpilot.org'), X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web'), X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge'), X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta'), IN('Protocol specs', 'xp-protocols')])) + RB('Jump to', JC('xp-web', 'XPilot Web', 'native browser client') + JC('xp-transport', 'WebTransport', 'and UDP-Relay') + JC('xp-https-meta', 'HTTPS meta', 'meta2.xpilot.org') + JC('xp-unkernel', 'Linux clients', 'in the browser') + JC('xp-vision', 'Vision and roadmap', 'meta and game protocols'))),
+   rail=RB('Quick facts', FACTS([('Client', 'XPilot Web 0.5'), ('Transport', 'WebTransport'), ('Meta', 'meta2.xpilot.org')])) + RB('Play and source', LINKS([X('https://play.xpilot.org/', 'play.xpilot.org'), X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web'), X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge'), X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta'), IN('Protocol specs', 'xp-protocols')])) + RB('Jump to', JC('xp-vision', 'Vision and roadmap', 'why now, and two tracks') + JC('xp-web', 'XPilot Web', 'native browser client') + JC('xp-transport', 'WebTransport', 'and UDP-Relay') + JC('xp-https-meta', 'HTTPS meta', 'meta2.xpilot.org') + JC('xp-unkernel', 'Linux clients', 'in the browser'))),
 }
 ORDER = {}
 def page(name, title, lede, body):
@@ -230,7 +244,7 @@ def page(name, title, lede, body):
     for s in secs:
         i = re.match(r'<h2 class="pg" id="([^"]+)"', s).group(1)
         (arch if i in m['arch'] else main).append((i, '<section class="sec">%s</section>' % s))
-    ORDER[name] = [i for i, _ in main + arch]
+    ORDER[name] = list(m.get('lead_ids') or []) + [i for i, _ in main + arch]
     intro_html = ('<div class="intro">%s</div>' % m['intro']) if m['intro'] else ''
     head = '<header class="phead"><h1 class="pg">%s</h1><p class="lede">%s</p>%s%s</header>' % (title, lede, intro_html, m['hero'])
     out = head + '<div class="pbody"><div class="main">' + pre + ''.join(h for _, h in main) + '</div><aside class="rail">' + m['rail'] + '</aside></div>'
@@ -411,13 +425,6 @@ modern = page('modern', 'How is this possible?', 'XPilot in 2026: a native brows
   P('The new <b>HTTPS meta server</b>, ' + X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + ', is an open-source Rust rewrite running as a stateful Cloudflare Worker with a SQLite Durable Object. The live directory is at ' + X('https://meta2.xpilot.org/v1/servers.json', 'meta2.xpilot.org/v1/servers.json') + '. A compatibility bridge keeps the classic meta.xpilot.org service (UDP 5500 / TCP 4401) running, untouched, until the end of 2027, so existing desktop clients and community servers keep working.') +
   H2('xp-unkernel', 'Original Linux clients in the browser') +
   P('The Join menu also offers the unmodified Classic 4.5.5, XPilot NG 4.7.3 and BloodsPilot 1.4.0 Linux binaries, running in WebAssembly via ' + X('https://github.com/pithings/unkernel', 'unkernel') + ' (Linux in the page). They are the real X11 clients, for the days you want the original feel, or a server the web client does not yet cover.') +
-  H2('xp-vision', 'Vision and roadmap', 'Two tracks: how you find a server, and how you play') +
-  P('The work ahead runs on two tracks. One modernizes the directory that lists games; the other modernizes the path a browser takes into a game, without breaking the servers already out there.') +
-  '<div class="fams">'
-  '<div class="fam"><h3>Meta protocol<span class="ver">directory</span></h3><p>Move server discovery off the 1990s raw UDP (5500) and TCP (4401) meta to the HTTPS meta2 API: GET /v1/servers.json, POST /v1/heartbeat, transports, notices, and daily DNS re-lookup. A compatibility bridge keeps the classic meta running until the end of 2027, when raw UDP meta is retired. The same HTTPS heartbeat should be open to Classic, NG, TNG and Infinity servers alike.</p></div>'
-  '<div class="fam"><h3>Game protocol<span class="ver">play</span></h3><p>Bring browser-native, low-latency play over WebTransport (QUIC datagrams) and WebSocket via xpilot-edge today, then fold that into a single-binary, built-in transport for modern servers, while staying wire-compatible with Classic, NG, TNG and Infinity. Keep the sidecar for unmodified legacy servers. Teaching xpilot-web the xpilot-infinity-v1 WebSocket protocol is part of that interop; see ' + IN('XPilot Infinity', 'xp-forks') + ' under Development lines.</p></div>'
-  '</div>' +
-  P('Alongside both tracks: a web ship-shape editor and gallery, tied to optional pilot accounts on ' + LOB('play.xpilot.org') + '.') +
   H2('xp-repos', 'Source, specs and servers') +
   P('The 2026 work is open source, and the wire protocols are written down:') +
   LIST([
@@ -437,7 +444,7 @@ SIDE = [('gameplay', 'Gameplay', [('xp-rules', 'How it plays'), ('xp-families', 
   ('development', 'Development', [('xp-source', 'Source code and servers'), ('xp-protocols', 'Modern protocols'), ('xp-forks', 'Development lines'), ('xp-faq', 'FAQ'), ('xp-future', 'Future'), ('xp-history', 'History')]),
   ('community', 'Community', [('@lobby', 'Live servers'), ('xp-users', 'Users'), ('xp-devs', 'Developers'), ('xp-community', 'Tournaments'), ('xp-advice', 'How to beat a Daimi!'), ('xp-pages', 'Players\' pages')]),
   ('about', 'About', [('xp-story', 'Origin story'), ('xp-description', 'General description'), ('xp-authors', 'Authors'), ('xp-milestones', 'Milestones'), ('xp-contact', 'Contact'), ('xp-updates', 'Updates')]),
-  ('modern', 'Modern', [('xp-web', 'XPilot Web'), ('xp-transport', 'WebTransport'), ('xp-https-meta', 'HTTPS meta'), ('xp-unkernel', 'Linux clients'), ('xp-vision', 'Vision and roadmap'), ('xp-repos', 'Source and specs')])]
+  ('modern', 'Modern', [('xp-vision', 'Vision and roadmap'), ('xp-web', 'XPilot Web'), ('xp-transport', 'WebTransport'), ('xp-https-meta', 'HTTPS meta'), ('xp-unkernel', 'Linux clients'), ('xp-repos', 'Source and specs')])]
 def _ord(p, subs):
     pos = {a: n for n, a in enumerate(ORDER[p])}
     return sorted(subs, key=lambda x: pos.get('xp-live' if x[0] == '@lobby' else x[0], 99))
