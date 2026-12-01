@@ -481,6 +481,17 @@ a.xl:hover,.xl:hover{color:#bdf0ff;text-decoration-color:#bdf0ff}
 .inner table.ctl kbd{display:inline-block;min-width:22px;padding:1px 6px !important;border:1px solid #2a3344 !important;border-radius:4px;background:#0d1119 !important;font:500 12px/1.5 var(--mono);text-align:center;color:#e6ebf3}
 @container (max-width:620px){.inner .shots{grid-template-columns:minmax(0,1fr)}}
 
+/* Architecture comparison diagrams on /modern/ */
+.inner .archs{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:18px !important}
+.inner .phead .archs{margin-top:18px !important}
+.inner .archs .viz{margin:0 !important}
+.inner .archs .viz svg.arch-narrow{display:none}
+@container (max-width:620px){
+  .inner .archs .viz svg.arch-wide{display:none}
+  .inner .archs .viz svg.arch-narrow{display:block;width:100%;height:auto}
+  .inner .phead .archs{margin-left:-36px;margin-right:-36px}
+}
+
 /* monitor hover Play: always readable */
 .home .play{background:rgba(103,212,255,.95) !important;border:0 !important;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 28px rgba(103,212,255,.55),0 6px 20px rgba(0,0,0,.6)}
 .home .play:before{border-left-color:#04121a !important}

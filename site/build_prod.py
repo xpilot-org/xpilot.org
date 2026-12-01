@@ -531,6 +531,18 @@ def sync_htdocs() -> None:
     assert "https://meta2.xpilot.org/v1/servers.json" in modern
     assert "/development/#xp-protocols" in modern
     assert "href=\"https://play.xpilot.org/\"" in modern
+    assert "Old Architecture (1992–2025)" in modern
+    assert "New Architecture (2026)" in modern
+    assert 'class="archs"' in modern
+    assert 'class="arch-wide"' in modern
+    assert 'class="arch-narrow"' in modern
+    assert "until the end of 2027" in modern
+    assert "3–6 month" not in modern
+    dev = (HTDOCS / "development" / "index.html").read_text()
+    assert "retire raw UDP meta by the end of 2027" in dev
+    assert "3–6 month" not in dev
+    assert "until the end of 2027" in about
+    assert "3–6 month" not in about
     for pg_ in (home, gp, about, modern):
         assert 'class="chip' not in pg_ and "Mostly for historical interest" not in pg_ and 'class="rh"' not in pg_
         assert '<div class="intro">' not in pg_

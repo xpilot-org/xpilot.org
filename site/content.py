@@ -32,6 +32,162 @@ SVG_FORK = ('<figure class="viz"><svg viewBox="0 0 680 198" role="img" aria-labe
   '<g font-family="Inter,Arial,sans-serif">' + _node(10, 71, 'XPilot', '1991, X11') + _node(168, 7, 'Classic 4.5.x', 'last: 4.5.5, 2010') + _node(330, 7, 'BloodsPilot', 'new X11 clients') + _node(168, 71, 'NG 4.7.x', 'polygon maps') + _node(330, 71, 'TNG 5.x', 'SDL3, 2026') + _node(168, 135, 'XPilot5', 'rewritten in C++') +
   _node(522, 7, 'WPilot', 'browser, 2010', '#3a4456') + _node(522, 71, 'xpilot.io', 'Rust remake', '#3a4456') + _node(522, 135, 'iPhone app', '7b5 Labs, 2009', '#3a4456') +
   '<text x="522" y="190" font-size="10.5" fill="#8e99ad">remakes and ports</text><text x="168" y="190" font-size="10.5" fill="#8e99ad">development lines</text></g></svg><figcaption>Development lines and remakes, simplified.</figcaption></figure>')
+
+def _esc(t):
+    return html.escape(t, quote=True)
+def _abox(x, y, w, h, title, sub, stroke='#4e7cff', ts=12, ss=10.5, ty=22, sy=38):
+    out = '<rect x="%s" y="%s" width="%s" height="%s" rx="5" fill="#0b0f16" stroke="%s"/>' % (x, y, w, h, stroke)
+    out += '<text x="%s" y="%s" font-size="%s" font-weight="600" fill="#eef2f8">%s</text>' % (x + 12, y + ty, ts, _esc(title))
+    if sub:
+        out += '<text x="%s" y="%s" font-size="%s" fill="#a3afc2">%s</text>' % (x + 12, y + sy, ss, _esc(sub))
+    return out
+def _amark(pfx, color):
+    return ('<marker id="%s" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">'
+            '<path d="M1 1.2L7 4L1 6.8Z" fill="%s"/></marker>' % (pfx, color))
+def _harr(x1, x2, y, label, sub='', stroke='#2b3d6e', mid='', dashed=False):
+    dash = ' stroke-dasharray="4 4"' if dashed else ''
+    mx = (x1 + x2) / 2
+    out = '<line x1="%s" y1="%s" x2="%s" y2="%s" fill="none" stroke="%s" stroke-width="1.5"%s marker-end="url(#%s)"/>' % (x1, y, x2, y, stroke, dash, mid)
+    if label:
+        out += '<text text-anchor="middle" x="%s" y="%s" font-size="11" font-weight="500" fill="#8fdcff">%s</text>' % (mx, y - 9, _esc(label))
+    if sub:
+        out += '<text text-anchor="middle" x="%s" y="%s" font-size="10.5" fill="#8e99ad">%s</text>' % (mx, y + 16, _esc(sub))
+    return out
+def _varr(x, y1, y2, label, sub='', stroke='#2b3d6e', mid='', dashed=False, side='left'):
+    dash = ' stroke-dasharray="4 4"' if dashed else ''
+    my = (y1 + y2) / 2
+    out = '<line x1="%s" y1="%s" x2="%s" y2="%s" fill="none" stroke="%s" stroke-width="1.5"%s marker-end="url(#%s)"/>' % (x, y1, x, y2, stroke, dash, mid)
+    anchor, tx = ('end', x - 10) if side == 'left' else ('start', x + 10)
+    if label:
+        dy = -2 if sub else 4
+        out += '<text text-anchor="%s" x="%s" y="%s" font-size="11" font-weight="500" fill="#8fdcff">%s</text>' % (anchor, tx, my + dy, _esc(label))
+    if sub:
+        out += '<text text-anchor="%s" x="%s" y="%s" font-size="10.5" fill="#8e99ad">%s</text>' % (anchor, tx, my + 14, _esc(sub))
+    return out
+def _varr_gap(cx, y1, y2, label, sub='', stroke='#2b3d6e', mid='', dashed=False, fs=12, sfs=11):
+    dash = ' stroke-dasharray="4 4"' if dashed else ''
+    my = (y1 + y2) / 2.0
+    gap = 28 if sub else 18
+    out = '<line x1="%s" y1="%s" x2="%s" y2="%s" fill="none" stroke="%s" stroke-width="1.5"%s/>' % (cx, y1, cx, my - gap, stroke, dash)
+    out += '<line x1="%s" y1="%s" x2="%s" y2="%s" fill="none" stroke="%s" stroke-width="1.5"%s marker-end="url(#%s)"/>' % (cx, my + gap, cx, y2, stroke, dash, mid)
+    if label:
+        out += '<text text-anchor="middle" x="%s" y="%s" font-size="%s" font-weight="500" fill="#8fdcff">%s</text>' % (cx, my - (6 if sub else 0), fs, _esc(label))
+    if sub:
+        out += '<text text-anchor="middle" x="%s" y="%s" font-size="%s" fill="#8e99ad">%s</text>' % (cx, my + 12, sfs, _esc(sub))
+    return out
+def _atitle(x, title, sub):
+    return ('<text x="%s" y="30" font-size="15" font-weight="650" fill="#f1f5f9">%s</text>'
+            '<text x="%s" y="48" font-size="11.5" fill="#8e99ad">%s</text>'
+            '<line x1="%s" y1="58" x2="692" y2="58" stroke="#1c2536"/>' % (x, _esc(title), x, _esc(sub), x))
+def _mtitle(x, title, sub, x2):
+    return ('<text x="%s" y="28" font-size="15" font-weight="650" fill="#f1f5f9">%s</text>'
+            '<text x="%s" y="46" font-size="12" fill="#8e99ad">%s</text>'
+            '<line x1="%s" y1="56" x2="%s" y2="56" stroke="#1c2536"/>' % (x, _esc(title), x, _esc(sub), x, x2))
+def _lane(x, y, t):
+    return '<text x="%s" y="%s" font-size="10.5" font-weight="600" letter-spacing=".06em" fill="#8e99ad">%s</text>' % (x, y, _esc(t))
+
+_INK, _MUTE, _ACCENT, _DIMLINE = '#4e7cff', '#3a4456', '#67d4ff', '#2b3d6e'
+_DASH = '#6f7b91'
+
+def _svg_old_wide():
+    L, R, W, H, BW, BH = 28, 462, 230, 56, 230, 56
+    ax1, ax2, rcx = L + BW, R, R + BW / 2
+    m = _amark('ah-old', _DIMLINE)
+    g = _atitle(28, 'Old Architecture (1992–2025)', 'Classic Raw UDP & TCP')
+    g += _lane(28, 74, '1  SERVER LIST')
+    g += _abox(L, 86, BW, BH, 'Desktop clients', 'Classic · NG · TNG')
+    g += _abox(R, 86, BW, BH, 'meta.xpilot.org', 'single VM')
+    g += _harr(ax1, ax2, 114, 'TCP 4401', 'server list', _DIMLINE, 'ah-old')
+    g += _lane(28, 166, '2  HEARTBEAT')
+    g += _abox(L, 178, BW, BH, 'Game servers', 'xpilots')
+    g += _abox(R, 178, BW, BH, 'meta.xpilot.org', 'single VM')
+    g += _harr(ax1, ax2, 206, 'UDP 5500', 'heartbeat', _DIMLINE, 'ah-old')
+    g += _lane(28, 258, '3  GAMEPLAY')
+    g += _abox(L, 270, BW, BH, 'Desktop clients', 'Classic · NG · TNG')
+    g += _abox(R, 270, BW, BH, 'Game servers', 'xpilots')
+    g += _harr(ax1, ax2, 298, 'Raw UDP 15345+', 'direct, desktop only', _DIMLINE, 'ah-old')
+    g += '<text x="28" y="356" font-size="11.5" fill="#8e99ad">Browsers could not join a game without an extra relay.</text>'
+    return '<svg class="arch-wide" viewBox="0 0 720 376" width="100%%" role="img" aria-label="Old XPilot architecture, 1992 to 2025: desktop clients talk TCP 4401 and UDP 5500 to meta.xpilot.org, and raw UDP 15345+ to game servers. Browsers could not join without a relay."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (m, g)
+
+def _svg_old_narrow():
+    X, W, H, CX, X2 = 16, 288, 58, 160, 304
+    m = _amark('ah-old-m', _DIMLINE)
+    g = _mtitle(16, 'Old Architecture (1992–2025)', 'Classic Raw UDP & TCP', X2)
+    y = 74
+    g += _lane(16, y, '1  SERVER LIST'); y += 12
+    g += _abox(X, y, W, H, 'Desktop clients', 'Classic · NG · TNG', ts=13, ss=11.5, ty=24, sy=42)
+    g += _varr_gap(CX, y + H, y + H + 64, 'TCP 4401', 'server list', _DIMLINE, 'ah-old-m'); y += H + 64
+    g += _abox(X, y, W, H, 'meta.xpilot.org', 'single VM', ts=13, ss=11.5, ty=24, sy=42); y += H + 28
+    g += _lane(16, y, '2  HEARTBEAT'); y += 12
+    g += _abox(X, y, W, H, 'Game servers', 'xpilots', ts=13, ss=11.5, ty=24, sy=42)
+    g += _varr_gap(CX, y + H, y + H + 64, 'UDP 5500', 'heartbeat', _DIMLINE, 'ah-old-m'); y += H + 64
+    g += _abox(X, y, W, H, 'meta.xpilot.org', 'single VM', ts=13, ss=11.5, ty=24, sy=42); y += H + 28
+    g += _lane(16, y, '3  GAMEPLAY'); y += 12
+    g += _abox(X, y, W, H, 'Desktop clients', 'Classic · NG · TNG', ts=13, ss=11.5, ty=24, sy=42)
+    g += _varr_gap(CX, y + H, y + H + 64, 'Raw UDP 15345+', 'direct, desktop only', _DIMLINE, 'ah-old-m'); y += H + 64
+    g += _abox(X, y, W, H, 'Game servers', 'xpilots', ts=13, ss=11.5, ty=24, sy=42); y += H + 28
+    g += '<text x="16" y="%s" font-size="12" fill="#8e99ad">Browsers could not join a game</text>' % y
+    g += '<text x="16" y="%s" font-size="12" fill="#8e99ad">without an extra relay.</text>' % (y + 16)
+    return '<svg class="arch-narrow" viewBox="0 0 320 %d" width="100%%" role="img" aria-label="Old XPilot architecture, 1992 to 2025: desktop clients talk TCP 4401 and UDP 5500 to meta.xpilot.org, and raw UDP 15345+ to game servers. Browsers could not join without a relay."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (y + 32, m, g)
+
+def _svg_new_wide():
+    L, R, BW, BH = 28, 462, 230, 56
+    ax1, ax2, rcx = L + BW, R, R + BW / 2
+    m = _amark('ah-new', _DIMLINE) + _amark('ah-new-a', _ACCENT) + _amark('ah-new-d', _DASH)
+    g = _atitle(28, 'New Architecture (2026)', 'Browser-native and backward compatible')
+    g += _lane(28, 74, '1  DIRECTORY')
+    g += _abox(L, 86, BW, BH, 'XPilot Web 0.5', 'TS/HTML5 · modern clients', _ACCENT)
+    g += _abox(R, 86, BW, BH, 'meta2.xpilot.org', 'Worker + SQLite Durable Object', _ACCENT)
+    g += _harr(ax1, ax2, 114, 'HTTPS GET', '/v1/servers.json', _ACCENT, 'ah-new-a')
+    g += _varr(rcx, 142, 194, 'compat bridge', 'until the end of 2027', _DASH, 'ah-new-d', True)
+    g += _abox(R, 194, BW, BH, 'meta.xpilot.org', 'TCP 4401 · UDP 5500', _MUTE)
+    g += _lane(28, 274, '2  DIRECT PATH')
+    g += _abox(L, 286, BW, BH, 'XPilot Web 0.5', 'TS/HTML5 Canvas', _ACCENT)
+    g += _abox(R, 286, BW, BH, 'xpilot-edge', 'Rust sidecar', _ACCENT)
+    g += _harr(ax1, ax2, 314, 'WebTransport / WSS', 'QUIC · pinned 13-day cert', _ACCENT, 'ah-new-a')
+    g += _varr(rcx, 342, 394, '127.0.0.1 UDP', 'zero C/C++ changes', _ACCENT, 'ah-new-a')
+    g += _abox(R, 394, BW, BH, 'xpilots', 'unchanged game server', _INK)
+    g += _lane(28, 474, '3  LEGACY FALLBACK')
+    g += _abox(L, 486, BW, BH, 'XPilot Web 0.5', 'TS/HTML5 Canvas', _ACCENT)
+    g += _abox(R, 486, BW, BH, 'Unpatched servers', 'community · Raw UDP', _MUTE)
+    g += _harr(ax1, ax2, 514, 'UDP-Relay', 'play.xpilot.org', _DASH, 'ah-new-d', True)
+    g += '<text x="28" y="570" font-size="11.5" fill="#8e99ad">Linux/WASM clients (Classic, NG, BloodsPilot) also join from the lobby, via unkernel.</text>'
+    return '<svg class="arch-wide" viewBox="0 0 720 592" width="100%%" role="img" aria-label="New XPilot architecture in 2026: XPilot Web talks HTTPS to meta2.xpilot.org, WebTransport or WebSocket through xpilot-edge to xpilots, and UDP-Relay to unpatched servers. A compatibility bridge keeps classic meta.xpilot.org running until the end of 2027."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (m, g)
+
+def _svg_new_narrow():
+    X, W, H, CX, X2 = 16, 288, 58, 160, 304
+    m = _amark('ah-new-m', _DIMLINE) + _amark('ah-new-m-a', _ACCENT) + _amark('ah-new-m-d', _DASH)
+    g = _mtitle(16, 'New Architecture (2026)', 'Browser-native and backward compatible', X2)
+    y = 72
+    g += _lane(16, y, '1  DIRECTORY'); y += 12
+    g += _abox(X, y, W, H, 'XPilot Web 0.5', 'TS/HTML5 · modern clients', _ACCENT, ts=13, ss=11.5, ty=24, sy=42)
+    g += _varr_gap(CX, y + H, y + H + 64, 'HTTPS GET', '/v1/servers.json', _ACCENT, 'ah-new-m-a'); y += H + 64
+    g += _abox(X, y, W, H, 'meta2.xpilot.org', 'Worker + SQLite Durable Object', _ACCENT, ts=13, ss=11.5, ty=24, sy=42)
+    g += _varr_gap(CX, y + H, y + H + 72, 'compat bridge', 'until the end of 2027', _DASH, 'ah-new-m-d', True); y += H + 72
+    g += _abox(X, y, W, H, 'meta.xpilot.org', 'TCP 4401 · UDP 5500', _MUTE, ts=13, ss=11.5, ty=24, sy=42); y += H + 28
+    g += _lane(16, y, '2  DIRECT PATH'); y += 12
+    g += _abox(X, y, W, H, 'XPilot Web 0.5', 'TS/HTML5 Canvas', _ACCENT, ts=13, ss=11.5, ty=24, sy=42)
+    g += _varr_gap(CX, y + H, y + H + 72, 'WebTransport / WSS', 'QUIC · pinned 13-day cert', _ACCENT, 'ah-new-m-a'); y += H + 72
+    g += _abox(X, y, W, H, 'xpilot-edge', 'Rust sidecar', _ACCENT, ts=13, ss=11.5, ty=24, sy=42)
+    g += _varr_gap(CX, y + H, y + H + 64, '127.0.0.1 UDP', 'zero C/C++ changes', _ACCENT, 'ah-new-m-a'); y += H + 64
+    g += _abox(X, y, W, H, 'xpilots', 'unchanged game server', _INK, ts=13, ss=11.5, ty=24, sy=42); y += H + 28
+    g += _lane(16, y, '3  LEGACY FALLBACK'); y += 12
+    g += _abox(X, y, W, H, 'XPilot Web 0.5', 'TS/HTML5 Canvas', _ACCENT, ts=13, ss=11.5, ty=24, sy=42)
+    g += _varr_gap(CX, y + H, y + H + 64, 'UDP-Relay', 'play.xpilot.org', _DASH, 'ah-new-m-d', True); y += H + 64
+    g += _abox(X, y, W, H, 'Unpatched servers', 'community · Raw UDP', _MUTE, ts=13, ss=11.5, ty=24, sy=42); y += H + 28
+    g += '<text x="16" y="%s" font-size="12" fill="#8e99ad">Linux/WASM clients (Classic, NG,</text>' % y
+    g += '<text x="16" y="%s" font-size="12" fill="#8e99ad">BloodsPilot) also join via unkernel.</text>' % (y + 16)
+    return '<svg class="arch-narrow" viewBox="0 0 320 %d" width="100%%" role="img" aria-label="New XPilot architecture in 2026: XPilot Web talks HTTPS to meta2.xpilot.org, WebTransport or WebSocket through xpilot-edge to xpilots, and UDP-Relay to unpatched servers. A compatibility bridge keeps classic meta.xpilot.org running until the end of 2027."><defs>%s</defs><g font-family="Inter,Arial,sans-serif">%s</g></svg>' % (y + 32, m, g)
+
+SVG_ARCH = (
+    '<div class="archs">'
+    '<figure class="viz">' + _svg_old_wide() + _svg_old_narrow() +
+    '<figcaption>How desktop clients found servers and talked raw UDP, 1992–2025.</figcaption></figure>'
+    '<figure class="viz">' + _svg_new_wide() + _svg_new_narrow() +
+    '<figcaption>Browser clients, WebTransport, the HTTPS meta, and the classic compatibility path, 2026.</figcaption></figure>'
+    '</div>'
+)
+
 PQ_ORIGIN = '<blockquote class="pq"><p>Really good games, like XPilot, are still around after decades.</p><cite>The XPilot Classic identity guide, 2010</cite></blockquote>'
 PQ_KOGI = '<blockquote class="pq"><p>It is a pity that the earlier tournaments have evolved into a two-horse race.</p><cite>Kogi (Knut Martinsen), 1998</cite></blockquote>'
 def RB(h, body): return '<div class="rb"><h4>%s</h4>%s</div>' % (h, body)
@@ -60,7 +216,7 @@ META = {
    rail=RB('Quick facts', FACTS([('Born', '1991'), ('Platform', 'Unix, X11'), ('Last classic', '4.5.5, 2010')])) + RB('Contact', LINKS(['<a class="xl" href="mailto:maintainers@xpilot.org">maintainers@xpilot.org</a>'])) + RB('Jump to', JC('xp-story', 'Origin story', 'how it began') + JC('xp-updates', 'Updates', 'news archive'))),
  'modern': dict(
    intro='',
-   hero='',
+   hero=SVG_ARCH,
    arch=[],
    rail=RB('Quick facts', FACTS([('Client', 'XPilot Web 0.5'), ('Transport', 'WebTransport'), ('Meta', 'meta2.xpilot.org')])) + RB('Play and source', LINKS([X('https://play.xpilot.org/', 'play.xpilot.org'), X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web'), X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge'), X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta'), IN('Protocol specs', 'xp-protocols')])) + RB('Jump to', JC('xp-web', 'XPilot Web', 'native browser client') + JC('xp-transport', 'WebTransport', 'and UDP-Relay') + JC('xp-https-meta', 'HTTPS meta', 'meta2.xpilot.org') + JC('xp-unkernel', 'Linux clients', 'in the browser'))),
 }
@@ -146,7 +302,7 @@ development = page('development', 'Development', 'Source code, servers, and the 
   P('New clients and servers can talk to the directory over HTTPS, and browsers can join a game over WebTransport (with a WebSocket fallback) instead of raw UDP. A client that tries both meta.xpilot.org and meta2.xpilot.org does not need an update when raw UDP meta is retired.') +
   P('The specifications:') +
   LINKS([
-    X('https://github.com/xpilot-org/xpilot-meta/blob/main/docs/HTTPS-API.md', 'HTTPS Meta API v1') + ' — live directory at meta2.xpilot.org, the meta / meta2 failover contract, and the 3–6 month UDP end-of-life plan',
+    X('https://github.com/xpilot-org/xpilot-meta/blob/main/docs/HTTPS-API.md', 'HTTPS Meta API v1') + ' — live directory at meta2.xpilot.org, the meta / meta2 failover contract, and the plan to retire raw UDP meta by the end of 2027',
     X('https://github.com/xpilot-org/xpilot-edge/blob/main/docs/TRANSPORT-PROTOCOL.md', 'WebTransport and WebSocket transport') + ' — xpilot-edge framing, serverCertificateHashes, and the fallback order (WebTransport, then direct WSS, then the legacy gateway)',
   ]) +
   H2('xp-forks', 'Development lines', 'Forks and ports') +
@@ -208,7 +364,7 @@ news = [
   ('1 December 2026', 'XPilot Web 0.5, direct WebTransport, and a new HTTPS meta server', '',
    '<p>' + LOB('play.xpilot.org') + ' now runs <b>XPilot Web 0.5</b> (' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + '): a native TypeScript and Canvas client that speaks both the Classic 4.5.5 and XPilot NG/TNG wire protocols at 50–60&nbsp;Hz, with neon glow, procedural textures and HiDPI cached-tile rendering. The Join dropdown also offers in-browser WASM builds of the classic Linux clients — XPilot NG 4.7.3, Classic 4.5.5 and BloodsPilot 1.4.0 — running on ' + X('https://github.com/pithings/unkernel', 'unkernel') + ' (Linux in WebAssembly).</p>'
    '<p><b>Direct WebTransport</b> comes from ' + X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge') + ', an open-source Rust sidecar co-located with xpilots. It terminates WebTransport (unreliable QUIC datagrams) and WebSocket, uses auto-rotating 13-day pinned ECDSA certificates (no domain or CA required), and bridges loopback UDP — with no changes to the C/C++ server. Servers that have not deployed xpilot-edge stay playable through the UDP-Relay at play.xpilot.org.</p>'
-   '<p>The new <b>HTTPS meta server</b>, ' + X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + ', is an open-source Rust rewrite running as a stateful Cloudflare Worker with a SQLite Durable Object. The directory is at ' + X('https://meta2.xpilot.org/v1/servers.json', 'meta2.xpilot.org/v1/servers.json') + '. A compatibility bridge keeps the classic meta.xpilot.org service (UDP 5500 / TCP 4401) running during a 3–6 month transition.</p>'
+   '<p>The new <b>HTTPS meta server</b>, ' + X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + ', is an open-source Rust rewrite running as a stateful Cloudflare Worker with a SQLite Durable Object. The directory is at ' + X('https://meta2.xpilot.org/v1/servers.json', 'meta2.xpilot.org/v1/servers.json') + '. A compatibility bridge keeps the classic meta.xpilot.org service (UDP 5500 / TCP 4401) running until the end of 2027.</p>'
    '<p>Formal ' + IN('HTTPS Meta API v1 and WebTransport specifications', 'xp-protocols') + ' are published, Classic 4.5.5 source is at ' + X('https://github.com/xpilot-org/xpilot', 'github.com/xpilot-org/xpilot') + ', and reproducible Classic 4.5.5 and TNG Docker images from ' + X('https://github.com/xpilot-org/xpilot-servers', 'xpilot-servers') + ' are live on game1.xpilot.org. A longer account is in ' + IN('How is this possible?', 'pg-modern') + '.</p>'),
   ('November 2026', 'XPilot is back online', '', 'XPilot is back online: meta.xpilot.org and meta2.xpilot.org list running games again, and you can ' + LOB('play from the browser') + '. ' + X('https://github.com/xpilot-org/xpilot/releases/latest', 'XPilot Classic 4.5.5') + ' is on ' + X('https://github.com/xpilot-org/xpilot', 'GitHub') + ', with Linux builds (x86_64 and ARM64) and source.'),
   ('January 2010', 'XPilot Classic 4.5.5 released', 'release_4.5.5.jpg', 'This release reflects the changed IP of the meta servers. ' + X('https://github.com/xpilot-org/xpilot/releases/latest', 'Download') + '.'),
@@ -247,7 +403,7 @@ modern = page('modern', 'How is this possible?', 'XPilot in 2026: a native brows
   P('Browsers cannot send raw UDP, which is how XPilot has always talked to a server. Direct <b>WebTransport</b> comes from ' + X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge') + ', a small open-source Rust sidecar that sits next to xpilots. It terminates WebTransport (unreliable QUIC datagrams) and WebSocket, uses auto-rotating 13-day pinned ECDSA certificates (no domain or CA required), and bridges the game to xpilots over loopback UDP — with no changes to the C/C++ server.') +
   P('Servers that have not deployed xpilot-edge stay playable automatically through the <b>UDP-Relay</b> at play.xpilot.org. In the client, the status line spells out the path you are on: WebTransport, WebSocket, or UDP-Relay.') +
   H2('xp-https-meta', 'The HTTPS meta server') +
-  P('The new <b>HTTPS meta server</b>, ' + X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + ', is an open-source Rust rewrite running as a stateful Cloudflare Worker with a SQLite Durable Object. The live directory is at ' + X('https://meta2.xpilot.org/v1/servers.json', 'meta2.xpilot.org/v1/servers.json') + '. A compatibility bridge keeps the classic meta.xpilot.org service (UDP 5500 / TCP 4401) running, untouched, during a 3–6 month sunset, so existing desktop clients and community servers keep working.') +
+  P('The new <b>HTTPS meta server</b>, ' + X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + ', is an open-source Rust rewrite running as a stateful Cloudflare Worker with a SQLite Durable Object. The live directory is at ' + X('https://meta2.xpilot.org/v1/servers.json', 'meta2.xpilot.org/v1/servers.json') + '. A compatibility bridge keeps the classic meta.xpilot.org service (UDP 5500 / TCP 4401) running, untouched, until the end of 2027, so existing desktop clients and community servers keep working.') +
   H2('xp-unkernel', 'Original Linux clients in the browser') +
   P('The Join menu also offers the unmodified Classic 4.5.5, XPilot NG 4.7.3 and BloodsPilot 1.4.0 Linux binaries, running in WebAssembly via ' + X('https://github.com/pithings/unkernel', 'unkernel') + ' (Linux in the page). They are the real X11 clients, for the days you want the original feel, or a server the web client does not yet cover.') +
   H2('xp-repos', 'Source, specs and servers') +
