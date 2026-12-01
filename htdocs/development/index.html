@@ -489,6 +489,25 @@ a.xl:hover,.xl:hover{color:#bdf0ff;text-decoration-color:#bdf0ff}
 .oleg{display:none !important}
 a.stage{display:block;color:inherit;text-decoration:none}
 .srv .city{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:#8e99ad}
+.srv tr.ghead,.srv tr.ghead:hover,.srv tr.ghead:focus-visible{background:transparent;cursor:default}
+.srv tr.ghead th{padding:16px 0 0;border-bottom:0;font-weight:inherit;text-transform:none;letter-spacing:0;color:inherit}
+.srv tr.ghead:first-child th{padding-top:10px}
+.srv tr.ghead a{display:flex;align-items:baseline;gap:10px;padding:8px 12px;background:#0c151c;border:1px solid #1a2833;border-left:3px solid #67d4ff;border-radius:4px;text-decoration:none;color:#8fdcff}
+.srv tr.ghead a:hover{background:#101820;color:#d8f5ff}
+.srv .gn{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#8fdcff}
+.srv .gv{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:#8e99ad}
+.srv .cnt{margin-left:auto;font-size:12px;font-weight:600;color:#8fdcff;font-variant-numeric:tabular-nums}
+.srv tr.erow td{border-bottom:1px solid #141a26;color:#8e99ad;font-size:13.5px;padding:12px 16px 12px 15px}
+.srv .jb{display:inline-flex;align-items:center;justify-content:flex-end;position:relative;vertical-align:middle}
+.srv .jb .join{width:78px;min-width:78px}
+.srv .jb .join.tog{width:28px;min-width:28px;margin-left:4px;padding:0;background:transparent;color:#8fdcff;border-color:rgba(103,212,255,.55)}
+.srv .jb .join.tog:hover,.srv tr.row:hover .join.tog{background:rgba(103,212,255,.14);border-color:#bdf0ff;color:#e6f8ff;box-shadow:none}
+.srv .menu{position:absolute;right:0;top:calc(100% + 4px);z-index:8;min-width:13em;display:flex;flex-direction:column;padding:4px;background:#0b0d12;border:1px solid #2a3242;border-radius:8px;box-shadow:0 .4em 1.2em #000d}
+.srv .menu[hidden]{display:none !important}
+.srv .menu .mi{display:block;padding:.4em .8em;color:#eef2f8;text-decoration:none;border-radius:5px;font-size:13px;white-space:nowrap;text-align:left}
+.srv .menu .mi small{color:#8e99ad;margin-left:.4em}
+.srv .menu .mi:hover{background:#67d4ff;color:#04121a}
+.srv .menu .mi:hover small{color:#04121a}
 /* Reclaim the 44px oleg footer so the CRT can be taller */
 .split{padding:24px 64px 52px}
 .split .monitor{width:min(620px,calc(100vw - 600px),calc((min(100vh,960px) - 126px) * 1.14))}
@@ -1343,62 +1362,162 @@ function mount(root) {
         listnote.textContent = text;
         listnote.classList.toggle("err", !!err);
     }
+    const CLIENT_NAME = { classic: "classic 4.5.5", ng: "XPilot NG", bp: "BloodsPilot" };
+    const GROUPS = [
+        { id: "classic", name: "Classic", ver: "4.5.x", hash: "classic" },
+        { id: "ng", name: "NG / TNG", ver: "4.7.x · 5.x", hash: "ng" },
+        { id: "bloods", name: "BloodsPilot", ver: "", hash: "bloodspilot" },
+        { id: "io", name: "xpilot.io", ver: "separate game", hash: "xpilot-io" }
+    ];
+    function closeMenus(except) {
+        for (const m of qa(".srv .menu")) {
+            if (m === except)
+                continue;
+            m.setAttribute("hidden", "");
+            const tog = m.previousElementSibling;
+            if (tog)
+                tog.setAttribute("aria-expanded", "false");
+        }
+    }
+    function addHead(name, ver, cnt, hash) {
+        const tr = el("tr", "ghead");
+        const th = document.createElement("th");
+        th.colSpan = 5;
+        th.scope = "colgroup";
+        const a = document.createElement("a");
+        a.href = "/gameplay/#" + hash;
+        a.setAttribute("data-go", "inner");
+        a.setAttribute("data-anchor", hash);
+        const gn = el("span", "gn", name), gv = ver ? el("span", "gv", ver) : null, gc = el("span", "cnt", cnt);
+        a.appendChild(gn);
+        if (gv)
+            a.appendChild(gv);
+        a.appendChild(gc);
+        th.appendChild(a);
+        tr.appendChild(th);
+        tbody.appendChild(tr);
+    }
+    function addJoin(c5, s) {
+        const cls = clientsFor(s.ver), cl = cls[0] || "classic";
+        const a = document.createElement("a");
+        a.className = "join";
+        a.href = playHref(s, cl);
+        a.textContent = "Join";
+        a.rel = "noopener";
+        a.onclick = (e) => { e.stopPropagation(); };
+        if (cls.length < 2) {
+            c5.appendChild(a);
+            return;
+        }
+        const wrap = el("span", "jb");
+        const tog = document.createElement("button");
+        tog.className = "join tog";
+        tog.type = "button";
+        tog.setAttribute("aria-haspopup", "menu");
+        tog.setAttribute("aria-expanded", "false");
+        tog.setAttribute("aria-label", "Other clients for " + s.map);
+        tog.textContent = "▾";
+        const menu = el("div", "menu");
+        menu.setAttribute("role", "menu");
+        menu.hidden = true;
+        for (const c of cls) {
+            const mi = document.createElement("a");
+            mi.className = "mi";
+            mi.href = playHref(s, c);
+            mi.rel = "noopener";
+            mi.setAttribute("role", "menuitem");
+            mi.appendChild(document.createTextNode(CLIENT_NAME[c] || c));
+            if (c === cl) {
+                const sm = document.createElement("small");
+                sm.textContent = "default";
+                mi.appendChild(document.createTextNode(" "));
+                mi.appendChild(sm);
+            }
+            mi.onclick = (e) => { e.stopPropagation(); };
+            menu.appendChild(mi);
+        }
+        tog.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const open = menu.hidden;
+            closeMenus(menu);
+            menu.hidden = !open;
+            tog.setAttribute("aria-expanded", String(open));
+        };
+        wrap.appendChild(a);
+        wrap.appendChild(tog);
+        wrap.appendChild(menu);
+        c5.appendChild(wrap);
+    }
+    function addServerRow(s) {
+        const full = s.max > 0 && s.pl >= s.max, empty = s.pl === 0;
+        const tr = el("tr", "row" + (empty ? " empty" : ""));
+        tr.tabIndex = 0;
+        const c1 = el("td", "c-srv");
+        c1.appendChild(el("span", "host", s.host + (s.port ? ":" + s.port : "")));
+        c1.appendChild(el("span", "map", s.map));
+        if (s.city)
+            c1.appendChild(el("span", "city", s.city));
+        const c3 = el("td", "c-pl");
+        c3.appendChild(el("span", "dot" + (empty ? " off" : "")));
+        c3.appendChild(document.createTextNode(s.pl + " / " + (s.max || "–")));
+        if (full)
+            c3.appendChild(el("span", "full", "full"));
+        const c4 = el("td", "c-ping", s.ping != null ? s.ping + " ms" : "–");
+        const c5 = el("td", "c-join");
+        addJoin(c5, s);
+        [c1, el("td", "c-ver", s.ver), c3, c4, c5].forEach((c) => { tr.appendChild(c); });
+        tr.onclick = (e) => {
+            const t = e.target;
+            if (t.closest("a, button, .menu"))
+                return;
+            window.location.href = playHref(s);
+        };
+        tr.onkeydown = (e) => { if (e.key === "Enter")
+            window.location.href = playHref(s); };
+        tbody.appendChild(tr);
+    }
     function rows() {
+        closeMenus();
         while (tbody.firstChild)
             tbody.removeChild(tbody.firstChild);
         let n = 0;
-        for (const s of servers) {
-            if (filter !== "all" && s.fam !== filter)
+        for (const g of GROUPS) {
+            if (filter !== "all" && filter !== g.id)
                 continue;
-            n++;
-            const full = s.max > 0 && s.pl >= s.max, empty = s.pl === 0;
-            const tr = el("tr", "row" + (empty ? " empty" : ""));
-            tr.tabIndex = 0;
-            const c1 = el("td", "c-srv");
-            c1.appendChild(el("span", "host", s.host + (s.port ? ":" + s.port : "")));
-            c1.appendChild(el("span", "map", s.map));
-            if (s.city)
-                c1.appendChild(el("span", "city", s.city));
-            const c3 = el("td", "c-pl");
-            c3.appendChild(el("span", "dot" + (empty ? " off" : "")));
-            c3.appendChild(document.createTextNode(s.pl + " / " + (s.max || "–")));
-            if (full)
-                c3.appendChild(el("span", "full", "full"));
-            const c4 = el("td", "c-ping", s.ping != null ? s.ping + " ms" : "–");
-            const c5 = el("td", "c-join");
-            const a = document.createElement("a");
-            a.className = "join";
-            a.href = playHref(s);
-            a.textContent = "Join";
-            a.rel = "noopener";
-            a.onclick = (e) => { e.stopPropagation(); };
-            c5.appendChild(a);
-            [c1, el("td", "c-ver", s.ver), c3, c4, c5].forEach((c) => { tr.appendChild(c); });
-            tr.onclick = (e) => {
-                const t = e.target;
-                if (t.closest("a"))
-                    return;
-                window.location.href = playHref(s);
-            };
-            tr.onkeydown = (e) => { if (e.key === "Enter")
-                window.location.href = playHref(s); };
-            tbody.appendChild(tr);
-        }
-        if (filter === "all" || filter === "io") {
-            const tr = el("tr", "row io");
-            const c1 = el("td", "c-srv");
-            c1.appendChild(el("span", "host", "xpilot.io"));
-            c1.appendChild(el("span", "map", "Standalone Rust remake — its own servers, 60 Hz, no power-ups"));
-            const c5 = el("td", "c-join");
-            const a = document.createElement("a");
-            a.className = "join";
-            a.href = IO;
-            a.target = "_blank";
-            a.rel = "noopener";
-            a.textContent = "Open";
-            c5.appendChild(a);
-            [c1, el("td", "c-ver", "xpilot.io"), el("td", "c-pl", ""), el("td", "c-ping", ""), c5].forEach((c) => { tr.appendChild(c); });
-            tbody.appendChild(tr);
+            if (g.id === "io") {
+                addHead(g.name, g.ver, "", g.hash);
+                const tr = el("tr", "row io");
+                const c1 = el("td", "c-srv");
+                c1.appendChild(el("span", "host", "xpilot.io"));
+                c1.appendChild(el("span", "map", "Standalone Rust remake — its own servers, 60 Hz, no power-ups"));
+                const c5 = el("td", "c-join");
+                const a = document.createElement("a");
+                a.className = "join";
+                a.href = IO;
+                a.target = "_blank";
+                a.rel = "noopener";
+                a.textContent = "Open";
+                c5.appendChild(a);
+                [c1, el("td", "c-ver", "xpilot.io"), el("td", "c-pl", ""), el("td", "c-ping", ""), c5].forEach((c) => { tr.appendChild(c); });
+                tbody.appendChild(tr);
+                continue;
+            }
+            const list = servers.filter((s) => s.fam === g.id);
+            n += list.length;
+            addHead(g.name, g.ver, list.length + " online", g.hash);
+            if (!list.length) {
+                const tr = el("tr", "erow");
+                const td = document.createElement("td");
+                td.colSpan = 5;
+                td.textContent = g.id === "bloods" ? "No BloodsPilot servers online." : "None answering right now.";
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+            }
+            else {
+                for (const s of list)
+                    addServerRow(s);
+            }
         }
         const meta = q(".obar .og-lobby .meta");
         if (meta)
@@ -1706,6 +1825,8 @@ function mount(root) {
         if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
             return;
         const t = e.target;
+        if (!t.closest(".jb"))
+            closeMenus();
         const goEl = t.closest("[data-go]");
         if (goEl && root.contains(goEl)) {
             e.preventDefault();

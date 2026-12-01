@@ -489,6 +489,25 @@ a.xl:hover,.xl:hover{color:#bdf0ff;text-decoration-color:#bdf0ff}
 .oleg{display:none !important}
 a.stage{display:block;color:inherit;text-decoration:none}
 .srv .city{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:#8e99ad}
+.srv tr.ghead,.srv tr.ghead:hover,.srv tr.ghead:focus-visible{background:transparent;cursor:default}
+.srv tr.ghead th{padding:16px 0 0;border-bottom:0;font-weight:inherit;text-transform:none;letter-spacing:0;color:inherit}
+.srv tr.ghead:first-child th{padding-top:10px}
+.srv tr.ghead a{display:flex;align-items:baseline;gap:10px;padding:8px 12px;background:#0c151c;border:1px solid #1a2833;border-left:3px solid #67d4ff;border-radius:4px;text-decoration:none;color:#8fdcff}
+.srv tr.ghead a:hover{background:#101820;color:#d8f5ff}
+.srv .gn{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#8fdcff}
+.srv .gv{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:#8e99ad}
+.srv .cnt{margin-left:auto;font-size:12px;font-weight:600;color:#8fdcff;font-variant-numeric:tabular-nums}
+.srv tr.erow td{border-bottom:1px solid #141a26;color:#8e99ad;font-size:13.5px;padding:12px 16px 12px 15px}
+.srv .jb{display:inline-flex;align-items:center;justify-content:flex-end;position:relative;vertical-align:middle}
+.srv .jb .join{width:78px;min-width:78px}
+.srv .jb .join.tog{width:28px;min-width:28px;margin-left:4px;padding:0;background:transparent;color:#8fdcff;border-color:rgba(103,212,255,.55)}
+.srv .jb .join.tog:hover,.srv tr.row:hover .join.tog{background:rgba(103,212,255,.14);border-color:#bdf0ff;color:#e6f8ff;box-shadow:none}
+.srv .menu{position:absolute;right:0;top:calc(100% + 4px);z-index:8;min-width:13em;display:flex;flex-direction:column;padding:4px;background:#0b0d12;border:1px solid #2a3242;border-radius:8px;box-shadow:0 .4em 1.2em #000d}
+.srv .menu[hidden]{display:none !important}
+.srv .menu .mi{display:block;padding:.4em .8em;color:#eef2f8;text-decoration:none;border-radius:5px;font-size:13px;white-space:nowrap;text-align:left}
+.srv .menu .mi small{color:#8e99ad;margin-left:.4em}
+.srv .menu .mi:hover{background:#67d4ff;color:#04121a}
+.srv .menu .mi:hover small{color:#04121a}
 /* Reclaim the 44px oleg footer so the CRT can be taller */
 .split{padding:24px 64px 52px}
 .split .monitor{width:min(620px,calc(100vw - 600px),calc((min(100vh,960px) - 126px) * 1.14))}

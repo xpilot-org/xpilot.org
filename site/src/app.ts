@@ -84,41 +84,102 @@ function mount(root: HTMLElement): () => void {
     listnote.textContent = text;
     listnote.classList.toggle("err", !!err);
   }
+  const CLIENT_NAME: Record<string, string> = { classic: "classic 4.5.5", ng: "XPilot NG", bp: "BloodsPilot" };
+  const GROUPS: { id: Fam; name: string; ver: string; hash: string }[] = [
+    { id: "classic", name: "Classic", ver: "4.5.x", hash: "classic" },
+    { id: "ng", name: "NG / TNG", ver: "4.7.x · 5.x", hash: "ng" },
+    { id: "bloods", name: "BloodsPilot", ver: "", hash: "bloodspilot" },
+    { id: "io", name: "xpilot.io", ver: "separate game", hash: "xpilot-io" }
+  ];
+  function closeMenus(except?: HTMLElement | null): void {
+    for (const m of qa(".srv .menu")) {
+      if (m === except) continue;
+      m.setAttribute("hidden", "");
+      const tog = m.previousElementSibling as HTMLElement | null;
+      if (tog) tog.setAttribute("aria-expanded", "false");
+    }
+  }
+  function addHead(name: string, ver: string, cnt: string, hash: string): void {
+    const tr = el("tr", "ghead");
+    const th = document.createElement("th"); th.colSpan = 5; th.scope = "colgroup";
+    const a = document.createElement("a");
+    a.href = "/gameplay/#" + hash; a.setAttribute("data-go", "inner"); a.setAttribute("data-anchor", hash);
+    const gn = el("span", "gn", name), gv = ver ? el("span", "gv", ver) : null, gc = el("span", "cnt", cnt);
+    a.appendChild(gn); if (gv) a.appendChild(gv); a.appendChild(gc);
+    th.appendChild(a); tr.appendChild(th); tbody.appendChild(tr);
+  }
+  function addJoin(c5: HTMLElement, s: Srv): void {
+    const cls = clientsFor(s.ver), cl = cls[0] || "classic";
+    const a = document.createElement("a");
+    a.className = "join"; a.href = playHref(s, cl); a.textContent = "Join"; a.rel = "noopener";
+    a.onclick = (e: MouseEvent): void => { e.stopPropagation(); };
+    if (cls.length < 2) { c5.appendChild(a); return; }
+    const wrap = el("span", "jb");
+    const tog = document.createElement("button");
+    tog.className = "join tog"; tog.type = "button";
+    tog.setAttribute("aria-haspopup", "menu"); tog.setAttribute("aria-expanded", "false");
+    tog.setAttribute("aria-label", "Other clients for " + s.map); tog.textContent = "▾";
+    const menu = el("div", "menu"); menu.setAttribute("role", "menu"); menu.hidden = true;
+    for (const c of cls) {
+      const mi = document.createElement("a");
+      mi.className = "mi"; mi.href = playHref(s, c); mi.rel = "noopener"; mi.setAttribute("role", "menuitem");
+      mi.appendChild(document.createTextNode(CLIENT_NAME[c] || c));
+      if (c === cl) { const sm = document.createElement("small"); sm.textContent = "default"; mi.appendChild(document.createTextNode(" ")); mi.appendChild(sm); }
+      mi.onclick = (e: MouseEvent): void => { e.stopPropagation(); };
+      menu.appendChild(mi);
+    }
+    tog.onclick = (e: MouseEvent): void => {
+      e.preventDefault(); e.stopPropagation();
+      const open = menu.hidden; closeMenus(menu); menu.hidden = !open; tog.setAttribute("aria-expanded", String(open));
+    };
+    wrap.appendChild(a); wrap.appendChild(tog); wrap.appendChild(menu); c5.appendChild(wrap);
+  }
+  function addServerRow(s: Srv): void {
+    const full = s.max > 0 && s.pl >= s.max, empty = s.pl === 0;
+    const tr = el("tr", "row" + (empty ? " empty" : "")); tr.tabIndex = 0;
+    const c1 = el("td", "c-srv"); c1.appendChild(el("span", "host", s.host + (s.port ? ":" + s.port : ""))); c1.appendChild(el("span", "map", s.map));
+    if (s.city) c1.appendChild(el("span", "city", s.city));
+    const c3 = el("td", "c-pl"); c3.appendChild(el("span", "dot" + (empty ? " off" : ""))); c3.appendChild(document.createTextNode(s.pl + " / " + (s.max || "–")));
+    if (full) c3.appendChild(el("span", "full", "full"));
+    const c4 = el("td", "c-ping", s.ping != null ? s.ping + " ms" : "–");
+    const c5 = el("td", "c-join"); addJoin(c5, s);
+    [c1, el("td", "c-ver", s.ver), c3, c4, c5].forEach((c: HTMLElement): void => { tr.appendChild(c); });
+    tr.onclick = (e: MouseEvent): void => {
+      const t = e.target as HTMLElement;
+      if (t.closest("a, button, .menu")) return;
+      window.location.href = playHref(s);
+    };
+    tr.onkeydown = (e: KeyboardEvent): void => { if (e.key === "Enter") window.location.href = playHref(s); };
+    tbody.appendChild(tr);
+  }
   function rows(): void {
+    closeMenus();
     while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
     let n = 0;
-    for (const s of servers) {
-      if (filter !== "all" && s.fam !== filter) continue;
-      n++;
-      const full = s.max > 0 && s.pl >= s.max, empty = s.pl === 0;
-      const tr = el("tr", "row" + (empty ? " empty" : "")); tr.tabIndex = 0;
-      const c1 = el("td", "c-srv"); c1.appendChild(el("span", "host", s.host + (s.port ? ":" + s.port : ""))); c1.appendChild(el("span", "map", s.map));
-      if (s.city) c1.appendChild(el("span", "city", s.city));
-      const c3 = el("td", "c-pl"); c3.appendChild(el("span", "dot" + (empty ? " off" : ""))); c3.appendChild(document.createTextNode(s.pl + " / " + (s.max || "–")));
-      if (full) c3.appendChild(el("span", "full", "full"));
-      const c4 = el("td", "c-ping", s.ping != null ? s.ping + " ms" : "–");
-      const c5 = el("td", "c-join");
-      const a = document.createElement("a");
-      a.className = "join"; a.href = playHref(s); a.textContent = "Join";
-      a.rel = "noopener"; a.onclick = (e: MouseEvent): void => { e.stopPropagation(); };
-      c5.appendChild(a);
-      [c1, el("td", "c-ver", s.ver), c3, c4, c5].forEach((c: HTMLElement): void => { tr.appendChild(c); });
-      tr.onclick = (e: MouseEvent): void => {
-        const t = e.target as HTMLElement;
-        if (t.closest("a")) return;
-        window.location.href = playHref(s);
-      };
-      tr.onkeydown = (e: KeyboardEvent): void => { if (e.key === "Enter") window.location.href = playHref(s); };
-      tbody.appendChild(tr);
-    }
-    if (filter === "all" || filter === "io") {
-      const tr = el("tr", "row io");
-      const c1 = el("td", "c-srv"); c1.appendChild(el("span", "host", "xpilot.io")); c1.appendChild(el("span", "map", "Standalone Rust remake — its own servers, 60 Hz, no power-ups"));
-      const c5 = el("td", "c-join");
-      const a = document.createElement("a"); a.className = "join"; a.href = IO; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open";
-      c5.appendChild(a);
-      [c1, el("td", "c-ver", "xpilot.io"), el("td", "c-pl", ""), el("td", "c-ping", ""), c5].forEach((c: HTMLElement): void => { tr.appendChild(c); });
-      tbody.appendChild(tr);
+    for (const g of GROUPS) {
+      if (filter !== "all" && filter !== g.id) continue;
+      if (g.id === "io") {
+        addHead(g.name, g.ver, "", g.hash);
+        const tr = el("tr", "row io");
+        const c1 = el("td", "c-srv"); c1.appendChild(el("span", "host", "xpilot.io")); c1.appendChild(el("span", "map", "Standalone Rust remake — its own servers, 60 Hz, no power-ups"));
+        const c5 = el("td", "c-join");
+        const a = document.createElement("a"); a.className = "join"; a.href = IO; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Open";
+        c5.appendChild(a);
+        [c1, el("td", "c-ver", "xpilot.io"), el("td", "c-pl", ""), el("td", "c-ping", ""), c5].forEach((c: HTMLElement): void => { tr.appendChild(c); });
+        tbody.appendChild(tr);
+        continue;
+      }
+      const list = servers.filter((s) => s.fam === g.id);
+      n += list.length;
+      addHead(g.name, g.ver, list.length + " online", g.hash);
+      if (!list.length) {
+        const tr = el("tr", "erow");
+        const td = document.createElement("td"); td.colSpan = 5;
+        td.textContent = g.id === "bloods" ? "No BloodsPilot servers online." : "None answering right now.";
+        tr.appendChild(td); tbody.appendChild(tr);
+      } else {
+        for (const s of list) addServerRow(s);
+      }
     }
     const meta = q(".obar .og-lobby .meta");
     if (meta) meta.textContent = "meta.xpilot.org · " + servers.length + " server" + (servers.length === 1 ? "" : "s");
@@ -345,6 +406,7 @@ function mount(root: HTMLElement): () => void {
   root.addEventListener("click", (e: MouseEvent): void => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const t = e.target as HTMLElement;
+    if (!t.closest(".jb")) closeMenus();
     const goEl = t.closest("[data-go]") as HTMLElement | null;
     if (goEl && root.contains(goEl)) { e.preventDefault(); goFromLink(goEl); return; }
     const a = t.closest("a") as HTMLAnchorElement | null;
