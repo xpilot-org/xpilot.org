@@ -430,6 +430,14 @@ modern = page('modern', 'How is this possible?', 'A native browser client, a new
   H2('xp-transport', 'Direct WebTransport and UDP-Relay') +
   P('Browsers cannot send raw UDP, which is how XPilot has always talked to a server. A modern server can speak <b>WebTransport</b> (unreliable QUIC datagrams) and WebSocket itself, as one binary, with no sidecar. Unchanged legacy servers can sit beside ' + X('https://github.com/xpilot-org/xpilot-edge', 'xpilot-edge') + ', a small open-source Rust sidecar that terminates WebTransport and WebSocket with auto-rotating 13-day pinned ECDSA certificates (no domain or CA required) and bridges the game over loopback UDP, with no changes to the C/C++ server.') +
   P('Servers with neither a built-in transport nor xpilot-edge stay playable through the <b>UDP-Relay</b> at play.xpilot.org. The status line in the client tells you which path you are on: WebTransport, WebSocket, or UDP-Relay.') +
+  '<div class="why reasons">'
+  '<h3>Why WebTransport over WebSocket?</h3>'
+  '<ul>'
+  '<li><b>True UDP-like datagrams.</b> WebSocket runs over TCP, so a single dropped packet stalls every newer frame behind it (head-of-line blocking). WebTransport over QUIC delivers unreliable datagrams, just like classic XPilot UDP.</li>'
+  '<li><b>Self-hosted without a domain or CA.</b> A <code>wss://</code> connection from ' + LOB('play.xpilot.org') + ' needs a publicly trusted domain and CA certificate. WebTransport <code>serverCertificateHashes</code> lets a home server on a raw IP connect directly with a short-lived self-signed cert.</li>'
+  '<li><b>Zero-change server compatibility.</b> The same datagram framing works in front of unmodified Classic 4.5.5, NG, TNG and Infinity servers. xpilot-web still supports WebSocket as a fallback and interop path; full xpilot-infinity-v1 support is on this track.</li>'
+  '</ul>'
+  '</div>' +
   H2('xp-https-meta', 'The HTTPS meta server') +
   P('The <b>HTTPS meta server</b>, ' + X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + ', is an open-source Rust rewrite running as a stateful Cloudflare Worker with a SQLite Durable Object. The live directory is at ' + X('https://meta2.xpilot.org/v1/servers.json', 'meta2.xpilot.org/v1/servers.json') + '. Classic meta.xpilot.org (UDP 5500 / TCP 4401) stays up as a compatibility bridge until the end of 2027.') +
   H2('xp-unkernel', 'Original Linux clients in the browser') +

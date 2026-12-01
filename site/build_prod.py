@@ -559,6 +559,12 @@ def sync_htdocs() -> None:
     assert "optional sidecar" in modern_art
     assert "no sidecar" in modern_art
     assert "two ways in" in modern_art
+    assert "Why WebTransport over WebSocket?" in modern_art
+    assert "head-of-line blocking" in modern_art
+    assert "serverCertificateHashes" in modern_art
+    assert "True UDP-like datagrams" in modern_art
+    assert modern_art.find('id="xp-transport"') < modern_art.find("Why WebTransport over WebSocket?")
+    assert modern_art.find("Why WebTransport over WebSocket?") < modern_art.find('id="xp-https-meta"')
     assert "ship-shape editor" in modern_art
     assert "/development/#xp-forks" in modern_art
     assert "xpilot-infinity-v1" in modern_art
