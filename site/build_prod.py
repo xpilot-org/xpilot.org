@@ -20,7 +20,7 @@ PAGES = [
     ("community", "/community/", "Community — XPilot",
      "The XPilot community: live servers, tournaments from 1994 to 2002, Kogi's guide, and players' pages."),
     ("about", "/about/", "About — XPilot",
-     "The origin of XPilot, its authors, milestones since 1991, the identity guide, and the site news archive."),
+     "The origin of XPilot, its authors, milestones since 1991, and the site news archive."),
 ]
 
 ANCHOR_PAGE = {
@@ -43,10 +43,10 @@ REDIRECTS = [
     ("gaming/bloodsmusic.html", "/gameplay/#xp-bm", False),
     ("gaming/faq.html", "/development/#xp-faq", False),
     ("gaming/recordings.html", "/gameplay/#xp-recordings", False),
-    ("about/identity/index.html", "/about/#xp-identity", False),
+    ("about/identity/index.html", "https://github.com/xpilot-org/xpilot.org/blob/main/docs/identity-guide.md", False),
     ("about/authors.html", "/about/#xp-authors", False),
     ("about/milestones.html", "/about/#xp-milestones", False),
-    ("about/identity.html", "/about/#xp-identity", False),
+    ("about/identity.html", "https://github.com/xpilot-org/xpilot.org/blob/main/docs/identity-guide.md", False),
     ("community/tournament_advice.html", "/community/#xp-advice", False),
     ("community/tournaments.html", "/community/#xp-community", False),
     ("community/daimi.html", "/community/#xp-advice", False),
@@ -222,7 +222,9 @@ def polish_css(s: str) -> str:
     extra = """
 .home .line{display:block !important;margin-top:24px;font-size:17px;line-height:1.45;color:#f1f5f9;font-weight:600;letter-spacing:-0.015em;max-width:36rem}
 .inner.ed .rail{display:none}
-.inner.ed .chip{display:inline-block}
+.inner details.more>summary{list-style:none}
+.inner details.more>summary::-webkit-details-marker{display:none}
+.inner details.more>summary::marker{content:""}
 .listnote{margin:16px 0 0;font-size:13.5px;color:#a3afc2}
 .listnote.err{color:#ffb4b4}
 .listalt{margin:8px 0 0;font-size:13px;color:#8e99ad}
@@ -481,7 +483,14 @@ def sync_htdocs() -> None:
     assert "view-transition-name:xp-play-btn" in home
     assert "view-transition-name:xp-play-btn" in gp
     about = (HTDOCS / "about" / "index.html").read_text()
-    assert "The story of XPilot, the people who built it, and three decades of milestones." in about
+    assert "How XPilot began, who wrote it, and what happened next." in about
+    assert "Identity guide" not in about and "Classic colors" not in about and "colours" not in about
+    assert "https://en.wikipedia.org/wiki/Gravitar" in about and "https://en.wikipedia.org/wiki/Gravity_Force" in about and "Asteroids_(video_game)" in about
+    assert "Bert Gijsbers" in about
+    for pg_ in (home, gp, about):
+        assert 'class="chip' not in pg_ and "Mostly for historical interest" not in pg_ and 'class="rh"' not in pg_
+        assert '<div class="intro">' not in pg_
+        assert "summary::-webkit-details-marker{display:none}" in pg_
     assert "Where XPilot came from, who made it" not in about
     assert "A game first written in 1991" not in about
     assert "Read the origin story and the authors" not in about
