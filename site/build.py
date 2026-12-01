@@ -31,6 +31,10 @@ assert split.count(' data-stage ')==1
 split=split.replace(' data-stage ',' data-stage data-go="lobby" role="button" ')
 split=split.replace('<a class="cta big" href="https://play.xpilot.org/" target="_blank" rel="noopener"><i></i>Play</a>','<a class="cta big play2" href="#" data-go="lobby"><i></i><span class="p2"><b>Play in browser</b><small class="p2-new">XPilot Web <em class="p2-badge">NEW!</em></small><small>Classic, NG, BloodsPilot, xpilot.io</small></span></a>')
 assert 'play2' in split
+_ann='<aside class="announce"><p><span class="when">1 December 2026</span><b>XPilot Web 0.5</b> is live: a native browser client, direct WebTransport, and a new HTTPS meta server. <a class="xl" href="https://play.xpilot.org/">Play now</a> · <a class="xl" href="#" data-go="inner" data-anchor="xp-updates">What\'s new</a> · <a class="xl" href="#" data-go="inner" data-anchor="xp-protocols">Protocol specs</a></p></aside>'
+assert '<div class="acts">' in split
+split=split.replace('<div class="acts">', _ann+'<div class="acts">', 1)
+assert 'announce' in split and "What's new" in split
 v3=A[A.find('<section class="view v3'):]; v3=v3[:v3.find('</section>')]
 wrap=v3[v3.find('<div class="wrap">'):].rstrip()
 _o,_n=('<h1 class="pg">Server families</h1>','<h1 class="pg" id="xp-families">Server families</h1>')
@@ -331,6 +335,11 @@ a.xl:hover,.xl:hover{color:#bdf0ff;text-decoration-color:#bdf0ff}
 .inner .nh b{font-size:15px;font-weight:600;color:#f1f5f9}
 .inner .nh .when{margin-left:8px;font-size:12.5px;color:#8e99ad}
 .inner .nb p{margin:3px 0 0 !important;font-size:14.5px;line-height:1.55;color:#d4dce8}
+.inner .nb p+p{margin-top:8px !important}
+.home .announce{margin:16px 0 0;padding:10px 0 0;border-top:1px solid rgba(103,212,255,.28);max-width:36rem}
+.home .announce p{margin:0;font-size:14px;line-height:1.5;color:#d4dce8}
+.home .announce .when{display:inline-block;margin-right:8px;font-size:11.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#8fdcff}
+.home .announce b{color:#f1f5f9;font-weight:600}
 .inner .swatches{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}
 .inner .swc{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#a3afc2}
 .inner .sw{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid #2a3242}

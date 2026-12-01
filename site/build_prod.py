@@ -481,6 +481,10 @@ def sync_htdocs() -> None:
     assert 'href="/play/' not in home
     assert 'href="https://play.xpilot.org/"' in home
     assert "Play in browser" in home
+    assert "is live: a native browser client" in home
+    assert 'class="announce"' in home
+    assert "/about/#xp-updates" in home
+    assert "/development/#xp-protocols" in home
     assert "font-weight:600" in home
     assert "#f1f5f9" in home
     assert "margin-top:24px" in home
@@ -492,6 +496,15 @@ def sync_htdocs() -> None:
     assert "https://en.wikipedia.org/wiki/Gravitar" in about and "https://en.wikipedia.org/wiki/Gravity_Force" in about and "Asteroids_(video_game)" in about
     assert "Bert Gijsbers" in about
     assert "https://github.com/birgander2/Xpilot-TNG" in about and "Sri Synadasti (birgander2)" in about
+    assert "XPilot Web 0.5, direct WebTransport, and a new HTTPS meta server" in about
+    assert "1 December 2026" in about
+    assert "https://github.com/xpilot-org/xpilot-web" in about
+    assert "https://github.com/xpilot-org/xpilot-edge" in about
+    assert "https://github.com/xpilot-org/xpilot-meta" in about
+    assert "https://github.com/xpilot-org/xpilot-servers" in about
+    assert "https://github.com/pithings/unkernel" in about
+    assert "https://meta2.xpilot.org/v1/servers.json" in about
+    assert "December 2026" in about and "xpilot-edge" in about
     for pg_ in (home, gp, about):
         assert 'class="chip' not in pg_ and "Mostly for historical interest" not in pg_ and 'class="rh"' not in pg_
         assert '<div class="intro">' not in pg_
