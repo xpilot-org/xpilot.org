@@ -560,6 +560,7 @@ def sync_htdocs() -> None:
     assert "Align protocols with modern standards" in modern_art
     assert "Leverage modern browsers for fast, easy play" in modern_art
     assert "Web protocols" in modern_art
+    assert "move from unencrypted TCP/UDP meta and raw ephemeral UDP ports to HTTPS, WebTransport, and WebSocket" in modern_art
     assert "four repos" not in modern_art and "Two parts</h3>" in modern_art and "xpilot-edge</a></b> — a drop-in sidecar" in modern_art
     assert "Web apps" in modern_art
     assert "pilot accounts" in modern_art
