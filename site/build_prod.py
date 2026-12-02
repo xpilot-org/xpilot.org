@@ -560,7 +560,7 @@ def sync_htdocs() -> None:
     assert "Align protocols with modern standards" in modern_art
     assert "Leverage modern browsers for fast, easy play" in modern_art
     assert "Web protocols" in modern_art
-    assert "four repos" in modern_art
+    assert "four repos" not in modern_art and "Two parts</h3>" in modern_art and "xpilot-edge</a></b> — a drop-in sidecar" in modern_art
     assert "Web apps" in modern_art
     assert "pilot accounts" in modern_art
     assert "ship editor" in modern_art
@@ -652,7 +652,7 @@ def sync_htdocs() -> None:
     assert "href=\"https://play.xpilot.org/\"" in modern
     assert "Old Architecture (1991–2025)" in modern
     assert "XPilot was built in 1991," in modern and "built in 1992" not in modern and "(1992" not in modern
-    assert "New Architecture (2026)" in modern
+    assert "New Architecture" in modern and "(2026)" not in modern_art and "2026:" not in modern_art
     assert 'class="archs"' in modern
     assert 'class="arch-wide"' in modern
     assert 'class="arch-narrow"' in modern
