@@ -245,7 +245,7 @@
 .inner .pillars > li b{font-weight:600;color:#f1f5f9}
 .inner .pillars > li a{color:#8fdcff;text-decoration:none}
 .inner .pillars > li a:hover{color:#d8f5ff}
-.inner .pillars > li .pdesc{display:block;margin-top:4px;font-size:14.5px;line-height:1.55;color:#cbd5e1;font-weight:400}
+.inner .pillars > li .pdesc{display:inline;margin-top:0;font-size:14.5px;line-height:1.55;color:#cbd5e1;font-weight:400}
 .inner .pillars ::marker{color:#67d4ff;font-weight:650}
 
 /* Architecture block lives under pillar 1, not in a sea of peer boxes */

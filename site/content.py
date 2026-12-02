@@ -292,14 +292,14 @@ PILLARS = (
     '<span id="xp-vision" hidden></span>'
     '<ol class="pillars">'
     '<li><b>' + IN('Web protocols', 'modern-protocols') + '</b>' +
-    '<span class="pdesc"><b>Align protocols with modern standards:</b> HTTPS discovery and browser-ready transports; the game wire protocols stay as they are.</span>' +
+    ' — <span class="pdesc">Align protocols with modern standards: HTTPS discovery and browser-ready transports; the game wire protocols stay as they are.</span>' +
     POINTS([
         '<b>' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + '</b> — the umbrella: protocol specs, the xpilot-edge sidecar, server patches, and the roadmap',
         '<b>' + X('https://github.com/xpilot-org/xpilot-meta', 'xpilot-meta') + '</b> — the HTTPS server directory',
     ]) +
     '</li>'
     '<li><b>' + IN('Web apps', 'browser-play') + '</b>' +
-    '<span class="pdesc"><b>Leverage modern browsers for fast, easy play:</b> find a game and join it from a browser tab on ' + LOB('play.xpilot.org') + '.</span>' +
+    ' — <span class="pdesc">Leverage modern browsers for fast, easy play: find a game and join it from a browser tab on ' + LOB('play.xpilot.org') + '.</span>' +
     POINTS([
         '<b>' + X('https://github.com/xpilot-org/xpilot-play', 'xpilot-play') + '</b> — the web portal: lobby, Direct Connect, and home for pilot accounts, ship editor, and map editor',
         '<b>' + X('https://github.com/xpilot-org/xpilot-js', 'xpilot-js') + '</b> — XPilot JS, the native browser game client',

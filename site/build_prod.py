@@ -546,6 +546,7 @@ def sync_htdocs() -> None:
     assert "Where it falls short today" not in modern_art
     assert "How 2026 builds on it" not in modern_art
     assert modern_art.find("predate modern transport encryption") < modern_art.find('class="pillars"')
+    assert modern_art.count('</a></b> — <span class="pdesc">') == 2
     assert "What was wrong" not in modern_art
     assert "How 2026 fixes it" not in modern_art
     assert "predate modern transport encryption" in modern_art
