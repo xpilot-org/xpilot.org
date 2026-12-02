@@ -284,7 +284,7 @@ PROBLEMS = (
         'were primarily built for Unix workstations and servers, which are not the common computing environments today',
         'predate modern transport encryption, leaving discovery and connections unencrypted',
     ]) +
-    P('Bringing it to the web era addresses this without breaking Classic, NG, TNG, or Infinity.')
+    P('The goal is now to modernize it for the web era, making it easy to host and play while being more secure and interoperable — without breaking Classic, NG, TNG, or Infinity.')
 )
 PILLARS = (
     PROBLEMS +
