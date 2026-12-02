@@ -278,6 +278,7 @@ PATCH_TNG = X('https://github.com/xpilot-org/xpilot-web/blob/main/patches/tng-ht
 PATCH_INF = X('https://github.com/xpilot-org/xpilot-web/blob/main/patches/infinity-https-meta-and-multiorigin.patch', 'Infinity')
 
 PROBLEMS = (
+    P('XPilot was built in 1991, before the web even existed. The game clients and servers:') +
     '<span id="xp-problems" hidden></span>' +
     POINTS([
         'make rich use of protocols and ports, which means cumbersome network and router configuration, and restricted hosting options',
@@ -351,7 +352,8 @@ def page(name, title, lede, body):
         (arch if i in m['arch'] else main).append((i, '<section class="sec">%s</section>' % s))
     ORDER[name] = list(m.get('lead_ids') or []) + [i for i, _ in main + arch]
     intro_html = ('<div class="intro">%s</div>' % m['intro']) if m['intro'] else ''
-    head = '<header class="phead"><h1 class="pg">%s</h1><p class="lede">%s</p>%s%s</header>' % (title, lede, intro_html, m['hero'])
+    lede_html = ('<p class="lede">%s</p>' % lede) if lede else ''
+    head = '<header class="phead"><h1 class="pg">%s</h1>%s%s%s</header>' % (title, lede_html, intro_html, m['hero'])
     out = head + '<div class="pbody"><div class="main">' + pre + ''.join(h for _, h in main) + '</div><aside class="rail">' + m['rail'] + '</aside></div>'
     if arch: out += '<div class="archive"><div class="band"><h2 class="bandh">Historical archive</h2><p class="sub">From the original www.xpilot.org</p></div>' + ''.join(h for _, h in arch) + '</div>'
     return '<article class="page" data-page="%s" id="pg-%s">%s</article>' % (name, name, out)
@@ -527,7 +529,7 @@ EDGE_BENEFITS = '<ul class="plain points sub2">' + ''.join('<li>%s</li>' % i for
   ]) + '</ul>'
 
 # ---------------- Modern (2026) ----------------
-modern = page('modern', 'Bringing XPilot to the web era', 'XPilot was built in 1991, before the web even existed. The game clients and servers:',
+modern = page('modern', 'Bringing XPilot to the web era', '',
   H2('modern-protocols', 'Web protocols', 'Hosting and connecting') +
   '<span id="xpilot-web-protocols" hidden></span>' +
   P('Discovery and transport move to HTTPS, WebTransport, and WebSocket, which work through NATs, firewalls, and browsers. The specs, the sidecar, and the server patches live in ' + X('https://github.com/xpilot-org/xpilot-web', 'xpilot-web') + '.') +

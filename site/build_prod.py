@@ -540,6 +540,7 @@ def sync_htdocs() -> None:
     assert '<h1 class="pg">Bringing XPilot to the web era</h1>' in modern_art
     assert '<h1 class="pg">How is this possible?</h1>' not in modern_art
     assert "XPilot was built in 1991, before the web even existed. The game clients and servers:" in modern_art
+    assert '<p class="body">XPilot was built in 1991, before the web even existed.' in modern_art and '<p class="lede">XPilot was built' not in modern_art
     assert "make rich use of protocols and ports" in modern_art and "primarily built for Unix workstations" in modern_art and "predate modern transport encryption" in modern_art
     assert "</a> is an effort to modernize XPilot for the web era, making it easy to host and play while being more secure and interoperable" in modern_art and "The goal is now" not in modern_art and "addresses this without breaking" not in modern_art
     assert "The problems" not in modern_art
